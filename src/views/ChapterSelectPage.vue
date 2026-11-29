@@ -31,8 +31,15 @@
               <span class="chapter-title">{{ ch.chapterId }}</span>
               <span v-if="ch.totalPages > 0" class="chapter-pages">{{ ch.totalPages }} 页</span>
               <span class="source-row">
-                <span v-if="ch.downloadTask && !isRetainedDownload(ch.downloadTask)" class="source-chip image">图片</span>
-                <span v-if="ch.downloadTask && isRetainedDownload(ch.downloadTask)" class="source-chip">
+                <span
+                  v-if="ch.downloadTask && !isRetainedDownload(ch.downloadTask)"
+                  class="source-chip image"
+                  >图片</span
+                >
+                <span
+                  v-if="ch.downloadTask && isRetainedDownload(ch.downloadTask)"
+                  class="source-chip"
+                >
                   {{ retainedDeletionFiles(ch.downloadTask)[0]?.format.toUpperCase() }}
                   {{ retainedFileStatusLabel(ch.downloadTask) }}
                 </span>
@@ -67,7 +74,12 @@
                 >{{ getDownloadedPages(meta.id) }} 页</span
               >
               <span v-if="downloadedIds.has(meta.id)" class="source-row">
-                <span v-if="downloadedMap.get(meta.id)?.downloadTask && !isRetainedDownload(downloadedMap.get(meta.id)!.downloadTask!)" class="source-chip image"
+                <span
+                  v-if="
+                    downloadedMap.get(meta.id)?.downloadTask &&
+                    !isRetainedDownload(downloadedMap.get(meta.id)!.downloadTask!)
+                  "
+                  class="source-chip image"
                   >图片</span
                 >
                 <span v-if="downloadedMap.get(meta.id)?.sources.cbz" class="source-chip cbz"
@@ -110,7 +122,12 @@ import {
   IonToolbar,
 } from '@ionic/vue'
 import { getImageUrl, JmcomicService, sanitizeError, showToast } from '@/services/JmcomicService'
-import { isRetainedDownload, retainedDeletionFiles, retainedFileStatusLabel, verifyRetainedDownloads } from '@/services/RetainedDownloadService'
+import {
+  isRetainedDownload,
+  retainedDeletionFiles,
+  retainedFileStatusLabel,
+  verifyRetainedDownloads,
+} from '@/services/RetainedDownloadService'
 import { ChapterSourceService, type ChapterSourceSummary } from '@/services/ChapterSourceService'
 import type { PhotoMeta } from '@/services/JmcomicTypes'
 import { arrowBack } from 'ionicons/icons'
@@ -179,7 +196,11 @@ const toggleMode = async () => {
 
 const openLocalChapter = async (chapter: LocalChapter) => {
   const retained = chapter.downloadTask && isRetainedDownload(chapter.downloadTask)
-  const source = await ChapterSourceService.resolve(albumId.value, chapter.chapterId, retained ? 'download' : 'preferred')
+  const source = await ChapterSourceService.resolve(
+    albumId.value,
+    chapter.chapterId,
+    retained ? 'download' : 'preferred',
+  )
   if (!source) {
     await showToast('该章节文件不可用，请刷新查看文件状态', 'medium')
     return
@@ -223,14 +244,17 @@ onMounted(async () => {
   const sources = await ChapterSourceService.getAlbumSources(albumId.value).catch(
     () => new Map<string, ChapterSourceSummary>(),
   )
-  const downloads = [...sources.values()].flatMap((summary) => summary.download ? [summary.download] : [])
+  const downloads = [...sources.values()].flatMap((summary) =>
+    summary.download ? [summary.download] : [],
+  )
   let verified = downloads
   try {
     verified = await verifyRetainedDownloads(downloads)
   } catch (error) {
     // 文件校验失败仍保留章节入口，下一次打开时重新验证来源。
-    verified = downloads.map((task) => isRetainedDownload(task)
-      ? { ...task, retainedFileStatus: 'unknown' as const } : task)
+    verified = downloads.map((task) =>
+      isRetainedDownload(task) ? { ...task, retainedFileStatus: 'unknown' as const } : task,
+    )
     await showToast(sanitizeError(error, '保留文件校验失败，请重试'), 'danger')
   }
   for (const task of verified) sources.get(task.chapterId)!.download = task
@@ -275,15 +299,15 @@ onMounted(async () => {
 .toolbar-title {
   font-size: 16px;
   font-weight: 600;
-  color: #4c2a18;
+  color: var(--jq-text);
   padding: 0;
 }
 
 .mode-btn {
   font-size: 12px;
-  border: 1px solid rgb(245 210 188 / 0.7);
-  background: #fffaf6;
-  color: #8a6048;
+  border: 1px solid var(--jq-line);
+  background: var(--jq-card);
+  color: var(--jq-muted);
   padding: 4px 10px;
   border-radius: 6px;
   cursor: pointer;
@@ -291,12 +315,12 @@ onMounted(async () => {
 }
 
 .mode-btn:active {
-  background: #f5d2bc;
+  background: var(--jq-inset);
 }
 
 .mode-btn:focus-visible,
 .chapter-card:focus-visible {
-  outline: 2px solid #e8843c;
+  outline: 2px solid var(--ion-color-primary);
   outline-offset: 2px;
 }
 
@@ -316,10 +340,10 @@ onMounted(async () => {
   gap: 4px;
   min-width: 0;
   padding: 14px 10px;
-  border: 1px solid rgb(245 210 188 / 0.7);
+  border: 1px solid var(--jq-line);
   border-radius: 12px;
-  background: #fffaf6;
-  color: #5a3d2e;
+  background: var(--jq-card);
+  color: var(--jq-text);
   text-align: center;
   transition:
     background-color 0.18s ease,
@@ -328,22 +352,22 @@ onMounted(async () => {
 }
 
 .chapter-card.downloaded {
-  background: #fff0e7;
-  border-color: #fa9c69;
+  background: var(--jq-block);
+  border-color: var(--ion-color-primary);
 }
 
 .chapter-card:active {
-  background: #f5d2bc;
+  background: var(--jq-inset);
 }
 
 .chapter-num {
   font-size: 11px;
   font-weight: 700;
-  color: #a07858;
+  color: var(--jq-muted);
 }
 
 .chapter-card.downloaded .chapter-num {
-  color: #e07030;
+  color: var(--ion-color-primary);
 }
 
 .chapter-title {
@@ -355,7 +379,7 @@ onMounted(async () => {
 
 .chapter-pages {
   font-size: 10px;
-  color: #b89a84;
+  color: var(--jq-muted);
 }
 
 .source-row {
@@ -373,18 +397,18 @@ onMounted(async () => {
 }
 
 .source-chip.image {
-  background: #eaf7ea;
-  color: #52a86b;
+  background: var(--jq-success-soft);
+  color: var(--ion-color-success);
 }
 
 .source-chip.pdf {
-  background: #ffeaea;
-  color: #d9534f;
+  background: var(--jq-danger-soft);
+  color: var(--ion-color-danger);
 }
 
 .source-chip.cbz {
-  background: #edf8f1;
-  color: #397d54;
+  background: var(--jq-success-soft);
+  color: var(--ion-color-success);
 }
 
 .chapter-thumb {
@@ -404,16 +428,16 @@ onMounted(async () => {
   justify-content: center;
   gap: 8px;
   padding: 14px 10px;
-  border: 1px solid rgb(245 210 188 / 0.3);
+  border: 1px solid var(--jq-line);
   border-radius: 12px;
-  background: #fffaf6;
+  background: var(--jq-card);
 }
 
 .skeleton-card .sk-line {
   height: 12px;
   width: 70%;
   border-radius: 6px;
-  background: linear-gradient(90deg, #f3ded0 25%, #ffece0 50%, #f3ded0 75%);
+  background: linear-gradient(90deg, var(--jq-inset) 25%, var(--jq-inset) 50%, var(--jq-inset) 75%);
   background-size: 200% 100%;
   animation: shimmer 1.4s ease infinite;
 }
@@ -450,18 +474,18 @@ onMounted(async () => {
 
 @media (hover: hover) and (pointer: fine) {
   .mode-btn:hover:not(:disabled) {
-    background: #fff0e7;
-    border-color: #fa9c69;
+    background: var(--jq-block);
+    border-color: var(--ion-color-primary);
   }
 
   .chapter-card:hover {
-    background: #fff4ed;
-    border-color: #f2b58f;
+    background: var(--jq-block);
+    border-color: var(--jq-line);
   }
 
   .chapter-card.downloaded:hover {
-    background: #ffe5d6;
-    border-color: #e8843c;
+    background: var(--jq-inset);
+    border-color: var(--ion-color-primary);
   }
 }
 

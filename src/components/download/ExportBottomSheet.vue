@@ -572,9 +572,9 @@ async function onConfirm() {
   max-height: min(85vh, 720px);
   display: flex;
   flex-direction: column;
-  background: linear-gradient(180deg, #fffaf6 0%, #fff3eb 100%);
+  background: linear-gradient(180deg, var(--jq-card) 0%, var(--jq-block) 100%);
   border-radius: 20px 20px 0 0;
-  box-shadow: 0 -8px 36px rgb(76 42 24 / 0.16);
+  box-shadow: var(--jq-float-shadow);
   padding-bottom: var(--ion-safe-area-bottom);
   animation: slideUp 0.25s ease-out;
 }
@@ -606,7 +606,7 @@ async function onConfirm() {
 .sheet-title {
   font-size: 17px;
   font-weight: 600;
-  color: #4c2a18;
+  color: var(--jq-text);
 }
 
 .format-tabs {
@@ -616,7 +616,7 @@ async function onConfirm() {
   margin-bottom: 16px;
   padding: 3px;
   border-radius: 8px;
-  background: #f0e3da;
+  background: var(--jq-inset);
 }
 
 .format-tabs button {
@@ -624,19 +624,19 @@ async function onConfirm() {
   border: 0;
   border-radius: 6px;
   background: transparent;
-  color: #8a6048;
+  color: var(--jq-muted);
   font-size: 12px;
   font-weight: 600;
 }
 
 .format-tabs button.active {
-  background: #fffaf6;
-  color: #a95128;
-  box-shadow: 0 1px 4px rgb(76 42 24 / 0.12);
+  background: var(--jq-card);
+  color: var(--ion-color-primary);
+  box-shadow: var(--jq-float-shadow);
 }
 
 .format-tabs button:focus-visible {
-  outline: 2px solid #c06f45;
+  outline: 2px solid var(--ion-color-primary);
   outline-offset: 1px;
 }
 
@@ -646,7 +646,7 @@ async function onConfirm() {
   border: 0;
   background: transparent;
   font-size: 22px;
-  color: #b89a84;
+  color: var(--jq-muted);
   cursor: pointer;
   display: flex;
   align-items: center;
@@ -655,7 +655,7 @@ async function onConfirm() {
 }
 
 .sheet-close:active {
-  background: #f0d8c8;
+  background: var(--jq-inset);
 }
 
 /* 正文 */
@@ -679,7 +679,7 @@ async function onConfirm() {
 .section-label {
   font-size: 12px;
   font-weight: 600;
-  color: #b89a84;
+  color: var(--jq-muted);
   text-transform: uppercase;
   letter-spacing: 0.5px;
 }
@@ -696,7 +696,7 @@ async function onConfirm() {
 
 .mode-hint {
   margin: 6px 2px 0;
-  color: #8a6048;
+  color: var(--jq-muted);
   font-size: 11px;
   line-height: 1.4;
 }
@@ -715,7 +715,7 @@ async function onConfirm() {
 
 .expand-arrow {
   font-size: 10px;
-  color: #b89a84;
+  color: var(--jq-muted);
   transition: transform 0.2s;
 }
 
@@ -726,8 +726,8 @@ async function onConfirm() {
 .settings-panel {
   margin-top: 8px;
   padding: 10px 12px;
-  background: #fefcf9;
-  border: 1px solid #f0d8c8;
+  background: var(--jq-card);
+  border: 1px solid var(--jq-line);
   border-radius: 10px;
   display: flex;
   flex-direction: column;
@@ -743,7 +743,7 @@ async function onConfirm() {
 .setting-label {
   font-size: 11px;
   font-weight: 600;
-  color: #8a6048;
+  color: var(--jq-muted);
 }
 
 .setting-row {
@@ -755,18 +755,18 @@ async function onConfirm() {
   flex: 1;
   min-width: 0;
   height: 30px;
-  border: 1px solid #e0cfc4;
+  border: 1px solid var(--jq-line);
   border-radius: 6px;
   padding: 0 8px;
   font-size: 12px;
   font-family: monospace;
-  color: #4c2a18;
-  background: #fdfaf8;
+  color: var(--jq-text);
+  background: var(--jq-card);
   outline: none;
 }
 
 .text-input-sm:focus {
-  border-color: #f0a060;
+  border-color: var(--ion-color-primary);
 }
 
 .text-input-sm.full {
@@ -777,10 +777,10 @@ async function onConfirm() {
 .mini-btn {
   height: 30px;
   padding: 0 10px;
-  border: 1px solid #e0cfc4;
+  border: 1px solid var(--jq-line);
   border-radius: 6px;
-  background: #fdfaf8;
-  color: #8a6048;
+  background: var(--jq-card);
+  color: var(--jq-muted);
   font-size: 12px;
   cursor: pointer;
   white-space: nowrap;
@@ -788,7 +788,7 @@ async function onConfirm() {
 }
 
 .mini-btn:active {
-  background: #f0e4db;
+  background: var(--jq-inset);
 }
 
 /* 路径输入 */
@@ -796,12 +796,12 @@ async function onConfirm() {
   width: 100%;
   min-height: 52px;
   padding: 8px 10px;
-  border: 1px solid #f0d8c8;
+  border: 1px solid var(--jq-line);
   border-radius: 10px;
   font-size: 12px;
   font-family: monospace;
-  color: #4c2a18;
-  background: #fdf5ef;
+  color: var(--jq-text);
+  background: var(--jq-card);
   outline: none;
   resize: vertical;
   line-height: 1.5;
@@ -809,7 +809,7 @@ async function onConfirm() {
 }
 
 .path-input:focus {
-  border-color: #f0a060;
+  border-color: var(--ion-color-primary);
 }
 
 /* 模板标签 */
@@ -823,16 +823,16 @@ async function onConfirm() {
 
 .tag-hint {
   font-size: 11px;
-  color: #b89a84;
+  color: var(--jq-muted);
   margin-right: 2px;
 }
 
 .tag-btn {
   padding: 2px 8px;
-  border: 1px solid #f0d8c8;
+  border: 1px solid var(--jq-line);
   border-radius: 999px;
-  background: #fff0e7;
-  color: #9b5a35;
+  background: var(--jq-block);
+  color: var(--jq-muted);
   font-size: 11px;
   font-family: monospace;
   cursor: pointer;
@@ -840,26 +840,26 @@ async function onConfirm() {
 }
 
 .tag-btn:active {
-  background: #fde0c8;
+  background: var(--jq-inset);
 }
 
 .tag-btn.tag-cond {
-  background: #fdf0f0;
-  color: #b06060;
+  background: var(--jq-danger-soft);
+  color: var(--ion-color-danger);
   font-style: italic;
 }
 
 .tag-btn.tag-cond:active {
-  background: #f8d8d8;
+  background: var(--jq-danger-soft);
 }
 
 /* 章节列表 */
 .chapter-list {
   max-height: 180px;
   overflow-y: auto;
-  border: 1px solid #f0d8c8;
+  border: 1px solid var(--jq-line);
   border-radius: 10px;
-  background: #fefcf9;
+  background: var(--jq-card);
 }
 
 .chapter-row {
@@ -872,15 +872,15 @@ async function onConfirm() {
 }
 
 .chapter-row:not(:last-child) {
-  border-bottom: 1px solid #f5ebe4;
+  border-bottom: 1px solid var(--jq-line);
 }
 
 .chapter-row:active {
-  background: #fdf5ef;
+  background: var(--jq-card);
 }
 
 .chapter-check {
-  accent-color: #bf8350;
+  accent-color: var(--ion-color-primary);
   width: 18px;
   height: 18px;
   flex-shrink: 0;
@@ -895,7 +895,7 @@ async function onConfirm() {
 
 .chapter-name {
   font-size: 14px;
-  color: #4c2a18;
+  color: var(--jq-text);
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -903,7 +903,7 @@ async function onConfirm() {
 
 .chapter-meta {
   font-size: 11px;
-  color: #b89a84;
+  color: var(--jq-muted);
   font-family: monospace;
 }
 
@@ -911,14 +911,14 @@ async function onConfirm() {
   font-size: 12px;
   border: 0;
   background: transparent;
-  color: #f0a060;
+  color: var(--ion-color-primary);
   cursor: pointer;
   padding: 2px 6px;
   border-radius: 4px;
 }
 
 .toggle-all-btn:active {
-  background: #fff0e7;
+  background: var(--jq-block);
 }
 
 /* 分卷 */
@@ -930,7 +930,7 @@ async function onConfirm() {
 
 .split-hint {
   font-size: 13px;
-  color: #8a6048;
+  color: var(--jq-muted);
 }
 
 .setting-copy {
@@ -940,30 +940,30 @@ async function onConfirm() {
 }
 
 .setting-hint {
-  color: #9a7865;
+  color: var(--jq-muted);
   font-size: 11px;
 }
 
 .nested-setting {
   margin-top: 10px;
   padding-top: 10px;
-  border-top: 1px solid #eadbd2;
+  border-top: 1px solid var(--jq-line);
 }
 
 .num-input-sm {
   width: 56px;
   height: 28px;
-  border: 1px solid #e0cfc4;
+  border: 1px solid var(--jq-line);
   border-radius: 6px;
   text-align: center;
   font-size: 13px;
-  color: #4c2a18;
-  background: #fdfaf8;
+  color: var(--jq-text);
+  background: var(--jq-card);
   outline: none;
 }
 
 .num-input-sm:focus {
-  border-color: #f0a060;
+  border-color: var(--ion-color-primary);
 }
 
 /* 质量选择 */
@@ -979,20 +979,20 @@ async function onConfirm() {
   gap: 6px;
   flex: 1;
   padding: 10px 14px;
-  border: 1px solid #e0cfc4;
+  border: 1px solid var(--jq-line);
   border-radius: 10px;
   font-size: 14px;
-  color: #4c2a18;
+  color: var(--jq-text);
   cursor: pointer;
-  background: #fefcf9;
+  background: var(--jq-card);
   transition:
     border-color 0.15s,
     background 0.15s;
 }
 
 .radio-label.active {
-  border-color: #f0a060;
-  background: #fff0e7;
+  border-color: var(--ion-color-primary);
+  background: var(--jq-block);
 }
 
 .radio-label.disabled {
@@ -1001,14 +1001,14 @@ async function onConfirm() {
 }
 
 .radio-label input {
-  accent-color: #bf8350;
+  accent-color: var(--ion-color-primary);
 }
 
 /* 压缩比滑块 */
 .ratio-slider {
-  --bar-background: #f0e4db;
-  --bar-background-active: #f0a060;
-  --knob-background: #f0a060;
+  --bar-background: var(--jq-inset);
+  --bar-background-active: var(--ion-color-primary);
+  --knob-background: var(--ion-color-primary);
   --knob-size: 18px;
   --height: 4px;
   padding: 0;
@@ -1016,7 +1016,7 @@ async function onConfirm() {
 
 .ratio-hint {
   font-size: 11px;
-  color: #b89a84;
+  color: var(--jq-muted);
   margin-top: 2px;
 }
 
@@ -1041,8 +1041,8 @@ async function onConfirm() {
 }
 
 .btn-cancel {
-  background: #f0e4db;
-  color: #8a6048;
+  background: var(--jq-inset);
+  color: var(--jq-muted);
 }
 
 .btn-cancel:active {
@@ -1050,8 +1050,8 @@ async function onConfirm() {
 }
 
 .btn-confirm {
-  background: linear-gradient(135deg, #f0a060, #e8843c);
-  color: #fff;
+  background: var(--ion-color-primary);
+  color: var(--ion-color-primary-contrast);
 }
 
 .btn-confirm:active {

@@ -2,7 +2,7 @@
   <button
     v-if="!isWideMenu"
     type="button"
-    class="menu-toggle-btn"
+    class="menu-toggle-btn jq-glass"
     aria-label="打开侧边栏"
     @click="openMenu"
   >
@@ -24,16 +24,16 @@ const openMenu = () => {
 
 <style scoped>
 .menu-toggle-btn {
+  --jq-glass-radius: 50%;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   width: 42px;
   height: 42px;
   border: 0;
-  border-radius: 15px;
-  background: #fff3ea;
-  color: #7f553b;
+  border-radius: var(--jq-glass-radius);
+  background: var(--jq-card);
+  color: var(--jq-text);
   font-size: 20px;
-  box-shadow: -1px 5px 5px 0 rgb(76 42 24 / 0.08);
 }
 </style>

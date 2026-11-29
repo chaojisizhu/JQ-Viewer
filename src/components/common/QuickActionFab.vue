@@ -5,7 +5,7 @@
         v-if="expanded"
         key="search"
         type="button"
-        class="action-btn"
+        class="action-btn jq-glass"
         aria-label="搜索"
         @click="trigger('search')"
       >
@@ -15,7 +15,7 @@
         v-if="expanded"
         key="jump"
         type="button"
-        class="action-btn"
+        class="action-btn jq-glass"
         aria-label="跳页"
         @click="trigger('jump')"
       >
@@ -25,7 +25,7 @@
         v-if="expanded"
         key="top"
         type="button"
-        class="action-btn"
+        class="action-btn jq-glass"
         aria-label="回顶"
         @click="trigger('top')"
       >
@@ -35,7 +35,7 @@
         v-if="expanded"
         key="back"
         type="button"
-        class="action-btn"
+        class="action-btn jq-glass"
         aria-label="返回"
         @click="trigger('back')"
       >
@@ -45,9 +45,10 @@
 
     <button
       type="button"
-      class="main-btn"
+      class="main-btn jq-glass"
       :class="{ expanded }"
       aria-label="快捷操作"
+      :aria-expanded="expanded"
       @click="expanded = !expanded"
     >
       <IonIcon :icon="ellipsisHorizontalOutline" />
@@ -94,7 +95,7 @@ const trigger = (action: 'search' | 'jump' | 'top' | 'back') => {
 .quick-fab {
   position: absolute;
   right: 16px;
-  bottom: calc(18px + var(--ion-safe-area-bottom));
+  bottom: calc(14px + var(--jq-dock-clearance, 0px) + var(--ion-safe-area-bottom, 0px));
   z-index: 20;
   display: flex;
   flex-direction: column;
@@ -111,24 +112,23 @@ const trigger = (action: 'search' | 'jump' | 'top' | 'back') => {
 
 .main-btn,
 .action-btn {
+  --jq-glass-radius: 50%;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   border: 0;
   border-radius: 999px;
-  background: linear-gradient(145deg, rgb(255 243 234 / 0.92), rgb(255 228 210 / 0.92));
-  color: #c76735;
-  box-shadow: 0 10px 24px rgb(152 88 47 / 0.18);
-  backdrop-filter: blur(10px);
+  background: var(--jq-floating);
+  color: var(--jq-text);
+  box-shadow: var(--jq-float-shadow);
 }
 
 .main-btn {
   width: 52px;
   height: 52px;
   font-size: 22px;
-  opacity: 0.58;
   transition:
-    transform 0.2s ease,
+    transform 300ms var(--jq-motion-spring),
     background-color 0.2s ease,
     opacity 0.2s ease;
 }
@@ -151,7 +151,7 @@ const trigger = (action: 'search' | 'jump' | 'top' | 'back') => {
 }
 
 .main-btn:hover {
-  opacity: 0.82;
+  background: var(--jq-inset);
 }
 
 .main-btn.expanded:active {
@@ -162,12 +162,20 @@ const trigger = (action: 'search' | 'jump' | 'top' | 'back') => {
 .fab-action-leave-active {
   transition:
     opacity 0.18s ease,
-    transform 0.18s ease;
+    transform 290ms var(--jq-motion-spring);
 }
 
 .fab-action-enter-from,
 .fab-action-leave-to {
   opacity: 0;
   transform: translateY(16px) scale(0.84);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .main-btn,
+  .fab-action-enter-active,
+  .fab-action-leave-active {
+    transition: none;
+  }
 }
 </style>

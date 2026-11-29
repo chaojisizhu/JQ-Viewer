@@ -1,6 +1,7 @@
 <template>
   <ion-app>
-    <div class="app-shell">
+    <div class="app-shell" :class="{ 'has-bottom-dock': showMobileDock }">
+      <GlassEffects v-if="showMobileDock" />
       <MainMenu content-id="main-content" :disabled="mainMenuDisabled"></MainMenu>
       <div id="main-content" class="ion-page-container">
         <DesktopRouteTrail
@@ -11,12 +12,24 @@
         />
         <div class="page-view-container">
           <router-view v-slot="{ Component }">
-            <transition :name="transitionName" mode="out-in" @after-enter="onAfterEnter">
+            <transition
+              :name="transitionName"
+              @before-enter="activatePage"
+              @before-leave="deactivatePage"
+            >
               <keep-alive :include="keepAliveNames" :exclude="keepAliveExclude">
                 <component :is="Component" />
               </keep-alive>
             </transition>
           </router-view>
+        </div>
+        <div
+          v-if="showMobileDock"
+          class="dock-slot"
+          :class="{ 'dock-slot-hidden': leftMenuOpen || rightMenuOpen }"
+          :inert="leftMenuOpen || rightMenuOpen"
+        >
+          <MobileDock />
         </div>
       </div>
       <RouteSwitchButton />
@@ -32,6 +45,9 @@ import type { ListenerHandle } from '@/runtime/BackendEvents'
 import { computed, nextTick, onBeforeUnmount, onMounted, provide, ref } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import MainMenu from '@/components/menu/MainMenu.vue'
+import MobileDock from '@/components/menu/MobileDock.vue'
+import GlassEffects from '@/components/common/GlassEffects.vue'
+import { mainDestinationFor, mainNavigation } from '@/constants/mainNavigation'
 import { useSideMenuState } from '@/composables/useSideMenuState'
 import { initSettings } from '@/services/SettingsService'
 import { useAuth } from '@/composables/useAuth'
@@ -49,7 +65,8 @@ import { normalizeRuntimeError } from '@/runtime/errors'
 
 useDesktopBackButton()
 
-const { isMenuNavigation, isWideMenu } = useSideMenuState()
+const { isMenuNavigation, isWideMenu, leftMenuOpen, rightMenuOpen, closeLeftMenu } =
+  useSideMenuState()
 
 const route = useRoute()
 const router = useRouter()
@@ -57,7 +74,10 @@ const apiRoute = useApiRoute()
 
 const routeStack = ref<string[]>([])
 const isBack = ref(false)
+const isDestinationChange = ref(false)
 const keepAliveExclude = ref<string[]>([])
+const homeSearchFocusRequested = ref(false)
+provide('homeSearchFocusRequested', homeSearchFocusRequested)
 let initialReaderRestorePending = true
 let pendingHistoryNavigation: 'back' | 'forward' | null = null
 let pendingTrailTargetIndex: number | null = null
@@ -83,6 +103,35 @@ const mainMenuDisabled = computed(
 const showDesktopRouteTrail = computed(
   () => import.meta.env.MODE === 'desktop' && isWideMenu.value && !mainMenuDisabled.value,
 )
+const showMobileDock = computed(
+  () =>
+    !isWideMenu.value &&
+    mainNavigation.some((item) => item.path === mainDestinationFor(route.path)),
+)
+const isMainPath = (path: string) =>
+  mainNavigation.some((item) => item.path === mainDestinationFor(path))
+
+function onSearchShortcut(event: KeyboardEvent) {
+  if (
+    event.defaultPrevented ||
+    !(event.ctrlKey || event.metaKey) ||
+    event.key.toLowerCase() !== 'k'
+  )
+    return
+  if (event.repeat || event.altKey || event.shiftKey || isReaderRoutePath(route.path)) return
+  if (document.querySelector('ion-modal.show-modal, ion-alert:not(.overlay-hidden)')) return
+  event.preventDefault()
+  closeLeftMenu()
+  rightMenuOpen.value = false
+  homeSearchFocusRequested.value = true
+  if (route.path !== '/home') {
+    void router.push('/home')
+  }
+}
+
+onMounted(() => {
+  if (import.meta.env.MODE === 'desktop') window.addEventListener('keydown', onSearchShortcut)
+})
 
 const navigateFromDesktopRouteTrail = (payload: { path: string; trailIndex: number }) => {
   pendingTrailTargetIndex = payload.trailIndex
@@ -197,6 +246,12 @@ router.beforeEach((to, from) => {
   const trailTargetIndex = pendingTrailTargetIndex
   pendingHistoryNavigation = null
   pendingTrailTargetIndex = null
+  if (to.path === '/download' && from.path === to.path && historyNavigation === null) return
+
+  isDestinationChange.value =
+    isMainPath(from.path) &&
+    isMainPath(to.path) &&
+    mainDestinationFor(to.path) !== mainDestinationFor(from.path)
 
   if (historyNavigation === 'back' || trailTargetIndex !== null) {
     isBack.value = true
@@ -236,12 +291,19 @@ router.afterEach((to) => {
   syncReaderRouteSnapshot(to.path, to.fullPath)
 })
 
-const transitionName = computed(() => (isBack.value ? 'page-slide-back' : 'page-slide-forward'))
+const transitionName = computed(() => {
+  if (isDestinationChange.value) return 'page-switch'
+  return isBack.value ? 'page-slide-back' : 'page-slide-forward'
+})
 
-const onAfterEnter = (el: Element) => {
-  const ht = el as HTMLElement
-  ht.style.removeProperty('transform')
-  ht.style.removeProperty('opacity')
+const activatePage = (el: Element) => {
+  el.removeAttribute('inert')
+  el.removeAttribute('aria-hidden')
+}
+
+const deactivatePage = (el: Element) => {
+  el.setAttribute('inert', '')
+  el.setAttribute('aria-hidden', 'true')
 }
 
 const keepAliveNames = computed(() =>
@@ -569,6 +631,8 @@ onMounted(async () => {
 })
 
 onBeforeUnmount(() => {
+  window.removeEventListener('keydown', onSearchShortcut)
+  document.removeEventListener('pagehide', refreshReaderSavedAt)
   removeHistoryListener()
   clientStateObservationGeneration++
   if (clientStatePollTimer) clearTimeout(clientStatePollTimer)
@@ -588,6 +652,8 @@ onBeforeUnmount(() => {
 
 <style>
 .app-shell {
+  --jq-dock-height: 64px;
+  --jq-dock-clearance: 0px;
   position: relative;
   display: flex;
   flex: 1 1 auto;
@@ -596,6 +662,39 @@ onBeforeUnmount(() => {
   min-width: 0;
   min-height: 0;
   overflow: hidden;
+}
+
+.app-shell.has-bottom-dock {
+  --jq-dock-clearance: calc(var(--jq-dock-height) + 12px);
+}
+
+.dock-slot {
+  position: absolute;
+  z-index: 25;
+  inset: auto max(12px, var(--ion-safe-area-right, 0px))
+    calc(8px + var(--ion-safe-area-bottom, 0px)) max(12px, var(--ion-safe-area-left, 0px));
+  pointer-events: none;
+}
+
+.dock-slot > * {
+  pointer-events: auto;
+}
+
+.has-bottom-dock .page-view-container .ion-page > ion-content {
+  --padding-bottom: calc(var(--jq-dock-clearance) + var(--ion-safe-area-bottom, 0px));
+}
+
+.has-bottom-dock .page-view-container ion-content::part(scroll) {
+  scroll-padding-block-end: calc(var(--jq-dock-clearance) + var(--ion-safe-area-bottom, 0px));
+}
+
+.dock-slot-hidden {
+  visibility: hidden;
+}
+
+.ion-page-container:has(.multi-select-overlay, .batch-progress-overlay) .dock-slot,
+.ion-page-container:has(ion-content :is(input:not([type='checkbox']), textarea):focus) .dock-slot {
+  visibility: hidden;
 }
 
 .ion-page-container {
@@ -643,35 +742,65 @@ onBeforeUnmount(() => {
   }
 }
 
-/* 页面过渡动画 */
+.page-switch-enter-active,
+.page-switch-leave-active,
 .page-slide-forward-enter-active,
 .page-slide-forward-leave-active,
 .page-slide-back-enter-active,
 .page-slide-back-leave-active {
   transition:
-    transform 0.22s cubic-bezier(0.22, 0, 0, 1),
-    opacity 0.22s cubic-bezier(0.22, 0, 0, 1);
+    transform 290ms var(--jq-motion-decelerate),
+    opacity 190ms ease-out;
 }
 
-/* 前进：页面从右滑入，旧页向左退出 */
+.page-switch-enter-active,
+.page-slide-forward-enter-active,
+.page-slide-back-leave-active {
+  z-index: 2;
+}
+
+.page-switch-leave-active,
+.page-slide-forward-leave-active,
+.page-slide-back-leave-active {
+  pointer-events: none;
+}
+
+.page-switch-enter-from {
+  opacity: 0;
+  transform: translate3d(0, 8px, 0);
+}
+
+.page-switch-leave-to {
+  opacity: 0;
+}
+
 .page-slide-forward-enter-from {
-  transform: translateX(36px);
+  transform: translate3d(min(9vw, 76px), 0, 0);
   opacity: 0;
 }
 
 .page-slide-forward-leave-to {
-  transform: translateX(-24px);
+  transform: translate3d(-20px, 0, 0);
   opacity: 0;
 }
 
-/* 后退：页面从左滑入，旧页向右退出 */
 .page-slide-back-enter-from {
-  transform: translateX(-24px);
-  opacity: 0;
+  transform: translate3d(-20px, 0, 0);
 }
 
 .page-slide-back-leave-to {
-  transform: translateX(36px);
+  transform: translate3d(min(9vw, 76px), 0, 0);
   opacity: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .page-switch-enter-active,
+  .page-switch-leave-active,
+  .page-slide-forward-enter-active,
+  .page-slide-forward-leave-active,
+  .page-slide-back-enter-active,
+  .page-slide-back-leave-active {
+    transition: none;
+  }
 }
 </style>

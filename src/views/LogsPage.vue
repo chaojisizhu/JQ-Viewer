@@ -294,7 +294,7 @@ onUnmounted(() => {
 .toolbar-title {
   font-size: 16px;
   font-weight: 600;
-  color: #4c2a18;
+  color: var(--jq-text);
 }
 
 .logs-page {
@@ -307,23 +307,23 @@ onUnmounted(() => {
   justify-content: space-between;
   gap: 12px;
   margin-bottom: 10px;
-  color: #8c6b5a;
+  color: var(--jq-muted);
   font-size: 12px;
 }
 
 .logs-state {
   padding: 28px 16px;
   border-radius: 12px;
-  background: #fff;
-  color: #8c6b5a;
+  background: var(--jq-card);
+  color: var(--jq-muted);
   text-align: center;
 }
 
 .log-files {
   margin-bottom: 12px;
-  border: 1px solid #f0e2d9;
+  border: 1px solid var(--jq-line);
   border-radius: 12px;
-  background: #fff;
+  background: var(--jq-card);
 }
 
 .log-file-row {
@@ -339,7 +339,7 @@ onUnmounted(() => {
   align-items: center;
   justify-content: space-between;
   margin-bottom: 6px;
-  color: #8c6b5a;
+  color: var(--jq-muted);
   font-size: 12px;
 }
 
@@ -368,12 +368,12 @@ onUnmounted(() => {
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
-  color: #4c2a18;
+  color: var(--jq-text);
   font-size: 14px;
 }
 
 .log-file-meta {
-  color: #b89a84;
+  color: var(--jq-muted);
   font:
     11px ui-monospace,
     SFMono-Regular,
@@ -388,7 +388,7 @@ onUnmounted(() => {
 }
 
 .logs-error {
-  color: #b04a45;
+  color: var(--ion-color-danger);
 }
 
 .log-output {
@@ -397,7 +397,7 @@ onUnmounted(() => {
   margin: 0;
   overflow: auto;
   padding: 14px;
-  border: 1px solid #f0e2d9;
+  border: 1px solid var(--jq-line);
   border-radius: 12px;
   background: #211a17;
   color: #f6eee9;
@@ -411,7 +411,7 @@ onUnmounted(() => {
 }
 
 ion-button ion-icon {
-  color: #8c6b5a;
+  color: var(--jq-muted);
 }
 
 .log-export-dialog {
@@ -420,7 +420,7 @@ ion-button ion-icon {
   width: 100%;
   flex-direction: column;
   padding: 0 18px;
-  background: linear-gradient(180deg, #fffaf6 0%, #fff3eb 100%);
+  background: linear-gradient(180deg, var(--jq-card) 0%, var(--jq-block) 100%);
 }
 
 .sheet-backdrop {
@@ -443,8 +443,8 @@ ion-button ion-icon {
   padding-bottom: var(--ion-safe-area-bottom);
   overflow: hidden;
   border-radius: 20px 20px 0 0;
-  background: linear-gradient(180deg, #fffaf6 0%, #fff3eb 100%);
-  box-shadow: 0 -8px 36px rgb(76 42 24 / 0.16);
+  background: linear-gradient(180deg, var(--jq-card) 0%, var(--jq-block) 100%);
+  box-shadow: none;
   animation: slideUp 0.25s ease-out;
 }
 
@@ -474,7 +474,7 @@ ion-button ion-icon {
 
 .log-export-header h2 {
   margin: 0;
-  color: #4c2a18;
+  color: var(--jq-text);
   font-size: 17px;
   font-weight: 600;
 }
@@ -489,21 +489,21 @@ ion-button ion-icon {
   border: 0;
   border-radius: 50%;
   background: transparent;
-  color: #b89a84;
+  color: var(--jq-muted);
   cursor: pointer;
   font-size: 22px;
 }
 
 .sheet-close:active {
-  background: #f0d8c8;
+  background: var(--jq-inset);
 }
 
 .log-export-dialog .log-files {
   max-height: min(40vh, 280px);
   overflow: auto;
-  border-color: #f0d8c8;
+  border-color: var(--jq-line);
   border-radius: 10px;
-  background: #fefcf9;
+  background: var(--jq-card);
 }
 
 @media (min-width: 1264px) {
@@ -514,7 +514,7 @@ ion-button ion-icon {
 
 .log-export-dialog .log-selection-header {
   margin-bottom: 6px;
-  color: #b89a84;
+  color: var(--jq-muted);
 }
 
 .log-export-dialog .log-file-row {
@@ -525,18 +525,18 @@ ion-button ion-icon {
 }
 
 .log-export-dialog .log-file-row + .log-file-row {
-  border-top-color: #f5ebe4;
+  border-top-color: var(--jq-line);
 }
 
 .log-export-dialog .log-file-row:active {
-  background: #fdf5ef;
+  background: var(--jq-card);
 }
 
 .log-export-dialog .log-file-row input {
   width: 18px;
   height: 18px;
   flex-shrink: 0;
-  accent-color: #bf8350;
+  accent-color: var(--ion-color-primary);
 }
 
 .log-export-footer {
@@ -562,13 +562,13 @@ ion-button ion-icon {
 }
 
 .log-export-footer .btn-cancel {
-  background: #f0e4db;
-  color: #8a6048;
+  background: var(--jq-inset);
+  color: var(--jq-muted);
 }
 
 .log-export-footer .btn-confirm {
-  background: #e8843c;
-  color: #fff;
+  background: var(--ion-color-primary);
+  color: var(--ion-color-primary-contrast);
 }
 
 .spinning {

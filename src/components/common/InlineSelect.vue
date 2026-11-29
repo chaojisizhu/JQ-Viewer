@@ -98,7 +98,7 @@ onBeforeUnmount(() => {
 
 .select-label {
   padding: 0 4px;
-  color: #8a6048;
+  color: var(--jq-muted);
   font-size: 12px;
   font-weight: 600;
   letter-spacing: 0.5px;
@@ -111,21 +111,21 @@ onBeforeUnmount(() => {
   width: 100%;
   min-height: 36px;
   padding: 0 14px;
-  border: 1px solid #ead1c1;
+  border: 1px solid var(--jq-line);
   border-radius: 16px;
-  color: #4c2a18;
-  background: #fffaf6;
+  color: var(--jq-text);
+  background: var(--jq-card);
   font: inherit;
   font-size: 13px;
   text-align: left;
 }
 
 .select-trigger.open {
-  border-color: #c06f45;
+  border-color: var(--ion-color-primary);
 }
 
 .select-trigger:focus-visible {
-  outline: 2px solid #c06f45;
+  outline: 2px solid var(--ion-color-primary);
   outline-offset: -3px;
 }
 
@@ -151,10 +151,10 @@ onBeforeUnmount(() => {
   gap: 2px;
   padding: 5px;
   overflow: auto;
-  border: 1px solid #ead1c1;
+  border: 1px solid var(--jq-line);
   border-radius: 12px;
-  background: #fffaf6;
-  box-shadow: 0 8px 22px rgb(76 42 24 / 0.18);
+  background: var(--jq-card);
+  box-shadow: var(--jq-float-shadow);
 }
 
 .select-option {
@@ -162,7 +162,7 @@ onBeforeUnmount(() => {
   padding: 0 10px;
   border: 0;
   border-radius: 8px;
-  color: #704631;
+  color: var(--jq-muted);
   background: transparent;
   font: inherit;
   font-size: 13px;
@@ -170,13 +170,13 @@ onBeforeUnmount(() => {
 }
 
 .select-option.selected {
-  color: #c06f45;
-  background: #fff1e7;
+  color: var(--ion-color-primary);
+  background: var(--jq-block);
   font-weight: 600;
 }
 
 .select-option:focus-visible {
-  outline: 2px solid #c06f45;
+  outline: 2px solid var(--ion-color-primary);
   outline-offset: -2px;
 }
 

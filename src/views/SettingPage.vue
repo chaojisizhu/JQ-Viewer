@@ -1,15 +1,17 @@
 <template>
   <IonPage>
     <IonHeader class="ion-no-border">
-      <IonToolbar>
-        <div class="toolbar-start">
+      <IonToolbar class="settings-toolbar">
+        <div class="settings-toolbar-content">
           <MenuToggleButton />
+          <span class="toolbar-title">设置</span>
         </div>
-        <div class="toolbar-title">设置</div>
       </IonToolbar>
     </IonHeader>
     <IonContent ref="contentRef" :scroll-events="true" @ion-scroll="handleScroll">
       <div class="settings-list desktop-page-content">
+        <h2 class="section-label">外观</h2>
+        <AppearancePicker />
         <!-- 分组：图片缓存 -->
         <div class="section-label">图片缓存</div>
         <div class="card">
@@ -209,9 +211,10 @@
             </div>
             <div class="row-right">
               <IonToggle
+                mode="ios"
                 :checked="brightnessFollowSystem"
+                aria-label="跟随系统亮度"
                 :disabled="!readerCapabilities.brightness.available"
-                color="warning"
                 @ion-change="onBrightnessFollowSystemChange"
               />
             </div>
@@ -226,7 +229,7 @@
               :max="1"
               :step="0.05"
               :value="brightnessValue"
-              color="warning"
+              color="primary"
               @ion-change="onBrightnessChange"
             />
           </div>
@@ -248,9 +251,10 @@
             </div>
             <div class="row-right">
               <IonToggle
+                mode="ios"
                 :checked="keepScreenOn"
+                aria-label="防止熄屏"
                 :disabled="!readerCapabilities.keepAwake.available"
-                color="warning"
                 @ion-change="onKeepScreenOnChange"
               />
             </div>
@@ -273,9 +277,10 @@
             </div>
             <div class="row-right">
               <IonToggle
+                mode="ios"
                 :checked="volumeNavigation"
+                aria-label="音量键翻页"
                 :disabled="!readerCapabilities.volumeKeys.available"
-                color="warning"
                 @ion-change="onVolumeNavigationChange"
               />
             </div>
@@ -372,9 +377,9 @@
             </div>
             <div class="row-right">
               <IonToggle
+                mode="ios"
                 :checked="autoShowToolbarAtEnd"
                 aria-label="阅读结束时展开工具栏"
-                color="warning"
                 @ion-change="onAutoShowToolbarAtEndChange"
               />
             </div>
@@ -411,8 +416,8 @@
             </div>
             <div class="row-right">
               <IonToggle
+                mode="ios"
                 :checked="downloadPublic"
-                color="warning"
                 @ion-change="onDownloadPublicChange"
               />
             </div>
@@ -428,7 +433,7 @@
               <span class="row-subtitle">开启后可在批量解析时通过图片上传识别 ID</span>
             </div>
             <div class="row-right">
-              <IonToggle :checked="ocrEnabled" color="warning" @ion-change="onOcrEnabledChange" />
+              <IonToggle mode="ios" :checked="ocrEnabled" @ion-change="onOcrEnabledChange" />
             </div>
           </div>
         </div>
@@ -649,6 +654,7 @@ import type { ListenerHandle } from '@/runtime/BackendEvents'
 import { RuntimeError } from '@/runtime/errors'
 import { getRuntime } from '@/runtime/runtimeContext'
 import MenuToggleButton from '@/components/common/MenuToggleButton.vue'
+import AppearancePicker from '@/components/common/AppearancePicker.vue'
 import { createAppAlert } from '@/services/AppAlertService'
 import { JmcomicService, sanitizeError, showToast } from '@/services/JmcomicService'
 import { persistReaderSettingValue } from '@/services/ReaderSettingPersistence'
@@ -1405,28 +1411,28 @@ async function saveAutoPlayInterval(value: number, input?: HTMLInputElement) {
 </script>
 
 <style scoped>
-.toolbar-start {
-  box-sizing: border-box;
-  width: 100%;
-  padding: 0 0 8px 14px;
+.settings-toolbar {
+  --min-height: 56px;
+}
+
+.settings-toolbar-content {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 56px;
+  padding-inline: 14px;
 }
 
 .toolbar-title {
-  position: absolute;
-  left: 50%;
-  transform: translateX(-50%);
+  color: var(--jq-text);
   font-size: 16px;
-  font-weight: 600;
-  color: #4c2a18;
+  font-weight: 650;
 }
 
-:deep(ion-header),
-:deep(ion-toolbar) {
-  overflow: visible;
-}
-
-:deep(ion-toolbar) {
-  --min-height: auto;
+@media (min-width: 960px) {
+  .settings-toolbar {
+    display: none;
+  }
 }
 
 .settings-list {
@@ -1441,16 +1447,16 @@ async function saveAutoPlayInterval(value: number, input?: HTMLInputElement) {
 .section-label {
   font-size: 12px;
   font-weight: 600;
-  color: #b89a84;
+  color: var(--jq-muted);
   text-transform: uppercase;
   letter-spacing: 0.5px;
   margin: 20px 0 8px 6px;
 }
 
 .card {
-  background: #fff;
+  background: var(--jq-card);
   border-radius: 14px;
-  box-shadow: 0 2px 12px rgba(115, 67, 38, 0.06);
+  box-shadow: none;
   overflow: hidden;
 }
 
@@ -1463,7 +1469,7 @@ async function saveAutoPlayInterval(value: number, input?: HTMLInputElement) {
 }
 
 .row.divider {
-  border-top: 1px solid #f5ebe4;
+  border-top: 1px solid var(--jq-line);
 }
 
 .capability-unavailable {
@@ -1486,12 +1492,12 @@ async function saveAutoPlayInterval(value: number, input?: HTMLInputElement) {
 }
 
 .row-action:focus-visible {
-  outline: 2px solid #e8843c;
+  outline: 2px solid var(--ion-color-primary);
   outline-offset: -2px;
 }
 
 .row.action:active {
-  background: #faf4ef;
+  background: var(--jq-block);
 }
 
 .row-left {
@@ -1504,7 +1510,7 @@ async function saveAutoPlayInterval(value: number, input?: HTMLInputElement) {
 
 .row-title {
   font-size: 15px;
-  color: #4c2a18;
+  color: var(--jq-text);
   font-weight: 500;
 }
 
@@ -1521,29 +1527,29 @@ async function saveAutoPlayInterval(value: number, input?: HTMLInputElement) {
   width: 20px;
   height: 20px;
   padding: 0;
-  color: #8c6b5a;
+  color: var(--jq-muted);
   background: transparent;
   font-size: 16px;
 }
 
 .row-subtitle {
   font-size: 12px;
-  color: #b89a84;
+  color: var(--jq-muted);
 }
 
 .row-value {
   font-size: 14px;
-  color: #8c6b5a;
+  color: var(--jq-muted);
 }
 
 .capability-status {
   flex-shrink: 0;
   font-size: 12px;
-  color: #4f7a52;
+  color: var(--ion-color-success);
 }
 
 .capability-status.unavailable {
-  color: #9a7560;
+  color: var(--jq-muted);
 }
 
 .row-right {
@@ -1573,7 +1579,7 @@ async function saveAutoPlayInterval(value: number, input?: HTMLInputElement) {
   left: 50%;
   width: 2px;
   height: 16px;
-  background: #b89a84;
+  background: var(--jq-muted);
   content: '';
   pointer-events: none;
   transform: translate(-50%, -50%);
@@ -1588,7 +1594,7 @@ async function saveAutoPlayInterval(value: number, input?: HTMLInputElement) {
   outline: 0;
   box-shadow: none;
   background: transparent;
-  accent-color: #f0a060;
+  accent-color: var(--ion-color-primary);
 }
 
 .auto-play-slider::-webkit-slider-runnable-track {
@@ -1596,19 +1602,19 @@ async function saveAutoPlayInterval(value: number, input?: HTMLInputElement) {
   border-radius: 3px;
   background: linear-gradient(
     to right,
-    #f0e4db 0%,
-    #f0e4db var(--slider-fill-start),
-    #f0a060 var(--slider-fill-start),
-    #f0a060 var(--slider-fill-end),
-    #f0e4db var(--slider-fill-end),
-    #f0e4db 100%
+    var(--jq-inset) 0%,
+    var(--jq-inset) var(--slider-fill-start),
+    var(--ion-color-primary) var(--slider-fill-start),
+    var(--ion-color-primary) var(--slider-fill-end),
+    var(--jq-inset) var(--slider-fill-end),
+    var(--jq-inset) 100%
   );
 }
 
 .auto-play-slider::-moz-range-track {
   height: 4px;
   border-radius: 3px;
-  background: #f0e4db;
+  background: var(--jq-inset);
 }
 
 .auto-play-slider::-moz-range-progress {
@@ -1625,7 +1631,7 @@ async function saveAutoPlayInterval(value: number, input?: HTMLInputElement) {
   -webkit-appearance: none;
   border: 0;
   border-radius: 50%;
-  background: #f0a060;
+  background: var(--ion-color-primary);
   box-shadow: none;
 }
 
@@ -1634,12 +1640,12 @@ async function saveAutoPlayInterval(value: number, input?: HTMLInputElement) {
   height: 18px;
   border: 0;
   border-radius: 50%;
-  background: #f0a060;
+  background: var(--ion-color-primary);
   box-shadow: none;
 }
 
 .auto-play-slider:focus-visible {
-  outline: 2px solid #f0a060;
+  outline: 2px solid var(--ion-color-primary);
   outline-offset: 2px;
 }
 
@@ -1649,28 +1655,28 @@ async function saveAutoPlayInterval(value: number, input?: HTMLInputElement) {
   height: 20px;
   margin-left: 8px;
   font-size: 20px;
-  color: #c4a494;
+  color: var(--jq-muted);
 }
 
 .num-input {
   width: 60px;
   height: 32px;
-  border: 1px solid #e0cfc4;
+  border: 1px solid var(--jq-line);
   border-radius: 8px;
   text-align: center;
   font-size: 14px;
-  color: #4c2a18;
-  background: #fdfaf8;
+  color: var(--jq-text);
+  background: var(--jq-card);
   outline: none;
 }
 
 .num-input:focus {
-  border-color: #f0a060;
+  border-color: var(--ion-color-primary);
 }
 
 .unit {
   font-size: 13px;
-  color: #b89a84;
+  color: var(--jq-muted);
 }
 
 .reader-width-right {
@@ -1686,7 +1692,7 @@ async function saveAutoPlayInterval(value: number, input?: HTMLInputElement) {
   outline: 0;
   box-shadow: none;
   background: transparent;
-  accent-color: #f0a060;
+  accent-color: var(--ion-color-primary);
 }
 
 .reader-width-right input[type='range']::-webkit-slider-runnable-track {
@@ -1694,23 +1700,23 @@ async function saveAutoPlayInterval(value: number, input?: HTMLInputElement) {
   border-radius: 3px;
   background: linear-gradient(
     to right,
-    #f0a060 0%,
-    #f0a060 var(--width-progress),
-    #f0e4db var(--width-progress),
-    #f0e4db 100%
+    var(--ion-color-primary) 0%,
+    var(--ion-color-primary) var(--width-progress),
+    var(--jq-inset) var(--width-progress),
+    var(--jq-inset) 100%
   );
 }
 
 .reader-width-right input[type='range']::-moz-range-track {
   height: 4px;
   border-radius: 3px;
-  background: #f0e4db;
+  background: var(--jq-inset);
 }
 
 .reader-width-right input[type='range']::-moz-range-progress {
   height: 4px;
   border-radius: 3px;
-  background: #f0a060;
+  background: var(--ion-color-primary);
 }
 
 .reader-width-right input[type='range']::-webkit-slider-thumb {
@@ -1721,7 +1727,7 @@ async function saveAutoPlayInterval(value: number, input?: HTMLInputElement) {
   -webkit-appearance: none;
   border: 0;
   border-radius: 50%;
-  background: #f0a060;
+  background: var(--ion-color-primary);
   box-shadow: none;
 }
 
@@ -1730,12 +1736,12 @@ async function saveAutoPlayInterval(value: number, input?: HTMLInputElement) {
   height: 18px;
   border: 0;
   border-radius: 50%;
-  background: #f0a060;
+  background: var(--ion-color-primary);
   box-shadow: none;
 }
 
 .reader-width-right input[type='range']:focus-visible {
-  outline: 2px solid #f0a060;
+  outline: 2px solid var(--ion-color-primary);
   outline-offset: 2px;
 }
 
@@ -1743,21 +1749,21 @@ async function saveAutoPlayInterval(value: number, input?: HTMLInputElement) {
 .usage-bar {
   width: 80px;
   height: 6px;
-  background: #f0e4db;
+  background: var(--jq-inset);
   border-radius: 3px;
   overflow: hidden;
 }
 
 .usage-fill {
   height: 100%;
-  background: linear-gradient(135deg, #f0a060, #e8843c);
+  background: linear-gradient(135deg, var(--ion-color-primary), var(--ion-color-primary));
   border-radius: 3px;
   transition: width 0.3s ease;
 }
 
 .usage-text {
   font-size: 12px;
-  color: #b89a84;
+  color: var(--jq-muted);
   width: 30px;
   text-align: right;
 }
@@ -1766,19 +1772,19 @@ async function saveAutoPlayInterval(value: number, input?: HTMLInputElement) {
 .text-input {
   width: 160px;
   height: 32px;
-  border: 1px solid #e0cfc4;
+  border: 1px solid var(--jq-line);
   border-radius: 8px;
   padding: 0 10px;
   text-align: left;
   font-size: 13px;
-  color: #4c2a18;
-  background: #fdfaf8;
+  color: var(--jq-text);
+  background: var(--jq-card);
   outline: none;
   font-family: monospace;
 }
 
 .text-input:focus {
-  border-color: #f0a060;
+  border-color: var(--ion-color-primary);
 }
 
 .var-tags {
@@ -1792,15 +1798,15 @@ async function saveAutoPlayInterval(value: number, input?: HTMLInputElement) {
   display: inline-block;
   padding: 2px 8px;
   border-radius: 999px;
-  background: #fff0e7;
-  color: #9b5a35;
+  background: var(--jq-block);
+  color: var(--jq-muted);
   font-size: 11px;
   font-family: monospace;
 }
 
 .var-tag.tag-cond {
-  background: #fdf0f0;
-  color: #b06060;
+  background: var(--jq-danger-soft);
+  color: var(--ion-color-danger);
   font-style: italic;
 }
 
@@ -1821,7 +1827,7 @@ async function saveAutoPlayInterval(value: number, input?: HTMLInputElement) {
 }
 
 .relocation-dialog {
-  background: #fff;
+  background: var(--jq-card);
   border-radius: 16px;
   padding: 32px 28px 24px;
   width: 300px;
@@ -1832,20 +1838,20 @@ async function saveAutoPlayInterval(value: number, input?: HTMLInputElement) {
 .relocation-title {
   font-size: 16px;
   font-weight: 600;
-  color: #4c2a18;
+  color: var(--jq-text);
   margin-bottom: 20px;
 }
 
 .relocation-progress-bar {
   height: 8px;
-  background: #f0e4db;
+  background: var(--jq-inset);
   border-radius: 4px;
   overflow: hidden;
 }
 
 .relocation-progress-fill {
   height: 100%;
-  background: linear-gradient(135deg, #f0a060, #e8843c);
+  background: linear-gradient(135deg, var(--ion-color-primary), var(--ion-color-primary));
   border-radius: 4px;
   transition: width 0.25s ease;
 }
@@ -1853,25 +1859,25 @@ async function saveAutoPlayInterval(value: number, input?: HTMLInputElement) {
 .relocation-percent {
   font-size: 28px;
   font-weight: 700;
-  color: #e8843c;
+  color: var(--ion-color-primary);
   margin: 12px 0 8px;
 }
 
 .relocation-count {
   font-size: 13px;
-  color: #8c6b5a;
+  color: var(--jq-muted);
   margin-bottom: 4px;
 }
 
 .relocation-phase {
   font-size: 12px;
-  color: #b89a84;
+  color: var(--jq-muted);
   margin-bottom: 2px;
 }
 
 .relocation-file {
   font-size: 11px;
-  color: #c4a494;
+  color: var(--jq-muted);
   margin-bottom: 16px;
   word-break: break-all;
   max-height: 32px;
@@ -1880,23 +1886,27 @@ async function saveAutoPlayInterval(value: number, input?: HTMLInputElement) {
 
 .relocation-warning {
   font-size: 12px;
-  color: #d4a08a;
+  color: var(--jq-muted);
   margin-top: 8px;
 }
 
 /* 分段按钮 */
 .segmented {
   display: flex;
-  border: 1px solid #e0cfc4;
-  border-radius: 8px;
-  overflow: hidden;
+  gap: 4px;
+  padding: 4px;
+  border-radius: 19px;
+  background: var(--jq-block);
 }
 
 .seg-btn {
-  padding: 6px 14px;
+  min-height: 34px;
+  min-width: 46px;
+  padding: 4px 11px;
   border: 0;
-  background: #fdfaf8;
-  color: #8c6b5a;
+  border-radius: 15px;
+  background: var(--jq-inset);
+  color: var(--jq-text);
   font-size: 13px;
   font-weight: 500;
   cursor: pointer;
@@ -1905,13 +1915,39 @@ async function saveAutoPlayInterval(value: number, input?: HTMLInputElement) {
     color 0.15s;
 }
 
-.seg-btn:not(:last-child) {
-  border-right: 1px solid #e0cfc4;
+.seg-btn.active {
+  background: var(--jq-control-blue);
+  color: #fff;
 }
 
-.seg-btn.active {
-  background: #f0a060;
-  color: #fff;
+ion-toggle {
+  --track-background: var(--jq-switch-track);
+  --track-background-checked: var(--jq-control-blue);
+  --handle-background: var(--jq-switch-thumb-off);
+  --handle-background-checked: #fff;
+  --handle-width: 21px;
+  --handle-height: 21px;
+  --handle-max-height: 21px;
+  --handle-border-radius: 50%;
+  --handle-transition: transform 300ms var(--jq-motion-spring), background-color 190ms ease;
+  --handle-spacing: 4px;
+  --handle-box-shadow: none;
+  width: 49px;
+}
+
+ion-toggle::part(track) {
+  width: 49px;
+  height: 29px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ion-toggle {
+    --handle-transition: none;
+  }
+
+  .seg-btn {
+    transition: none;
+  }
 }
 
 /* 文件导出设置 */
@@ -1929,12 +1965,12 @@ async function saveAutoPlayInterval(value: number, input?: HTMLInputElement) {
   height: 32px;
   line-height: 32px;
   padding: 0 10px;
-  background: #fdf5ef;
-  border: 1px solid #f0d8c8;
+  background: var(--jq-card);
+  border: 1px solid var(--jq-line);
   border-radius: 8px;
   font-size: 12px;
   font-family: monospace;
-  color: #4c2a18;
+  color: var(--jq-text);
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -1943,10 +1979,10 @@ async function saveAutoPlayInterval(value: number, input?: HTMLInputElement) {
 .browse-btn {
   height: 32px;
   padding: 0 12px;
-  border: 1px solid #f0a060;
+  border: 1px solid var(--ion-color-primary);
   border-radius: 8px;
-  background: #fff0e7;
-  color: #e8843c;
+  background: var(--jq-block);
+  color: var(--ion-color-primary);
   font-size: 13px;
   font-weight: 500;
   cursor: pointer;
@@ -1955,16 +1991,16 @@ async function saveAutoPlayInterval(value: number, input?: HTMLInputElement) {
 }
 
 .browse-btn:active {
-  background: #fde0c8;
+  background: var(--jq-inset);
 }
 
 .reset-mini-btn {
   height: 32px;
   padding: 0 8px;
-  border: 1px solid #e0cfc4;
+  border: 1px solid var(--jq-line);
   border-radius: 8px;
-  background: #fdfaf8;
-  color: #b89a84;
+  background: var(--jq-card);
+  color: var(--jq-muted);
   font-size: 12px;
   cursor: pointer;
   white-space: nowrap;
@@ -1972,7 +2008,7 @@ async function saveAutoPlayInterval(value: number, input?: HTMLInputElement) {
 }
 
 .reset-mini-btn:active {
-  background: #f0e4db;
+  background: var(--jq-inset);
 }
 
 .template-row {
@@ -1991,7 +2027,7 @@ async function saveAutoPlayInterval(value: number, input?: HTMLInputElement) {
 
 .render-label {
   font-size: 11px;
-  color: #c4a494;
+  color: var(--jq-muted);
   font-family: monospace;
   flex-shrink: 0;
   padding-top: 1px;
@@ -2000,7 +2036,7 @@ async function saveAutoPlayInterval(value: number, input?: HTMLInputElement) {
 .render-value {
   font-size: 12px;
   font-family: monospace;
-  color: #8a6048;
+  color: var(--jq-muted);
   word-break: break-all;
 }
 
@@ -2013,9 +2049,9 @@ async function saveAutoPlayInterval(value: number, input?: HTMLInputElement) {
 /* 亮度滑块 */
 .brightness-slider {
   flex: 1;
-  --bar-background: #f0e4db;
-  --bar-background-active: #f0a060;
-  --knob-background: #f0a060;
+  --bar-background: var(--jq-inset);
+  --bar-background-active: var(--ion-color-primary);
+  --knob-background: var(--ion-color-primary);
   --knob-size: 18px;
   --height: 4px;
 }

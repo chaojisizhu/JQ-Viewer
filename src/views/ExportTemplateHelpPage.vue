@@ -139,7 +139,7 @@ const templateExamples = [
 .toolbar-title {
   font-size: 16px;
   font-weight: 600;
-  color: #4c2a18;
+  color: var(--jq-text);
 }
 
 .pdf-template-help-toolbar {
@@ -162,16 +162,16 @@ const templateExamples = [
 .section-label {
   font-size: 12px;
   font-weight: 600;
-  color: #b89a84;
+  color: var(--jq-muted);
   text-transform: uppercase;
   letter-spacing: 0.5px;
   margin: 20px 0 8px 6px;
 }
 
 .card {
-  background: #fff;
+  background: var(--jq-card);
   border-radius: 14px;
-  box-shadow: 0 2px 12px rgba(115, 67, 38, 0.06);
+  box-shadow: none;
   padding: 16px;
 }
 
@@ -185,17 +185,17 @@ const templateExamples = [
   text-align: left;
   font-size: 11px;
   font-weight: 600;
-  color: #b89a84;
+  color: var(--jq-muted);
   text-transform: uppercase;
   padding-bottom: 10px;
-  border-bottom: 1px solid #f5ebe4;
+  border-bottom: 1px solid var(--jq-line);
 }
 
 .var-table td {
   padding: 10px 4px;
   font-size: 14px;
-  color: #4c2a18;
-  border-bottom: 1px solid #f5ebe4;
+  color: var(--jq-text);
+  border-bottom: 1px solid var(--jq-line);
 }
 
 .var-table tr:last-child td {
@@ -207,12 +207,12 @@ const templateExamples = [
 }
 
 .desc-col {
-  color: #8c6b5a;
+  color: var(--jq-muted);
   font-size: 13px;
 }
 
 .sample-col {
-  color: #b89a84;
+  color: var(--jq-muted);
   font-size: 12px;
   word-break: break-all;
 }
@@ -226,8 +226,8 @@ const templateExamples = [
   display: inline-block;
   padding: 2px 8px;
   border-radius: 999px;
-  background: #fff0e7;
-  color: #9b5a35;
+  background: var(--jq-block);
+  color: var(--jq-muted);
   font-size: 11px;
   font-family: monospace;
 }
@@ -237,22 +237,22 @@ const templateExamples = [
 }
 
 .var-tag.tag-cond {
-  background: #fdf0f0;
-  color: #b06060;
+  background: var(--jq-danger-soft);
+  color: var(--ion-color-danger);
   font-style: italic;
 }
 
 /* 帮助文本 */
 .help-text {
   font-size: 14px;
-  color: #4c2a18;
+  color: var(--jq-text);
   line-height: 1.7;
   margin: 0 0 12px;
 }
 
 .help-note {
   font-size: 12px;
-  color: #b89a84;
+  color: var(--jq-muted);
   margin: 12px 0 0;
   line-height: 1.6;
 }
@@ -268,7 +268,7 @@ const templateExamples = [
   align-items: flex-start;
   gap: 8px;
   font-size: 13px;
-  color: #4c2a18;
+  color: var(--jq-text);
   line-height: 1.6;
 }
 
@@ -277,8 +277,8 @@ const templateExamples = [
 }
 
 .tag-result {
-  background: #e8f5e9;
-  color: #2e7d32;
+  background: var(--jq-success-soft);
+  color: var(--ion-color-success);
   padding: 1px 6px;
   border-radius: 4px;
   font-family: monospace;
@@ -286,7 +286,7 @@ const templateExamples = [
 }
 
 .empty-result {
-  color: #c4a494;
+  color: var(--jq-muted);
   font-style: italic;
 }
 
@@ -298,7 +298,7 @@ const templateExamples = [
 }
 
 .example-item {
-  border-bottom: 1px solid #f5ebe4;
+  border-bottom: 1px solid var(--jq-line);
   padding-bottom: 14px;
 }
 
@@ -310,7 +310,7 @@ const templateExamples = [
 .example-usage {
   font-size: 12px;
   font-weight: 600;
-  color: #b89a84;
+  color: var(--jq-muted);
   margin-bottom: 6px;
 }
 
@@ -321,8 +321,8 @@ const templateExamples = [
 .tpl-text {
   font-family: monospace;
   font-size: 13px;
-  color: #b06060;
-  background: #fdf0f0;
+  color: var(--ion-color-danger);
+  background: var(--jq-danger-soft);
   padding: 2px 8px;
   border-radius: 4px;
   word-break: break-all;
@@ -330,15 +330,15 @@ const templateExamples = [
 
 .example-arrow {
   font-size: 12px;
-  color: #c4a494;
+  color: var(--jq-muted);
   padding: 2px 0;
 }
 
 .example-result {
   font-family: monospace;
   font-size: 12px;
-  color: #2e7d32;
-  background: #e8f5e9;
+  color: var(--ion-color-success);
+  background: var(--jq-success-soft);
   padding: 4px 10px;
   border-radius: 6px;
   word-break: break-all;

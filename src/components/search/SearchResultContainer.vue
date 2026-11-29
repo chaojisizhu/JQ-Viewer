@@ -101,12 +101,13 @@
             @click="handleItemClick(entry.item)"
           >
             <div class="cover-wrap">
-              <img
-                class="cover-img"
-                :src="entry.item.coverUrl"
-                :alt="entry.item.title"
-                loading="lazy"
-              />
+              <img class="cover-img" :src="entry.item.coverUrl" alt="" loading="lazy" />
+              <span
+                v-if="isGridMode && downloadedAlbumIds?.has(entry.item.id)"
+                class="offline-mark"
+              >
+                已下载
+              </span>
             </div>
             <slot
               v-if="!multiSelect"
@@ -116,9 +117,18 @@
               :index-in-page="entry.indexInPage"
             />
             <div class="item-info">
-              <h3 class="item-title">{{ entry.item.title }}</h3>
+              <h3 class="item-title">
+                <button type="button" @click.stop="handleItemClick(entry.item)">
+                  {{ entry.item.title }}
+                </button>
+              </h3>
               <template v-if="!isGridMode">
-                <div class="item-meta">ID: {{ entry.item.id }}</div>
+                <div class="item-meta">
+                  ID: {{ entry.item.id }}
+                  <span v-if="downloadedAlbumIds?.has(entry.item.id)" class="offline-mark">
+                    已下载
+                  </span>
+                </div>
                 <div v-if="entry.item.authors.length" class="item-meta">
                   作者：{{ entry.item.authors.join(' / ') }}
                 </div>
@@ -473,7 +483,7 @@ defineExpose<SearchResultContainerExposed>({
 .result-shell {
   --desktop-page-max-width: 1000px;
   margin: 12px 14px 86px;
-  color: #31251f;
+  color: var(--jq-text);
 }
 
 .result-toolbar {
@@ -485,8 +495,8 @@ defineExpose<SearchResultContainerExposed>({
   margin-bottom: 10px;
   padding: 9px 12px;
   border-radius: 18px;
-  background: #fffbf8;
-  box-shadow: 0 10px 24px rgb(76 42 24 / 0.08);
+  background: var(--jq-card);
+  box-shadow: none;
 }
 
 .toolbar-main {
@@ -498,7 +508,7 @@ defineExpose<SearchResultContainerExposed>({
 
 .result-summary {
   min-width: 0;
-  color: #785947;
+  color: var(--jq-muted);
   font-size: 12px;
   line-height: 1.45;
 }
@@ -514,8 +524,8 @@ defineExpose<SearchResultContainerExposed>({
   flex-shrink: 0;
   padding: 3px;
   border-radius: 999px;
-  background: #fff;
-  border: 1px solid rgb(250 156 105 / 0.42);
+  background: var(--jq-card);
+  border: 1px solid var(--jq-line);
 }
 
 .grid-columns-switch {
@@ -537,7 +547,7 @@ defineExpose<SearchResultContainerExposed>({
   padding: 0 12px;
   border-radius: 999px;
   background: transparent;
-  color: #8a6048;
+  color: var(--jq-muted);
   font-size: 12px;
   transition:
     background-color 0.2s ease,
@@ -550,10 +560,10 @@ defineExpose<SearchResultContainerExposed>({
   min-width: 36px;
   padding: 0 10px;
   border-radius: 999px;
-  background: #fff;
-  color: #8a6048;
+  background: var(--jq-card);
+  color: var(--jq-muted);
   font-size: 12px;
-  border: 1px solid rgb(250 156 105 / 0.42);
+  border: 1px solid var(--jq-line);
   transition:
     background-color 0.2s ease,
     color 0.2s ease,
@@ -562,14 +572,14 @@ defineExpose<SearchResultContainerExposed>({
 }
 
 .mode-btn.active {
-  background: rgb(250 156 105);
-  color: #fff;
+  background: var(--ion-color-primary);
+  color: var(--ion-color-primary-contrast);
 }
 
 .grid-columns-btn.active {
-  background: rgb(250 156 105);
-  color: #fff;
-  border-color: rgb(250 156 105);
+  background: var(--ion-color-primary);
+  color: var(--ion-color-primary-contrast);
+  border-color: var(--ion-color-primary);
 }
 
 .mode-btn:active,
@@ -586,7 +596,7 @@ defineExpose<SearchResultContainerExposed>({
 }
 
 .pull-indicator {
-  color: #9b6e57;
+  color: var(--jq-muted);
   pointer-events: none;
   transition:
     transform 0.18s ease,
@@ -617,16 +627,16 @@ defineExpose<SearchResultContainerExposed>({
 
 .pull-indicator-row.ready .pull-arrow {
   transform: rotate(180deg);
-  color: #fa9c69;
+  color: var(--ion-color-primary);
 }
 
 .pull-indicator-row.active {
-  color: #8e644c;
+  color: var(--jq-muted);
 }
 
 .pull-indicator-row.loading,
 .pull-indicator-row.ready {
-  color: #fa9c69;
+  color: var(--ion-color-primary);
 }
 
 .result-content {
@@ -640,23 +650,23 @@ defineExpose<SearchResultContainerExposed>({
   min-height: 220px;
   padding: 24px;
   border-radius: 24px;
-  background: linear-gradient(145deg, #fff8f2, #fff0e6);
-  color: #8a6048;
+  background: linear-gradient(145deg, var(--jq-card), var(--jq-block));
+  color: var(--jq-muted);
   text-align: center;
 }
 
 .state-card.error {
   flex-direction: column;
   gap: 14px;
-  color: #a43d2c;
+  color: var(--ion-color-danger);
 }
 
 .retry-btn {
   height: 34px;
   padding: 0 18px;
   border-radius: 999px;
-  background: rgb(250 156 105);
-  color: #fff;
+  background: var(--ion-color-primary);
+  color: var(--ion-color-primary-contrast);
 }
 
 .result-list {
@@ -669,13 +679,12 @@ defineExpose<SearchResultContainerExposed>({
   position: relative;
   display: flex;
   align-items: start;
-  gap: 10px;
+  gap: 12px;
   min-height: 108px;
-  padding: 0 10px 0 0;
-  border-radius: 12px;
-  background: #fffaf6;
-  box-shadow: 5px 12px 28px rgb(76 42 24 / 0.2);
-  transition: transform 0.16s ease;
+  padding: 9px;
+  border-radius: var(--jq-radius-lg);
+  background: var(--jq-card);
+  cursor: pointer;
 }
 
 .list-card.long-pressing:not(.entry-removing),
@@ -696,7 +705,7 @@ defineExpose<SearchResultContainerExposed>({
   height: 18px;
   flex-shrink: 0;
   transform: translateY(-50%);
-  accent-color: #bf8350;
+  accent-color: var(--ion-color-primary);
 }
 .multi-selected {
   opacity: 1 !important;
@@ -714,7 +723,7 @@ defineExpose<SearchResultContainerExposed>({
   align-items: center;
   justify-content: center;
   min-height: 52px;
-  color: #fa9c69;
+  color: var(--ion-color-primary);
 }
 
 .grid-loader {
@@ -724,15 +733,32 @@ defineExpose<SearchResultContainerExposed>({
 .grid-card {
   position: relative;
   overflow: hidden;
-  border-radius: 12px;
-  background: #fffaf6;
-  box-shadow: 5px 12px 28px rgb(76 42 24 / 0.2);
-  transition: transform 0.16s ease;
+  border-radius: var(--jq-radius-lg);
+  background: var(--jq-card);
+  cursor: pointer;
 }
 
-.list-card.downloaded,
-.grid-card.downloaded {
-  background: #f0faf3;
+.grid-card .offline-mark {
+  position: absolute;
+  inset: 8px 8px auto auto;
+  padding: 3px 7px;
+  border-radius: 999px;
+  background: var(--jq-success-soft);
+  color: var(--ion-color-success);
+  font-size: 10px;
+}
+
+.offline-mark {
+  margin-inline-start: 5px;
+  color: var(--ion-color-success);
+  font-weight: 650;
+}
+
+@media (hover: hover) {
+  .list-card:hover,
+  .grid-card:hover {
+    background: var(--jq-block);
+  }
 }
 
 .list-card.entry-removing,
@@ -754,7 +780,7 @@ defineExpose<SearchResultContainerExposed>({
 .cover-wrap {
   overflow: hidden;
   border-radius: 6px;
-  background: linear-gradient(145deg, #f3ded0, #ffece0);
+  background: linear-gradient(145deg, var(--jq-inset), var(--jq-inset));
 }
 
 .list-card .cover-wrap {
@@ -796,25 +822,32 @@ defineExpose<SearchResultContainerExposed>({
 }
 
 .item-title {
-  display: -webkit-box;
-  overflow: hidden;
   margin: 0;
-  color: #30201a;
-  font-size: 11px;
+  color: var(--jq-text);
+  font-size: 14px;
   font-weight: 700;
   line-height: 1.4;
-  -webkit-box-orient: vertical;
-  -webkit-line-clamp: 3;
   flex-shrink: 0;
 }
 
-.grid-card .item-title {
-  -webkit-line-clamp: 3;
+.item-title button {
+  display: -webkit-box;
+  overflow: hidden;
+  width: 100%;
+  padding: 0;
+  border-radius: 4px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
 }
 
 .item-meta {
-  color: #876653;
-  font-size: 11px;
+  color: var(--jq-muted);
+  font-size: 12px;
   line-height: 1.35;
   flex-shrink: 0;
 }
@@ -847,8 +880,8 @@ defineExpose<SearchResultContainerExposed>({
   overflow: hidden;
   padding: 3px 7px;
   border-radius: 999px;
-  background: #fff0e7;
-  color: #9b5a35;
+  background: var(--jq-block);
+  color: var(--jq-muted);
   font-size: 10px;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -856,7 +889,7 @@ defineExpose<SearchResultContainerExposed>({
 
 .tag-more {
   background: transparent;
-  color: #b89a84;
+  color: var(--jq-muted);
   font-weight: 600;
 }
 

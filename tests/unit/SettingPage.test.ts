@@ -55,6 +55,7 @@ vi.mock('@ionic/vue', () => {
 
 vi.mock('ionicons/icons', () => ({
   chevronForwardOutline: 'chevron-forward',
+  checkmarkOutline: 'checkmark',
   helpCircleOutline: 'help-circle',
 }))
 
@@ -316,8 +317,16 @@ describe('SettingPage 自动播放速度保存', () => {
     let rejectFirst!: (error: Error) => void
     let resolveSecond!: () => void
     mocks.persistReaderAutoPlayInterval
-      .mockReturnValueOnce(new Promise<void>((_, reject) => { rejectFirst = reject }))
-      .mockReturnValueOnce(new Promise<void>((resolve) => { resolveSecond = resolve }))
+      .mockReturnValueOnce(
+        new Promise<void>((_, reject) => {
+          rejectFirst = reject
+        }),
+      )
+      .mockReturnValueOnce(
+        new Promise<void>((resolve) => {
+          resolveSecond = resolve
+        }),
+      )
     const wrapper = mount(SettingPage)
     await flushPromises()
     const intervalInput = wrapper
@@ -342,7 +351,9 @@ describe('SettingPage 自动播放速度保存', () => {
   test('保存失败时保留用户正在拖动的速度草稿', async () => {
     let rejectSave!: (error: Error) => void
     mocks.persistReaderAutoPlayInterval.mockReturnValueOnce(
-      new Promise<void>((_, reject) => { rejectSave = reject }),
+      new Promise<void>((_, reject) => {
+        rejectSave = reject
+      }),
     )
     const wrapper = mount(SettingPage)
     await flushPromises()
@@ -365,14 +376,16 @@ describe('SettingPage 自动播放速度保存', () => {
   test('重新激活后旧保存成功不会覆盖重新读取的间隔', async () => {
     let resolveSave!: () => void
     mocks.persistReaderAutoPlayInterval.mockReturnValueOnce(
-      new Promise<void>((resolve) => { resolveSave = resolve }),
+      new Promise<void>((resolve) => {
+        resolveSave = resolve
+      }),
     )
     let pageVisible!: ReturnType<typeof ref<boolean>>
     const wrapper = mount(
       defineComponent({
         setup() {
           pageVisible = ref(true)
-          return () => h(KeepAlive, null, () => pageVisible.value ? h(SettingPage) : null)
+          return () => h(KeepAlive, null, () => (pageVisible.value ? h(SettingPage) : null))
         },
       }),
     )

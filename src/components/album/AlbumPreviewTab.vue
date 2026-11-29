@@ -116,7 +116,7 @@ const onLoadMore = () => {
   align-items: center;
   justify-content: center;
   min-height: 120px;
-  color: #8a6048;
+  color: var(--jq-muted);
   font-size: 13px;
 }
 
@@ -143,7 +143,7 @@ const onLoadMore = () => {
 .preview-thumb {
   object-fit: cover;
   display: block;
-  background: linear-gradient(145deg, #f3ded0, #ffece0);
+  background: linear-gradient(145deg, var(--jq-inset), var(--jq-inset));
 }
 
 .skeleton-thumb {
@@ -163,7 +163,7 @@ const onLoadMore = () => {
 
 .preview-page-num {
   text-align: center;
-  color: #8a6048;
+  color: var(--jq-muted);
   font-size: 10px;
   line-height: 1.4;
 }
@@ -179,10 +179,10 @@ const onLoadMore = () => {
   justify-content: center;
   gap: 6px;
   padding: 8px 20px;
-  border: 1px solid #f28752;
+  border: 1px solid var(--ion-color-primary);
   border-radius: 8px;
   background: transparent;
-  color: #f28752;
+  color: var(--ion-color-primary);
   font-size: 13px;
   font-weight: 600;
   cursor: pointer;
@@ -193,7 +193,7 @@ const onLoadMore = () => {
 
 .load-more-btn.load-more-status {
   border-color: transparent;
-  color: #8a6048;
+  color: var(--jq-muted);
   cursor: default;
 }
 
@@ -202,8 +202,8 @@ const onLoadMore = () => {
 }
 
 .load-more-btn:not([aria-disabled='true']):active {
-  background: #f28752;
-  color: #fff;
+  background: var(--ion-color-primary);
+  color: var(--ion-color-primary-contrast);
 }
 
 .sr-only {

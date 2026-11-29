@@ -727,7 +727,7 @@ const getTabSwipeStride = () => getTabPanelWidth() + TAB_SWIPE_GAP
 
 const getTabButtonStyle = (index: number) => {
   const distance = Math.abs(index - visualTabProgress.value)
-  return { color: distance < 0.5 ? '#fff' : '#8a6048' }
+  return { color: distance < 0.5 ? 'var(--ion-color-primary-contrast)' : 'var(--jq-muted)' }
 }
 
 const getClampedTabSwipeOffset = (deltaX: number) => {
@@ -1633,8 +1633,8 @@ const handleScroll = async (event: CustomEvent<{ scrollTop?: number }>) => {
   gap: 2px;
   padding: 8px 12px;
   margin-bottom: 0;
-  background: #fffaf6;
-  border-bottom: 1px solid rgb(245 210 188 / 0.5);
+  background: var(--jq-card);
+  border-bottom: 1px solid var(--jq-line);
   position: relative;
   z-index: 10;
   transition:
@@ -1647,7 +1647,7 @@ const handleScroll = async (event: CustomEvent<{ scrollTop?: number }>) => {
   margin-bottom: calc(-1 * var(--ion-safe-area-top));
   position: sticky;
   top: 0;
-  box-shadow: 0 2px 10px rgb(76 42 24 / 0.08);
+  box-shadow: none;
 }
 
 .tab-btn {
@@ -1656,7 +1656,7 @@ const handleScroll = async (event: CustomEvent<{ scrollTop?: number }>) => {
   border: 0;
   border-radius: 8px;
   background: transparent;
-  color: #8a6048;
+  color: var(--jq-muted);
   font-size: 12px;
   font-weight: 600;
   position: relative;
@@ -1675,8 +1675,8 @@ const handleScroll = async (event: CustomEvent<{ scrollTop?: number }>) => {
   width: calc((100% - 24px - (var(--tab-count) - 1) * 2px) / var(--tab-count));
   height: 34px;
   border-radius: 8px;
-  background: linear-gradient(145deg, #fa9c69, #f28752);
-  box-shadow: 0 4px 10px rgb(242 135 82 / 0.22);
+  background: var(--ion-color-primary);
+  box-shadow: none;
   transform: translate3d(calc(var(--tab-progress) * (100% + 2px)), 0, 0);
   transition:
     top 0.1s ease,
@@ -1772,7 +1772,7 @@ const handleScroll = async (event: CustomEvent<{ scrollTop?: number }>) => {
     isolation: isolate;
     background: transparent;
     border-bottom: 0;
-    box-shadow: 0 2px 10px rgb(76 42 24 / 0.08);
+    box-shadow: none;
   }
 
   .tab-active-indicator {
@@ -1787,14 +1787,14 @@ const handleScroll = async (event: CustomEvent<{ scrollTop?: number }>) => {
     bottom: 0;
     left: calc(-1 * (var(--detail-page-inset) + var(--tab-bar-centered-offset)));
     width: 100cqw;
-    background: #fffaf6;
-    border-bottom: 1px solid rgb(245 210 188 / 0.5);
+    background: var(--jq-card);
+    border-bottom: 1px solid var(--jq-line);
     pointer-events: none;
     z-index: -1;
   }
 
   .tab-bar.sticky::before {
-    box-shadow: 0 2px 10px rgb(76 42 24 / 0.08);
+    box-shadow: none;
   }
 
   .tab-content {

@@ -599,15 +599,15 @@ const reDisplay = async () => {
 .toolbar-title {
   font-size: 16px;
   font-weight: 600;
-  color: #4c2a18;
+  color: var(--jq-text);
 }
 
 .info-card {
   width: 100%;
   max-width: 400px;
-  background: #fff;
+  background: var(--jq-card);
   border-radius: 14px;
-  box-shadow: 0 2px 12px rgba(115, 67, 38, 0.06);
+  box-shadow: none;
   margin-bottom: 14px;
   overflow: hidden;
 }
@@ -616,7 +616,7 @@ const reDisplay = async () => {
   text-align: center;
   font-size: 20px;
   font-weight: 700;
-  color: #4c2a18;
+  color: var(--jq-text);
   padding: 20px 18px 6px;
 }
 
@@ -644,7 +644,7 @@ const reDisplay = async () => {
 }
 
 .info-row-action:active {
-  background: #faf4ef;
+  background: var(--jq-block);
 }
 
 .info-row-action:disabled {
@@ -652,44 +652,44 @@ const reDisplay = async () => {
 }
 
 .info-row-action:focus-visible {
-  outline: 2px solid #e8843c;
+  outline: 2px solid var(--ion-color-primary);
   outline-offset: -2px;
 }
 
 .info-row + .info-row {
-  border-top: 1px solid #f5ebe4;
+  border-top: 1px solid var(--jq-line);
 }
 
 .info-label {
   font-size: 15px;
-  color: #4c2a18;
+  color: var(--jq-text);
   font-weight: 500;
 }
 
 .info-value {
   font-size: 14px;
-  color: #8c6b5a;
+  color: var(--jq-muted);
 }
 
 .info-value.update {
-  color: #e8843c;
+  color: var(--ion-color-primary);
   font-weight: 500;
 }
 
 .info-value.error {
-  color: #d44;
+  color: var(--ion-color-danger);
 }
 
 .update-card {
-  border: 1px solid rgba(232, 132, 60, 0.22);
+  border: 1px solid var(--jq-line);
 }
 
 .update-check-card {
   --update-progress: 0%;
   background: linear-gradient(
     to right,
-    rgba(232, 132, 60, 0.16) var(--update-progress),
-    #fff var(--update-progress)
+    var(--jq-accent-soft) var(--update-progress),
+    var(--jq-card) var(--update-progress)
   );
   transition: background 180ms ease;
 }
@@ -711,7 +711,7 @@ const reDisplay = async () => {
   justify-content: space-between;
   gap: 12px;
   padding: 0 18px 12px;
-  color: #8c6b5a;
+  color: var(--jq-muted);
   font-size: 13px;
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
@@ -730,13 +730,13 @@ const reDisplay = async () => {
 
 .update-error {
   padding: 0 18px 12px;
-  color: #d44;
+  color: var(--ion-color-danger);
   font-size: 13px;
   line-height: 1.5;
 }
 
 .release-notes {
-  border-top: 1px solid #f5ebe4;
+  border-top: 1px solid var(--jq-line);
   padding: 12px 18px;
 }
 
@@ -747,16 +747,16 @@ const reDisplay = async () => {
 .update-action {
   width: 100%;
   border: 0;
-  border-top: 1px solid #f5ebe4;
+  border-top: 1px solid var(--jq-line);
   background: transparent;
-  color: #e8843c;
+  color: var(--ion-color-primary);
   font: inherit;
   padding: 13px 18px;
   cursor: pointer;
 }
 
 .update-action:disabled {
-  color: #bba79b;
+  color: var(--jq-muted);
   cursor: default;
 }
 
@@ -785,7 +785,7 @@ const reDisplay = async () => {
   justify-content: center;
   border: 0;
   background: transparent;
-  color: #8c6b5a;
+  color: var(--jq-muted);
   cursor: pointer;
 }
 
@@ -801,13 +801,13 @@ const reDisplay = async () => {
 }
 
 .diagnostics-section {
-  border-top: 1px solid #f5ebe4;
+  border-top: 1px solid var(--jq-line);
   padding: 12px 18px;
 }
 
 .diagnostics-title {
   margin-bottom: 8px;
-  color: #4c2a18;
+  color: var(--jq-text);
   font-size: 13px;
   font-weight: 600;
 }
@@ -818,7 +818,7 @@ const reDisplay = async () => {
   gap: 12px;
   align-items: baseline;
   padding: 4px 0;
-  color: #8c6b5a;
+  color: var(--jq-muted);
   font-size: 12px;
 }
 
@@ -843,7 +843,7 @@ const reDisplay = async () => {
   grid-template-columns: minmax(72px, 0.45fr) minmax(0, 1fr);
   gap: 12px;
   padding: 4px 0;
-  color: #b04a45;
+  color: var(--ion-color-danger);
   font-size: 12px;
 }
 
@@ -867,9 +867,9 @@ const reDisplay = async () => {
   justify-content: center;
   gap: 8px;
   border: 0;
-  border-top: 1px solid #f5ebe4;
+  border-top: 1px solid var(--jq-line);
   background: transparent;
-  color: #e8843c;
+  color: var(--ion-color-primary);
   font: inherit;
   cursor: pointer;
 }
@@ -881,14 +881,14 @@ const reDisplay = async () => {
 }
 
 .diagnostics-clear:disabled {
-  color: #bba79b;
+  color: var(--jq-muted);
   cursor: default;
 }
 
 .diagnostics-error {
-  border-top: 1px solid #f5ebe4;
+  border-top: 1px solid var(--jq-line);
   padding: 12px 18px;
-  color: #d44;
+  color: var(--ion-color-danger);
   font-size: 13px;
 }
 
@@ -904,7 +904,7 @@ const reDisplay = async () => {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  color: #8c6b5a;
+  color: var(--jq-muted);
   text-decoration: none;
   border-bottom: 1px solid transparent;
   transition:
@@ -915,8 +915,8 @@ const reDisplay = async () => {
 .repo-url a:hover,
 .repo-url a:focus-visible,
 .repo-url a:active {
-  color: #e8843c;
-  border-bottom-color: rgba(232, 132, 60, 0.45);
+  color: var(--ion-color-primary);
+  border-bottom-color: var(--jq-line);
 }
 
 .repo-icon {
@@ -929,15 +929,15 @@ const reDisplay = async () => {
   align-items: center;
   justify-content: space-between;
   padding: 12px 18px;
-  border-top: 1px solid #f5ebe4;
+  border-top: 1px solid var(--jq-line);
   font-size: 14px;
-  color: #f0a060;
+  color: var(--ion-color-primary);
   cursor: pointer;
   user-select: none;
 }
 
 .card-action:active {
-  background: #faf4ef;
+  background: var(--jq-block);
 }
 
 .entry-arrow {
@@ -946,7 +946,7 @@ const reDisplay = async () => {
   height: 20px;
   margin-left: 8px;
   font-size: 20px;
-  color: #c4a494;
+  color: var(--jq-muted);
 }
 
 .entry-spinner {
@@ -954,7 +954,7 @@ const reDisplay = async () => {
   width: 20px;
   height: 20px;
   margin-left: 8px;
-  color: #e8843c;
+  color: var(--ion-color-primary);
 }
 
 .author-note {
@@ -964,7 +964,7 @@ const reDisplay = async () => {
 .note-title {
   font-size: 15px;
   font-weight: 600;
-  color: #4c2a18;
+  color: var(--jq-text);
   padding: 16px 18px 0;
 }
 
@@ -997,7 +997,7 @@ const reDisplay = async () => {
 .title-text {
   font-size: 34px;
   font-weight: 700;
-  color: #3a261d;
+  color: var(--jq-text);
   letter-spacing: 2px;
   transition: transform 0.3s ease-out;
   margin-bottom: 20px;

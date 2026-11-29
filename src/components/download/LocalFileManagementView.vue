@@ -1460,15 +1460,15 @@ defineExpose({ refresh: load })
   border: 0;
   border-radius: 8px;
   padding: 0 10px;
-  color: #704631;
-  background: #fff;
-  box-shadow: 0 2px 10px rgba(115, 67, 38, 0.06);
+  color: var(--jq-muted);
+  background: var(--jq-card);
+  box-shadow: none;
 }
 
 .action-btn:active,
 .icon-btn:active,
 .load-more-btn:active {
-  background: #f5d2bc;
+  background: var(--jq-inset);
 }
 
 .icon-btn {
@@ -1483,8 +1483,8 @@ defineExpose({ refresh: load })
   margin-bottom: 14px;
   padding: 4px 14px;
   border-radius: 12px;
-  background: #fff;
-  box-shadow: 0 2px 10px rgba(115, 67, 38, 0.06);
+  background: var(--jq-card);
+  box-shadow: none;
 }
 
 .subtabs button {
@@ -1493,14 +1493,14 @@ defineExpose({ refresh: load })
   border: 0;
   border-radius: 8px;
   background: transparent;
-  color: #8a6048;
+  color: var(--jq-muted);
   font-size: 12px;
   font-weight: 600;
 }
 
 .subtabs button.active {
-  background: #fff0e7;
-  color: #e8843c;
+  background: var(--jq-block);
+  color: var(--ion-color-primary);
 }
 
 .count {
@@ -1516,8 +1516,8 @@ defineExpose({ refresh: load })
   margin-top: 10px;
   padding: 10px 12px;
   border-radius: 8px;
-  background: #fff3df;
-  color: #8a6048;
+  background: var(--jq-warning-soft);
+  color: var(--jq-muted);
   font-size: 12px;
 }
 
@@ -1525,7 +1525,7 @@ defineExpose({ refresh: load })
   flex: 0 0 auto;
   border: 0;
   background: transparent;
-  color: #704631;
+  color: var(--jq-muted);
   font-weight: 600;
 }
 
@@ -1537,8 +1537,8 @@ defineExpose({ refresh: load })
   margin: 0 0 14px;
   padding: 12px;
   border-radius: 12px;
-  background: #fff;
-  box-shadow: 0 2px 10px rgba(115, 67, 38, 0.06);
+  background: var(--jq-card);
+  box-shadow: none;
 }
 
 .search-field {
@@ -1550,7 +1550,7 @@ defineExpose({ refresh: load })
 .search-field > span,
 .filter-label {
   padding: 0 4px;
-  color: #8a6048;
+  color: var(--jq-muted);
   font-size: 12px;
   font-weight: 600;
   letter-spacing: 0.5px;
@@ -1562,11 +1562,11 @@ defineExpose({ refresh: load })
 
 .search-field input {
   min-height: 36px;
-  border: 1px solid #ead1c1;
+  border: 1px solid var(--jq-line);
   border-radius: 8px;
   padding: 0 10px;
-  color: #4c2a18;
-  background: #fff;
+  color: var(--jq-text);
+  background: var(--jq-card);
   font-size: 13px;
 }
 
@@ -1583,13 +1583,13 @@ defineExpose({ refresh: load })
   border-radius: 8px;
   padding: 0 14px;
   background: transparent;
-  color: #8a6048;
+  color: var(--jq-muted);
   font-size: 13px;
 }
 
 .filter-buttons button.selected {
-  background: #fff1e7;
-  color: #e8843c;
+  background: var(--jq-block);
+  color: var(--ion-color-primary);
   font-weight: 600;
 }
 
@@ -1641,13 +1641,13 @@ defineExpose({ refresh: load })
 }
 
 .task-anchor.highlighted {
-  outline: 2px solid #c06f45;
+  outline: 2px solid var(--ion-color-primary);
   outline-offset: 2px;
 }
 
 .load-more-btn {
   width: 100%;
-  border: 1px solid #ead1c1;
+  border: 1px solid var(--jq-line);
 }
 
 .list-sentinel {
@@ -1660,33 +1660,33 @@ defineExpose({ refresh: load })
   align-items: center;
   justify-content: center;
   min-height: 52px;
-  color: #fa9c69;
+  color: var(--ion-color-primary);
 }
 
 .list .load-more-btn {
   min-height: 44px;
   border: 0;
   border-radius: 8px;
-  background: #fff0e8;
-  color: #c96d3a;
+  background: var(--jq-block);
+  color: var(--ion-color-primary);
   font-size: 12px;
 }
 
 .state {
   padding: 36vh 12px 0;
-  color: #b89a84;
+  color: var(--jq-muted);
   text-align: center;
   font-size: 14px;
 }
 
 .error-state {
   padding-top: 40px;
-  color: #b53d36;
+  color: var(--ion-color-danger);
 }
 
 button:focus-visible,
 select:focus-visible {
-  outline: 2px solid #c06f45;
+  outline: 2px solid var(--ion-color-primary);
   outline-offset: 2px;
 }
 

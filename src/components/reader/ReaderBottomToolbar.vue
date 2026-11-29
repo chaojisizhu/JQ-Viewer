@@ -243,7 +243,7 @@ const onRangeInput = (ev: RangeCustomEvent) => {
   box-sizing: border-box;
   min-height: calc(56px + var(--jq-reader-safe-area-bottom, var(--ion-safe-area-bottom, 0px)));
   padding: 8px 12px calc(8px + var(--jq-reader-safe-area-bottom, var(--ion-safe-area-bottom, 0px)));
-  background: rgba(0, 0, 0, 0.68);
+  background: rgb(18 19 24 / 0.82);
   backdrop-filter: blur(8px);
 }
 
@@ -424,8 +424,8 @@ const onRangeInput = (ev: RangeCustomEvent) => {
   flex: 1;
   min-width: 48px;
   --bar-background: rgba(255, 255, 255, 0.25);
-  --bar-background-active: #fa9c69;
-  --knob-background: #fa9c69;
+  --bar-background-active: var(--jq-reader-accent);
+  --knob-background: var(--jq-reader-accent);
   --knob-size: 18px;
   --height: 4px;
   padding: 0;
@@ -484,18 +484,18 @@ const onRangeInput = (ev: RangeCustomEvent) => {
 }
 
 .chapter-option.current {
-  background: rgb(250 156 105 / 0.2);
+  background: rgb(138 187 255 / 0.17);
 }
 
 .chapter-option.current .chapter-order {
-  color: #ffb58e;
+  color: var(--jq-reader-accent);
 }
 
 .chapter-option:focus-visible,
 .chapter-step-btn:focus-visible,
 .current-chapter-btn:focus-visible,
 .settings-btn:focus-visible {
-  outline: 2px solid #ffb58e;
+  outline: 2px solid var(--jq-reader-accent);
   outline-offset: 1px;
 }
 

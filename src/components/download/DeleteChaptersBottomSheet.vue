@@ -35,13 +35,20 @@
             </div>
           </div>
 
-          <p class="delete-hint">{{ operation === 'remove' ? '仅移除选中的保留下载记录，实际导出文件保留。' : '选中章节会删除对应文件和下载记录；共享文件可能影响其他章节。' }}</p>
+          <p class="delete-hint">
+            {{
+              operation === 'remove'
+                ? '仅移除选中的保留下载记录，实际导出文件保留。'
+                : '选中章节会删除对应文件和下载记录；共享文件可能影响其他章节。'
+            }}
+          </p>
         </div>
 
         <div class="sheet-footer">
           <button class="btn-cancel" @click="close">取消</button>
           <button class="btn-confirm" :disabled="selectedKeys.size === 0" @click="onConfirm">
-            {{ operation === 'remove' ? '移除' : '删除' }}{{ selectedKeys.size > 0 ? ` (${selectedKeys.size})` : '' }}
+            {{ operation === 'remove' ? '移除' : '删除'
+            }}{{ selectedKeys.size > 0 ? ` (${selectedKeys.size})` : '' }}
           </button>
         </div>
       </div>
@@ -160,9 +167,9 @@ useBackButton(10, (processNextHandler) => {
   max-height: min(78vh, 640px);
   display: flex;
   flex-direction: column;
-  background: linear-gradient(180deg, #fffaf6 0%, #fff3eb 100%);
+  background: linear-gradient(180deg, var(--jq-card) 0%, var(--jq-block) 100%);
   border-radius: 20px 20px 0 0;
-  box-shadow: 0 -8px 36px rgb(76 42 24 / 0.16);
+  box-shadow: var(--jq-float-shadow);
   padding-bottom: var(--ion-safe-area-bottom);
   animation: slideUp 0.25s ease-out;
 }
@@ -187,7 +194,7 @@ useBackButton(10, (processNextHandler) => {
 .sheet-title {
   font-size: 17px;
   font-weight: 600;
-  color: #4c2a18;
+  color: var(--jq-text);
 }
 
 .sheet-close {
@@ -196,7 +203,7 @@ useBackButton(10, (processNextHandler) => {
   border: 0;
   background: transparent;
   font-size: 22px;
-  color: #b89a84;
+  color: var(--jq-muted);
   cursor: pointer;
   display: flex;
   align-items: center;
@@ -205,7 +212,7 @@ useBackButton(10, (processNextHandler) => {
 }
 
 .sheet-close:active {
-  background: #f0d8c8;
+  background: var(--jq-inset);
 }
 
 .sheet-body {
@@ -229,7 +236,7 @@ useBackButton(10, (processNextHandler) => {
 .section-label {
   font-size: 12px;
   font-weight: 600;
-  color: #b89a84;
+  color: var(--jq-muted);
   text-transform: uppercase;
   letter-spacing: 0.5px;
   white-space: nowrap;
@@ -245,22 +252,22 @@ useBackButton(10, (processNextHandler) => {
   font-size: 12px;
   border: 0;
   background: transparent;
-  color: #f0a060;
+  color: var(--ion-color-primary);
   cursor: pointer;
   padding: 2px 6px;
   border-radius: 4px;
 }
 
 .toggle-btn:active {
-  background: #fff0e7;
+  background: var(--jq-block);
 }
 
 .chapter-list {
   max-height: 260px;
   overflow-y: auto;
-  border: 1px solid #f0d8c8;
+  border: 1px solid var(--jq-line);
   border-radius: 10px;
-  background: #fefcf9;
+  background: var(--jq-card);
 }
 
 .chapter-row {
@@ -273,15 +280,15 @@ useBackButton(10, (processNextHandler) => {
 }
 
 .chapter-row:not(:last-child) {
-  border-bottom: 1px solid #f5ebe4;
+  border-bottom: 1px solid var(--jq-line);
 }
 
 .chapter-row:active {
-  background: #fdf5ef;
+  background: var(--jq-card);
 }
 
 .chapter-check {
-  accent-color: #d9534f;
+  accent-color: var(--ion-color-danger);
   width: 18px;
   height: 18px;
   flex-shrink: 0;
@@ -296,7 +303,7 @@ useBackButton(10, (processNextHandler) => {
 
 .chapter-name {
   font-size: 14px;
-  color: #4c2a18;
+  color: var(--jq-text);
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -304,13 +311,13 @@ useBackButton(10, (processNextHandler) => {
 
 .chapter-meta {
   font-size: 11px;
-  color: #b89a84;
+  color: var(--jq-muted);
   font-family: monospace;
 }
 
 .delete-hint {
   margin: 0 0 12px;
-  color: #8a6048;
+  color: var(--jq-muted);
   font-size: 12px;
   line-height: 1.5;
 }
@@ -335,8 +342,8 @@ useBackButton(10, (processNextHandler) => {
 }
 
 .btn-cancel {
-  background: #f0e4db;
-  color: #8a6048;
+  background: var(--jq-inset);
+  color: var(--jq-muted);
 }
 
 .btn-cancel:active {
@@ -344,7 +351,7 @@ useBackButton(10, (processNextHandler) => {
 }
 
 .btn-confirm {
-  background: linear-gradient(135deg, #d9534f, #c53f3b);
+  background: linear-gradient(135deg, var(--ion-color-danger), var(--ion-color-danger));
   color: #fff;
 }
 

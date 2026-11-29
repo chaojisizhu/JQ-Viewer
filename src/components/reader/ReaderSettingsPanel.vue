@@ -614,7 +614,7 @@ function onPreloadConcurrencyChange(e: Event) {
   outline: 0;
   box-shadow: none;
   background: transparent;
-  accent-color: #f0a060;
+  accent-color: var(--ion-color-primary);
 }
 
 .width-control input[type='range']::-webkit-slider-runnable-track {
@@ -622,10 +622,10 @@ function onPreloadConcurrencyChange(e: Event) {
   border-radius: 3px;
   background: linear-gradient(
     to right,
-    #f0a060 0%,
-    #f0a060 var(--width-progress),
-    #f0e4db var(--width-progress),
-    #f0e4db 100%
+    var(--ion-color-primary) 0%,
+    var(--ion-color-primary) var(--width-progress),
+    var(--jq-inset) var(--width-progress),
+    var(--jq-inset) 100%
   );
 }
 
@@ -637,20 +637,20 @@ function onPreloadConcurrencyChange(e: Event) {
   -webkit-appearance: none;
   border: 0;
   border-radius: 50%;
-  background: #f0a060;
+  background: var(--ion-color-primary);
   box-shadow: none;
 }
 
 .width-control input[type='range']::-moz-range-track {
   height: 4px;
   border-radius: 3px;
-  background: #f0e4db;
+  background: var(--jq-inset);
 }
 
 .width-control input[type='range']::-moz-range-progress {
   height: 4px;
   border-radius: 3px;
-  background: #f0a060;
+  background: var(--ion-color-primary);
 }
 
 .width-control input[type='range']::-moz-range-thumb {
@@ -658,12 +658,12 @@ function onPreloadConcurrencyChange(e: Event) {
   height: 18px;
   border: 0;
   border-radius: 50%;
-  background: #f0a060;
+  background: var(--ion-color-primary);
   box-shadow: none;
 }
 
 .width-control input[type='range']:focus-visible {
-  outline: 2px solid #f0a060;
+  outline: 2px solid var(--ion-color-primary);
   outline-offset: 2px;
 }
 
@@ -685,7 +685,7 @@ function onPreloadConcurrencyChange(e: Event) {
   width: 100%;
   max-width: 720px;
   max-height: 80vh;
-  background: #fff;
+  background: var(--jq-card);
   border-radius: 16px 16px 0 0;
   overflow-y: auto;
   padding-bottom: calc(16px + var(--ion-safe-area-bottom, 0px));
@@ -701,7 +701,7 @@ function onPreloadConcurrencyChange(e: Event) {
 .panel-title {
   font-size: 17px;
   font-weight: 600;
-  color: #4c2a18;
+  color: var(--jq-text);
 }
 
 .close-btn {
@@ -712,8 +712,8 @@ function onPreloadConcurrencyChange(e: Event) {
   height: 32px;
   border: 0;
   border-radius: 50%;
-  background: #f5ebe4;
-  color: #8c6b5a;
+  background: var(--jq-block);
+  color: var(--jq-muted);
   font-size: 20px;
   cursor: pointer;
 }
@@ -731,7 +731,7 @@ function onPreloadConcurrencyChange(e: Event) {
 }
 
 .setting-row.divider {
-  border-top: 1px solid #f5ebe4;
+  border-top: 1px solid var(--jq-line);
 }
 
 .setting-left {
@@ -745,7 +745,7 @@ function onPreloadConcurrencyChange(e: Event) {
 
 .setting-label {
   font-size: 15px;
-  color: #4c2a18;
+  color: var(--jq-text);
   font-weight: 500;
 }
 
@@ -762,14 +762,14 @@ function onPreloadConcurrencyChange(e: Event) {
   width: 20px;
   height: 20px;
   padding: 0;
-  color: #8c6b5a;
+  color: var(--jq-muted);
   background: transparent;
   font-size: 16px;
 }
 
 .setting-sub {
   font-size: 12px;
-  color: #b89a84;
+  color: var(--jq-muted);
 }
 
 .setting-right {
@@ -798,7 +798,7 @@ function onPreloadConcurrencyChange(e: Event) {
   left: 50%;
   width: 2px;
   height: 16px;
-  background: #b89a84;
+  background: var(--jq-muted);
   content: '';
   pointer-events: none;
   transform: translate(-50%, -50%);
@@ -813,7 +813,7 @@ function onPreloadConcurrencyChange(e: Event) {
   outline: 0;
   box-shadow: none;
   background: transparent;
-  accent-color: #f0a060;
+  accent-color: var(--ion-color-primary);
 }
 
 .auto-play-slider::-webkit-slider-runnable-track {
@@ -821,19 +821,19 @@ function onPreloadConcurrencyChange(e: Event) {
   border-radius: 3px;
   background: linear-gradient(
     to right,
-    #f0e4db 0%,
-    #f0e4db var(--slider-fill-start),
-    #f0a060 var(--slider-fill-start),
-    #f0a060 var(--slider-fill-end),
-    #f0e4db var(--slider-fill-end),
-    #f0e4db 100%
+    var(--jq-inset) 0%,
+    var(--jq-inset) var(--slider-fill-start),
+    var(--ion-color-primary) var(--slider-fill-start),
+    var(--ion-color-primary) var(--slider-fill-end),
+    var(--jq-inset) var(--slider-fill-end),
+    var(--jq-inset) 100%
   );
 }
 
 .auto-play-slider::-moz-range-track {
   height: 4px;
   border-radius: 3px;
-  background: #f0e4db;
+  background: var(--jq-inset);
 }
 
 .auto-play-slider::-moz-range-progress {
@@ -850,7 +850,7 @@ function onPreloadConcurrencyChange(e: Event) {
   -webkit-appearance: none;
   border: 0;
   border-radius: 50%;
-  background: #f0a060;
+  background: var(--ion-color-primary);
   box-shadow: none;
 }
 
@@ -859,12 +859,12 @@ function onPreloadConcurrencyChange(e: Event) {
   height: 18px;
   border: 0;
   border-radius: 50%;
-  background: #f0a060;
+  background: var(--ion-color-primary);
   box-shadow: none;
 }
 
 .auto-play-slider:focus-visible {
-  outline: 2px solid #f0a060;
+  outline: 2px solid var(--ion-color-primary);
   outline-offset: 2px;
 }
 
@@ -875,17 +875,17 @@ function onPreloadConcurrencyChange(e: Event) {
 .capability-status {
   flex-shrink: 0;
   font-size: 12px;
-  color: #4f7a52;
+  color: var(--ion-color-success);
 }
 
 .capability-status.unavailable {
-  color: #9a7560;
+  color: var(--jq-muted);
 }
 
 /* 分段按钮 */
 .segmented {
   display: flex;
-  border: 1px solid #e0cfc4;
+  border: 1px solid var(--jq-line);
   border-radius: 8px;
   overflow: hidden;
 }
@@ -893,8 +893,8 @@ function onPreloadConcurrencyChange(e: Event) {
 .seg-btn {
   padding: 6px 14px;
   border: 0;
-  background: #fdfaf8;
-  color: #8c6b5a;
+  background: var(--jq-card);
+  color: var(--jq-muted);
   font-size: 13px;
   font-weight: 500;
   cursor: pointer;
@@ -904,21 +904,21 @@ function onPreloadConcurrencyChange(e: Event) {
 }
 
 .seg-btn:not(:last-child) {
-  border-right: 1px solid #e0cfc4;
+  border-right: 1px solid var(--jq-line);
 }
 
 .seg-btn.active {
-  background: #f0a060;
-  color: #fff;
+  background: var(--ion-color-primary);
+  color: var(--ion-color-primary-contrast);
 }
 
 .reset-mini-btn {
   height: 32px;
   padding: 0 8px;
-  border: 1px solid #e0cfc4;
+  border: 1px solid var(--jq-line);
   border-radius: 8px;
-  background: #fdfaf8;
-  color: #b89a84;
+  background: var(--jq-card);
+  color: var(--jq-muted);
   font: inherit;
   font-size: 12px;
   cursor: pointer;
@@ -927,7 +927,7 @@ function onPreloadConcurrencyChange(e: Event) {
 }
 
 .reset-mini-btn:active {
-  background: #f0e4db;
+  background: var(--jq-inset);
 }
 
 .seg-btn:disabled {
@@ -942,9 +942,9 @@ function onPreloadConcurrencyChange(e: Event) {
 
 .brightness-slider {
   width: 100%;
-  --bar-background: #f0e4db;
-  --bar-background-active: #f0a060;
-  --knob-background: #f0a060;
+  --bar-background: var(--jq-inset);
+  --bar-background-active: var(--ion-color-primary);
+  --knob-background: var(--ion-color-primary);
   --knob-size: 18px;
   --height: 4px;
   padding: 0;
@@ -954,22 +954,22 @@ function onPreloadConcurrencyChange(e: Event) {
 .num-input {
   width: 56px;
   height: 32px;
-  border: 1px solid #e0cfc4;
+  border: 1px solid var(--jq-line);
   border-radius: 8px;
   text-align: center;
   font-size: 14px;
-  color: #4c2a18;
-  background: #fdfaf8;
+  color: var(--jq-text);
+  background: var(--jq-card);
   outline: none;
 }
 
 .num-input:focus {
-  border-color: #f0a060;
+  border-color: var(--ion-color-primary);
 }
 
 .unit {
   font-size: 13px;
-  color: #b89a84;
+  color: var(--jq-muted);
 }
 
 /* 过渡动画 */

@@ -334,10 +334,10 @@ const downloadIcon = computed(() => {
   align-items: center;
   gap: 4px;
   padding: 10px 8px;
-  border: 1px solid rgb(245 210 188 / 0.7);
+  border: 1px solid var(--jq-line);
   border-radius: 12px;
-  background: #fffaf6;
-  color: #785947;
+  background: var(--jq-card);
+  color: var(--jq-muted);
   font-size: 11px;
   transition:
     background-color 0.18s ease,
@@ -368,9 +368,9 @@ const downloadIcon = computed(() => {
 }
 
 .action-btn.active {
-  background: #fff0e7;
-  border-color: #fa9c69;
-  color: #e07030;
+  background: var(--jq-block);
+  border-color: var(--ion-color-primary);
+  color: var(--ion-color-primary);
 }
 
 /* 下载状态 */
@@ -393,9 +393,9 @@ const downloadIcon = computed(() => {
 }
 
 .action-btn.status-completed {
-  background: #eaf7ef;
+  background: var(--jq-success-soft);
   border-color: #6dbf87;
-  color: #3a8c52;
+  color: var(--ion-color-success);
 }
 
 .action-btn.status-failed {
@@ -441,19 +441,19 @@ const downloadIcon = computed(() => {
 
 .source-chip-image.active {
   border-color: #4a9fd8;
-  background: #e8f4fc;
+  background: var(--jq-accent-soft);
   color: #2d7ab5;
 }
 
 .source-chip-pdf.active {
   border-color: #e05555;
-  background: #fdf0f0;
-  color: #c03939;
+  background: var(--jq-danger-soft);
+  color: var(--ion-color-danger);
 }
 
 .source-chip-cbz.active {
   border-color: #397d54;
-  background: #edf8f1;
+  background: var(--jq-success-soft);
   color: #2f7049;
 }
 
@@ -464,15 +464,15 @@ const downloadIcon = computed(() => {
   gap: 0;
   border-radius: 14px;
   overflow: hidden;
-  background: #fffaf6;
-  box-shadow: 0 6px 18px rgb(76 42 24 / 0.06);
+  background: var(--jq-card);
+  box-shadow: none;
 }
 
 .info-row {
   display: flex;
   gap: 10px;
   padding: 10px 14px;
-  border-bottom: 1px solid rgb(245 210 188 / 0.3);
+  border-bottom: 1px solid var(--jq-line);
 }
 
 .info-row:last-child {
@@ -482,7 +482,7 @@ const downloadIcon = computed(() => {
 .info-label {
   flex-shrink: 0;
   width: 64px;
-  color: #a07858;
+  color: var(--jq-muted);
   font-size: 11px;
   font-weight: 700;
 }
@@ -490,7 +490,7 @@ const downloadIcon = computed(() => {
 .info-value {
   flex: 1;
   min-width: 0;
-  color: #3a261d;
+  color: var(--jq-text);
   font-size: 12px;
   line-height: 1.45;
 }
@@ -511,7 +511,7 @@ const downloadIcon = computed(() => {
 }
 
 .info-value.clickable:hover {
-  color: #fa9c69;
+  color: var(--ion-color-primary);
 }
 
 .copy-icon {
@@ -539,7 +539,7 @@ const downloadIcon = computed(() => {
   padding: 0;
   border: 0;
   background: none;
-  color: #fa9c69;
+  color: var(--ion-color-primary);
   font-size: 11px;
 }
 
@@ -553,8 +553,8 @@ const downloadIcon = computed(() => {
   display: inline-block;
   padding: 3px 8px;
   border-radius: 999px;
-  background: #fff0e7;
-  color: #9b5a35;
+  background: var(--jq-block);
+  color: var(--jq-muted);
   font-size: 10px;
 }
 
@@ -575,7 +575,7 @@ const downloadIcon = computed(() => {
 
 .section-title {
   margin: 0 0 10px;
-  color: #3a261d;
+  color: var(--jq-text);
   font-size: 14px;
   font-weight: 700;
 }
@@ -602,8 +602,8 @@ const downloadIcon = computed(() => {
   aspect-ratio: 3 / 4;
   border-radius: 8px;
   overflow: hidden;
-  background: linear-gradient(145deg, #f3ded0, #ffece0);
-  box-shadow: 0 4px 12px rgb(76 42 24 / 0.12);
+  background: linear-gradient(145deg, var(--jq-inset), var(--jq-inset));
+  box-shadow: none;
 }
 
 .related-cover {
@@ -640,7 +640,7 @@ const downloadIcon = computed(() => {
 .sk-line {
   height: 14px;
   border-radius: 6px;
-  background: linear-gradient(90deg, #f3ded0 25%, #ffece0 50%, #f3ded0 75%);
+  background: linear-gradient(90deg, var(--jq-inset) 25%, var(--jq-inset) 50%, var(--jq-inset) 75%);
   background-size: 200% 100%;
   animation: shimmer 1.4s ease infinite;
 }

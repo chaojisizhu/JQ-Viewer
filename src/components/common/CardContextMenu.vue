@@ -120,8 +120,8 @@ onBeforeUnmount(() => {
   padding: 6px;
   overflow-y: auto;
   border-radius: 14px;
-  background: #fffaf6;
-  box-shadow: 0 12px 36px rgb(76 42 24 / 0.22);
+  background: var(--jq-floating);
+  box-shadow: var(--jq-float-shadow);
   z-index: 1000;
 }
 
@@ -129,7 +129,7 @@ onBeforeUnmount(() => {
   max-width: 220px;
   padding: 4px 14px 6px;
   overflow: hidden;
-  color: #4c2a18;
+  color: var(--jq-text);
   font-size: 13px;
   font-weight: 600;
   text-overflow: ellipsis;
@@ -146,7 +146,7 @@ onBeforeUnmount(() => {
   border: 0;
   border-radius: 10px;
   background: transparent;
-  color: #3a261d;
+  color: var(--jq-text);
   font: inherit;
   font-size: 14px;
   font-weight: 600;
@@ -156,7 +156,7 @@ onBeforeUnmount(() => {
 }
 
 .card-menu-item:active:not(:disabled) {
-  background: #fff0e7;
+  background: var(--jq-block);
 }
 
 .card-menu-item:disabled {
@@ -165,7 +165,7 @@ onBeforeUnmount(() => {
 }
 
 .card-menu-item--danger {
-  color: #d4533e;
+  color: var(--ion-color-danger);
 }
 
 .card-menu-icon,
@@ -173,7 +173,7 @@ onBeforeUnmount(() => {
   flex-shrink: 0;
   width: 17px;
   height: 17px;
-  color: #8a6048;
+  color: var(--jq-muted);
 }
 
 .card-menu-item--danger .card-menu-icon,
@@ -182,7 +182,7 @@ onBeforeUnmount(() => {
 }
 
 .card-menu-item:focus-visible {
-  outline: 2px solid #c06f45;
+  outline: 2px solid var(--ion-color-primary);
   outline-offset: 2px;
 }
 </style>

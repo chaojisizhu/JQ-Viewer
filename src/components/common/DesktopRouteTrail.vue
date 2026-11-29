@@ -63,9 +63,9 @@ const onTrailItemClick = (event: MouseEvent, path: string | null, trailIndex: nu
   width: 100%;
   min-width: 0;
   padding: 0 20px;
-  border-bottom: 1px solid #f1e5dc;
-  background: rgb(255 252 249 / 0.96);
-  color: #8d6c59;
+  border-bottom: 1px solid var(--jq-line);
+  background: var(--jq-card);
+  color: var(--jq-muted);
   overflow-x: auto;
   overflow-y: hidden;
 }
@@ -92,7 +92,7 @@ const onTrailItemClick = (event: MouseEvent, path: string | null, trailIndex: nu
 }
 
 .desktop-route-trail-separator {
-  color: #cbb4a4;
+  color: var(--jq-muted);
   font-size: 17px;
   line-height: 1;
 }
@@ -109,34 +109,34 @@ const onTrailItemClick = (event: MouseEvent, path: string | null, trailIndex: nu
   max-width: 180px;
   padding: 3px 5px;
   border-radius: 4px;
-  color: #9b6749;
+  color: var(--jq-muted);
   font: inherit;
   text-decoration: none;
 }
 
 .desktop-route-trail-link:hover {
-  background: #fff0e7;
-  color: #cf6f3c;
+  background: var(--jq-block);
+  color: var(--ion-color-primary);
 }
 
 .desktop-route-trail-link:focus-visible {
-  outline: 2px solid #e8843c;
+  outline: 2px solid var(--ion-color-primary);
   outline-offset: 2px;
 }
 
 .desktop-route-trail-current {
   max-width: 240px;
-  color: #4c2a18;
+  color: var(--jq-text);
   font-weight: 600;
 }
 
 .desktop-route-trail-current:hover {
-  background: #fff0e7;
-  color: #4c2a18;
+  background: var(--jq-block);
+  color: var(--jq-text);
 }
 
 .desktop-route-trail-ellipsis {
-  color: #b89a84;
+  color: var(--jq-muted);
   font-size: 16px;
 }
 </style>

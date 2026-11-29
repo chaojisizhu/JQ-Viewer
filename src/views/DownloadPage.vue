@@ -27,7 +27,7 @@
               :class="{ active: activeMainView === 'export' }"
               @click="selectMainView('export')"
             >
-              导出
+              本地文件与导出
             </button>
           </div>
         </div>
@@ -324,7 +324,10 @@
               </button>
               <p
                 v-else-if="
-                  group.key === 'completed' && completedSearch && group.initialized && !group.totalCount
+                  group.key === 'completed' &&
+                  completedSearch &&
+                  group.initialized &&
+                  !group.totalCount
                 "
                 class="completed-search-empty"
               >
@@ -552,8 +555,17 @@ useBackButton(5, (processNextHandler) => {
 let ionEnterCount = 0
 
 const selectMainView = (view: 'downloads' | 'export') => {
-  if (mainViewSelectionActive.value) return
+  if (mainViewSelectionActive.value || activeMainView.value === view) return
   activeMainView.value = view
+  const query = { ...route.query }
+  if (view === 'export') {
+    query.view = 'export'
+  } else {
+    delete query.view
+    delete query.tab
+    delete query.exportId
+  }
+  void router.replace({ path: '/download', query })
 }
 
 watch(
@@ -633,11 +645,12 @@ const initialLoading = computed(
 const hasTasks = computed(() =>
   downloadGroups.value.some((group) => group.totalCount > 0 || group.items.length > 0),
 )
-const showDownloadGroups = computed(() =>
-  hasTasks.value ||
-  completedSearchOpen.value ||
-  completedSearchClosing.value ||
-  completedSearchTransition.value !== null,
+const showDownloadGroups = computed(
+  () =>
+    hasTasks.value ||
+    completedSearchOpen.value ||
+    completedSearchClosing.value ||
+    completedSearchTransition.value !== null,
 )
 const spaceUsedBytes = ref(0)
 const spaceAvailBytes = ref(0)
@@ -768,7 +781,10 @@ const actionMenuActions = computed(() => {
     const retained =
       selectedGroup.value?.type === 'multi'
         ? selectedGroup.value.chapters.every(hasRetainedExport)
-        : Boolean((selectedTask.value as DownloadTask | null) && hasRetainedExport(selectedTask.value as DownloadTask))
+        : Boolean(
+            (selectedTask.value as DownloadTask | null) &&
+            hasRetainedExport(selectedTask.value as DownloadTask),
+          )
     actions.push({
       id: 'export',
       label: '导出',
@@ -795,8 +811,13 @@ const actionMenuActions = computed(() => {
   if (deletableStatuses.includes(selectedStatus.value ?? '')) {
     actions.push({ id: 'delete', label: '删除', icon: trashOutline, danger: true })
   }
-  const removable = selectedGroup.value?.chapters.some(hasRetainedExport)
-    ?? Boolean(selectedTask.value && !('source' in selectedTask.value) && hasRetainedExport(selectedTask.value))
+  const removable =
+    selectedGroup.value?.chapters.some(hasRetainedExport) ??
+    Boolean(
+      selectedTask.value &&
+      !('source' in selectedTask.value) &&
+      hasRetainedExport(selectedTask.value),
+    )
   if (removable) actions.push({ id: 'remove', label: '移除', icon: closeCircleOutline })
   if (selectedStatus.value !== 'verifying' && selectedGroup.value?.type !== 'multi')
     actions.push({ id: 'multi-select', label: '多选', icon: listOutline })
@@ -892,7 +913,8 @@ const popoverAction = (action: string) => {
     }
   }
 
-  const keepForSheet = action === 'delete' || (action === 'remove' && selectedGroup.value?.type === 'multi')
+  const keepForSheet =
+    action === 'delete' || (action === 'remove' && selectedGroup.value?.type === 'multi')
   if (!keepForSheet) closeActions()
 }
 
@@ -949,8 +971,7 @@ const deleteGroupChapters = computed<CompletedEntry[]>(
   () =>
     deleteGroup.value?.chapters
       .filter((chapter) => chapterOperation.value !== 'remove' || hasRetainedExport(chapter))
-      .map((chapter) => toCompletedEntry(chapter, deleteGroup.value!)) ??
-    [],
+      .map((chapter) => toCompletedEntry(chapter, deleteGroup.value!)) ?? [],
 )
 
 const confirmDelete = () => {
@@ -1080,7 +1101,9 @@ async function prepareDownloadSelection(invert: boolean) {
           direction: sortDirection.value,
           cursor,
           limit: 50,
-          ...(status === 'completed' && completedSearch.value ? { search: completedSearch.value } : {}),
+          ...(status === 'completed' && completedSearch.value
+            ? { search: completedSearch.value }
+            : {}),
         })
         if (token !== downloadSelectionToken) return
         for (const item of page.items) {
@@ -1139,7 +1162,7 @@ async function executeDownloadSelection(action: string) {
             ? ['completed', 'failed'].includes(task.status)
             : action === 'remove'
               ? hasRetainedExport(task)
-            : false,
+              : false,
   )
   if (action === 'export') {
     openBatchExportSheet(
@@ -1339,8 +1362,9 @@ async function applyCompletedSearch() {
   try {
     await nextTick()
     const scrollElement = await resolveDownloadScrollElement()
-    const section: HTMLElement | null | undefined =
-      downloadContentRef.value?.$el?.querySelector('#completed-download-group')
+    const section: HTMLElement | null | undefined = downloadContentRef.value?.$el?.querySelector(
+      '#completed-download-group',
+    )
     const canPosition = () =>
       completedSearchTransition.value === transition && activeMainView.value === 'downloads'
     const clamped =
@@ -1348,7 +1372,13 @@ async function applyCompletedSearch() {
     const loadingTop = scrollElement?.scrollTop
     await request
     // 加载行较短时可能先碰到滚动底部，列表渲染后再补足剩余偏移。
-    if (clamped && scrollElement && section && canPosition() && scrollElement.scrollTop === loadingTop) {
+    if (
+      clamped &&
+      scrollElement &&
+      section &&
+      canPosition() &&
+      scrollElement.scrollTop === loadingTop
+    ) {
       scrollToCompletedGroup(scrollElement, section)
     }
   } finally {
@@ -1383,21 +1413,24 @@ const loadGroup = async (
       ...(key === 'completed' && completedSearch.value ? { search: completedSearch.value } : {}),
     })
     if (requestId !== group.requestId || isUnmounted) return
-    const pageTasks = result.items.flatMap((item) => 'chapters' in item ? item.chapters : [item])
+    const pageTasks = result.items.flatMap((item) => ('chapters' in item ? item.chapters : [item]))
     let verifiedTasks = pageTasks
     try {
       verifiedTasks = await verifyRetainedDownloads(pageTasks)
     } catch (error) {
       if (requestId !== group.requestId || isUnmounted) return
       // 校验异常不隐藏下载记录，也不能沿用上次的可用结论。
-      verifiedTasks = pageTasks.map((task) => hasRetainedExport(task)
-        ? { ...task, retainedFileStatus: 'unknown' as const } : task)
+      verifiedTasks = pageTasks.map((task) =>
+        hasRetainedExport(task) ? { ...task, retainedFileStatus: 'unknown' as const } : task,
+      )
       await showToast(sanitizeError(error, '保留文件校验失败，请重试'), 'danger')
     }
     const verified = new Map(verifiedTasks.map((task) => [task.taskId, task]))
-    result.items = result.items.map((item) => 'chapters' in item
-      ? { ...item, chapters: item.chapters.map((task) => verified.get(task.taskId)!) }
-      : verified.get(item.taskId)!)
+    result.items = result.items.map((item) =>
+      'chapters' in item
+        ? { ...item, chapters: item.chapters.map((task) => verified.get(task.taskId)!) }
+        : verified.get(item.taskId)!,
+    )
     if (requestId !== group.requestId || isUnmounted) return
     const viewport = preserveScroll ? scrollElement?.getBoundingClientRect() : undefined
     const anchor = viewport
@@ -2263,8 +2296,11 @@ const onDelete = async (task: DownloadTask) => {
 const confirmRetainedFileImpact = async (tasks: DownloadTask[]) => {
   const selectedKeys = new Set(tasks.map((task) => `${task.albumId}|${task.chapterId}`))
   const impacted = new Set<string>()
-  const fileIds = new Set(tasks.flatMap((task) => retainedDeletionFiles(task)
-    .flatMap((file) => file.fileId == null ? [] : [file.fileId])))
+  const fileIds = new Set(
+    tasks.flatMap((task) =>
+      retainedDeletionFiles(task).flatMap((file) => (file.fileId == null ? [] : [file.fileId])),
+    ),
+  )
   for (const fileId of fileIds) {
     if (!(await JmcomicService.getLocalFiles({ fileId, limit: 1 })).files.length) continue
     const file = await JmcomicService.inspectLocalFileForDeletion(fileId)
@@ -2289,7 +2325,9 @@ const confirmRetainedFileImpact = async (tasks: DownloadTask[]) => {
 const onDeleteSheetConfirm = async (chapters: CompletedEntry[]) => {
   showDeleteSheet.value = false
   if (chapterOperation.value === 'remove') {
-    await requestRemoveDownloads(chapters.flatMap((chapter) => chapter.downloadTask ? [chapter.downloadTask] : []))
+    await requestRemoveDownloads(
+      chapters.flatMap((chapter) => (chapter.downloadTask ? [chapter.downloadTask] : [])),
+    )
   } else await deleteChapters(chapters)
   deleteGroup.value = null
   selectedTask.value = null
@@ -2299,7 +2337,9 @@ const onDeleteSheetConfirm = async (chapters: CompletedEntry[]) => {
 
 const deleteChapters = async (chapters: CompletedEntry[]) => {
   try {
-    const downloadTasks = chapters.flatMap((chapter) => chapter.downloadTask ? [chapter.downloadTask] : [])
+    const downloadTasks = chapters.flatMap((chapter) =>
+      chapter.downloadTask ? [chapter.downloadTask] : [],
+    )
     if (!(await confirmRetainedFileImpact(downloadTasks))) return
     await runDownloadBatch('delete', downloadTasks)
   } catch (e: any) {
@@ -2315,7 +2355,12 @@ const requestRemoveDownloads = async (tasks: DownloadTask[]) => {
     message: `仅从下载列表移除 ${retained.length} 个章节记录，实际导出文件和文件库记录保留。`,
     buttons: [
       { text: '取消', role: 'cancel' },
-      { text: '移除', handler: () => { void runDownloadBatch('remove', retained) } },
+      {
+        text: '移除',
+        handler: () => {
+          void runDownloadBatch('remove', retained)
+        },
+      },
     ],
   })
   await alert.present()
@@ -2340,7 +2385,11 @@ const requestClear = async (target: 'completed' | 'failed') => {
       let cursor: string | undefined
       do {
         const page = await JmcomicService.getDownloadTasksPage({
-          status: 'completed', sort: sortMode.value, direction: sortDirection.value, cursor, limit: 100,
+          status: 'completed',
+          sort: sortMode.value,
+          direction: sortDirection.value,
+          cursor,
+          limit: 100,
         })
         for (const item of page.items) {
           for (const task of 'chapters' in item ? item.chapters : [item]) {
@@ -2413,7 +2462,7 @@ const clearFailed = async () => {
   margin-bottom: 10px;
   padding: 4px 14px;
   border-radius: 18px;
-  background: #fffbf8;
+  background: var(--jq-card);
 }
 
 .tab-btn {
@@ -2422,7 +2471,7 @@ const clearFailed = async () => {
   border: 0;
   border-radius: 14px;
   background: transparent;
-  color: #8a6048;
+  color: var(--jq-muted);
   font-size: 12px;
   font-weight: 600;
   transition:
@@ -2431,13 +2480,13 @@ const clearFailed = async () => {
 }
 
 .tab-btn.active {
-  background: linear-gradient(145deg, #fa9c69, #f28752);
-  color: #fff;
+  background: var(--ion-color-primary);
+  color: var(--ion-color-primary-contrast);
 }
 
 .toolbar-action-label {
   flex: 0 0 4em;
-  color: #8a6048;
+  color: var(--jq-muted);
   font-size: 12px;
   line-height: 1;
   white-space: nowrap;
@@ -2452,15 +2501,15 @@ const clearFailed = async () => {
   padding: 0;
   border: 0;
   border-radius: 10px;
-  background: #fff;
-  color: #8a6048;
+  background: var(--jq-card);
+  color: var(--jq-muted);
   font-size: 16px;
   cursor: pointer;
-  box-shadow: 0 2px 10px rgba(115, 67, 38, 0.06);
+  box-shadow: none;
 }
 
 .sort-btn:active {
-  background: #f5d2bc;
+  background: var(--jq-inset);
 }
 
 /* 分组底板比按钮上下各收进 4px，白色滑块随当前模式移动。 */
@@ -2475,7 +2524,7 @@ const clearFailed = async () => {
   position: absolute;
   inset: 4px 0;
   border-radius: 10px;
-  background: #f0e3da;
+  background: var(--jq-inset);
 }
 
 .sort-modes::after {
@@ -2484,8 +2533,8 @@ const clearFailed = async () => {
   inset: 0 auto 0 0;
   width: 34px;
   border-radius: 10px;
-  background: #fff;
-  box-shadow: 0 2px 10px rgba(115, 67, 38, 0.1);
+  background: var(--jq-card);
+  box-shadow: none;
   transform: translateX(calc(var(--sort-index) * 40px));
   transition: transform 0.18s ease;
   pointer-events: none;
@@ -2501,7 +2550,7 @@ const clearFailed = async () => {
 }
 
 .sort-mode-btn.active {
-  color: #a95128;
+  color: var(--ion-color-primary);
 }
 
 .sort-mode-btn span {
@@ -2523,7 +2572,7 @@ const clearFailed = async () => {
   align-items: center;
   justify-content: center;
   padding-top: 36vh;
-  color: #b89a84;
+  color: var(--jq-muted);
 }
 
 .empty-icon {
@@ -2539,9 +2588,9 @@ const clearFailed = async () => {
 .storage-card {
   margin: 0 0 14px;
   padding: 14px 16px 12px;
-  background: #fff;
+  background: var(--jq-card);
   border-radius: 12px;
-  box-shadow: 0 2px 12px rgba(115, 67, 38, 0.06);
+  box-shadow: none;
 }
 
 .storage-heading {
@@ -2557,11 +2606,11 @@ const clearFailed = async () => {
   flex: 0 0 34px;
   place-items: center;
   border-radius: 10px;
-  background: #fff0e7;
+  background: var(--jq-block);
 }
 
 .storage-icon {
-  color: #e8843c;
+  color: var(--ion-color-primary);
   font-size: 18px;
 }
 
@@ -2572,7 +2621,7 @@ const clearFailed = async () => {
 
 .storage-label {
   display: block;
-  color: #b89a84;
+  color: var(--jq-muted);
   font-size: 12px;
 }
 
@@ -2581,19 +2630,19 @@ const clearFailed = async () => {
   align-items: baseline;
   gap: 5px;
   margin-top: 2px;
-  color: #b89a84;
+  color: var(--jq-muted);
   font-size: 12px;
 }
 
 .storage-value-row strong {
-  color: #4c2a18;
+  color: var(--jq-text);
   font-size: 18px;
   font-weight: 700;
 }
 
 .storage-percent {
   flex: 0 0 auto;
-  color: #e8843c;
+  color: var(--ion-color-primary);
   font-size: 13px;
   font-weight: 700;
 }
@@ -2604,7 +2653,7 @@ const clearFailed = async () => {
   margin-top: 12px;
   overflow: hidden;
   border-radius: 3px;
-  background: #f0e4db;
+  background: var(--jq-inset);
 }
 
 .storage-progress-download,
@@ -2615,11 +2664,11 @@ const clearFailed = async () => {
 }
 
 .storage-progress-download {
-  background: #e8843c;
+  background: var(--ion-color-primary);
 }
 
 .storage-progress-available {
-  background: #f8dfcd;
+  background: var(--jq-inset);
 }
 
 .storage-meta {
@@ -2628,7 +2677,7 @@ const clearFailed = async () => {
   flex-wrap: wrap;
   gap: 4px 12px;
   margin-top: 6px;
-  color: #b89a84;
+  color: var(--jq-muted);
   font-size: 11px;
 }
 
@@ -2690,7 +2739,7 @@ const clearFailed = async () => {
   padding: 4px 0;
   border: 0;
   background: transparent;
-  color: #8a6048;
+  color: var(--jq-muted);
   font: inherit;
   text-align: left;
   cursor: pointer;
@@ -2698,7 +2747,7 @@ const clearFailed = async () => {
 }
 
 .section-toggle:focus-visible {
-  outline: 2px solid #e8843c;
+  outline: 2px solid var(--ion-color-primary);
   outline-offset: 1px;
   border-radius: 6px;
 }
@@ -2730,7 +2779,7 @@ const clearFailed = async () => {
   justify-items: end;
   margin-inline-end: -4px;
   background: transparent;
-  color: #8a6048;
+  color: var(--jq-muted);
   font-size: 14px;
 }
 
@@ -2741,8 +2790,8 @@ const clearFailed = async () => {
 }
 
 .completed-search-toggle.is-expanded ion-icon {
-  background: #ffe7da;
-  color: #e8843c;
+  background: var(--jq-inset);
+  color: var(--ion-color-primary);
   box-shadow: 0 1px 2px rgb(113 72 45 / 0.2);
 }
 
@@ -2780,9 +2829,9 @@ const clearFailed = async () => {
   align-items: center;
   margin-bottom: 8px;
   padding: 2px 36px 2px var(--search-submit-start);
-  border: 1px solid rgb(250 156 105 / 0.3);
+  border: 1px solid var(--jq-line);
   border-radius: 15px;
-  background: #fffbf8;
+  background: var(--jq-card);
 }
 
 .completed-search-enter-active .completed-search-form {
@@ -2829,17 +2878,19 @@ const clearFailed = async () => {
   width: 28px;
   height: 28px;
   border-radius: 50%;
-  background: #fa9c69;
-  color: #fff;
+  background: var(--ion-color-primary);
+  color: var(--ion-color-primary-contrast);
   font-size: 14px;
 }
 
 .completed-search-drawer.is-revealing .completed-search-form :deep(.searchbar-input) {
-  animation: completed-search-reveal var(--search-sweep-duration) ease-in-out var(--search-open-duration) backwards;
+  animation: completed-search-reveal var(--search-sweep-duration) ease-in-out
+    var(--search-open-duration) backwards;
 }
 
 .completed-search-drawer.is-revealing .completed-search-submit {
-  animation: completed-search-sweep var(--search-sweep-duration) ease-in-out var(--search-open-duration) backwards;
+  animation: completed-search-sweep var(--search-sweep-duration) ease-in-out
+    var(--search-open-duration) backwards;
 }
 
 /* 展开后同步滑动按钮与输入框遮罩，收起时将它们一起带走。 */
@@ -2875,7 +2926,7 @@ const clearFailed = async () => {
 .completed-search-empty {
   margin: 0;
   padding: 12px;
-  color: #8a6048;
+  color: var(--jq-muted);
   font-size: 14px;
   text-align: center;
 }
@@ -2892,7 +2943,7 @@ const clearFailed = async () => {
   align-items: center;
   justify-content: center;
   min-height: 44px;
-  color: #fa9c69;
+  color: var(--ion-color-primary);
 }
 
 .download-list-loader {
@@ -2911,13 +2962,13 @@ const clearFailed = async () => {
 
 .browse-group-retry {
   border-radius: 6px;
-  background: #fff0e8;
-  color: #c96d3a;
+  background: var(--jq-block);
+  color: var(--ion-color-primary);
 }
 
 .browse-group-retry:focus-visible,
 .group-previous:focus-visible {
-  outline: 2px solid #e8843c;
+  outline: 2px solid var(--ion-color-primary);
   outline-offset: 1px;
   border-radius: 6px;
 }
@@ -2935,11 +2986,11 @@ const clearFailed = async () => {
 
 .section-title {
   font-weight: 600;
-  color: #8a6048;
+  color: var(--jq-muted);
 }
 
 .section-count {
-  color: #b89078;
+  color: var(--jq-muted);
   font-weight: 500;
 }
 
@@ -2947,14 +2998,14 @@ const clearFailed = async () => {
   font-size: 12px;
   border: 0;
   background: transparent;
-  color: #d9534f;
+  color: var(--ion-color-danger);
   cursor: pointer;
   padding: 2px 8px;
   border-radius: 4px;
 }
 
 .clear-btn:active {
-  background: #ffeaea;
+  background: var(--jq-danger-soft);
 }
 
 .task-card {
@@ -2969,7 +3020,7 @@ const clearFailed = async () => {
 .completed-search-toggle:focus-visible,
 .completed-search-submit:focus-visible,
 .clear-btn:focus-visible {
-  outline: 2px solid #c06f45;
+  outline: 2px solid var(--ion-color-primary);
   outline-offset: 2px;
 }
 

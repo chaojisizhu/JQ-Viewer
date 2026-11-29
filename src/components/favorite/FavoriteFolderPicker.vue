@@ -181,9 +181,9 @@ const select = (folderId: string, source: 'online' | 'offline') => {
   max-height: min(60vh, 480px);
   display: flex;
   flex-direction: column;
-  background: linear-gradient(180deg, #fffaf6 0%, #fff3eb 100%);
+  background: linear-gradient(180deg, var(--jq-card) 0%, var(--jq-block) 100%);
   border-radius: 20px 20px 0 0;
-  box-shadow: 0 -8px 36px rgb(76 42 24 / 0.16);
+  box-shadow: var(--jq-float-shadow);
   padding-bottom: var(--ion-safe-area-bottom);
 }
 
@@ -192,7 +192,7 @@ const select = (folderId: string, source: 'online' | 'offline') => {
   align-items: center;
   justify-content: space-between;
   padding: 16px 16px 12px;
-  border-bottom: 1px solid rgb(245 210 188 / 0.6);
+  border-bottom: 1px solid var(--jq-line);
   flex-shrink: 0;
 }
 
@@ -202,7 +202,7 @@ const select = (folderId: string, source: 'online' | 'offline') => {
   gap: 8px;
   font-size: 18px;
   font-weight: 700;
-  color: #3a261d;
+  color: var(--jq-text);
 }
 
 .folder-loading-spinner {
@@ -210,7 +210,7 @@ const select = (folderId: string, source: 'online' | 'offline') => {
   width: 20px;
   height: 20px;
   margin-left: 8px;
-  color: #e8843c;
+  color: var(--ion-color-primary);
 }
 
 .picker-header-actions {
@@ -227,10 +227,10 @@ const select = (folderId: string, source: 'online' | 'offline') => {
   height: 34px;
   border: 0;
   border-radius: 999px;
-  background: #fff;
-  color: #8a6048;
+  background: var(--jq-card);
+  color: var(--jq-muted);
   font-size: 18px;
-  box-shadow: 0 4px 12px rgb(115 67 38 / 0.1);
+  box-shadow: var(--jq-float-shadow);
   cursor: pointer;
 }
 
@@ -249,7 +249,7 @@ const select = (folderId: string, source: 'online' | 'offline') => {
 }
 
 .section-title {
-  color: #7a5743;
+  color: var(--jq-muted);
   font-size: 11px;
   font-weight: 700;
   letter-spacing: 0.08em;
@@ -265,7 +265,7 @@ const select = (folderId: string, source: 'online' | 'offline') => {
   border: 0;
   border-radius: 999px;
   background: transparent;
-  color: #c96d3a;
+  color: var(--ion-color-primary);
   font-size: 18px;
   cursor: pointer;
   transition: transform 0.12s ease;
@@ -273,8 +273,8 @@ const select = (folderId: string, source: 'online' | 'offline') => {
 
 .section-add-btn:active {
   transform: scale(0.8);
-  background: #ffece0;
-  box-shadow: 0 2px 8px rgb(115 67 38 / 0.2);
+  background: var(--jq-inset);
+  box-shadow: var(--jq-float-shadow);
 }
 
 .folder-list {
@@ -290,20 +290,20 @@ const select = (folderId: string, source: 'online' | 'offline') => {
   justify-content: center;
   gap: 8px;
   min-height: 56px;
-  color: #9e7d6a;
+  color: var(--jq-muted);
   font-size: 13px;
 }
 
 .error-state {
   flex-direction: column;
-  color: #a6543c;
+  color: var(--ion-color-primary);
 }
 
 .refresh-error {
   justify-content: flex-start;
   min-height: 36px;
   padding: 4px 8px 0;
-  color: #a6543c;
+  color: var(--ion-color-primary);
   font-size: 12px;
 }
 
@@ -311,8 +311,8 @@ const select = (folderId: string, source: 'online' | 'offline') => {
   border: 0;
   border-radius: 999px;
   padding: 4px 10px;
-  background: #fff0e7;
-  color: #b55e32;
+  background: var(--jq-block);
+  color: var(--ion-color-primary);
   font: inherit;
   font-size: 12px;
   cursor: pointer;
@@ -325,15 +325,15 @@ const select = (folderId: string, source: 'online' | 'offline') => {
   width: 100%;
   min-height: 48px;
   padding: 12px 14px;
-  border: 1px solid rgb(245 210 188 / 0.72);
+  border: 1px solid var(--jq-line);
   border-radius: 20px;
-  background: #fff;
-  color: #3a261d;
+  background: var(--jq-card);
+  color: var(--jq-text);
   font: inherit;
   font-size: 14px;
   font-weight: 700;
   text-align: left;
-  box-shadow: 0 12px 28px rgb(115 67 38 / 0.08);
+  box-shadow: var(--jq-float-shadow);
   cursor: pointer;
   transition:
     background-color 0.16s ease,
@@ -342,13 +342,13 @@ const select = (folderId: string, source: 'online' | 'offline') => {
 
 .folder-item:hover,
 .folder-item:active {
-  background: #fff0e7;
+  background: var(--jq-block);
 }
 
 .folder-icon {
   flex-shrink: 0;
   font-size: 16px;
-  color: #c96d3a;
+  color: var(--ion-color-primary);
 }
 
 .folder-name {
@@ -362,8 +362,8 @@ const select = (folderId: string, source: 'online' | 'offline') => {
 .folder-count {
   flex-shrink: 0;
   font-size: 11px;
-  color: #9a725b;
-  background: #fff0e7;
+  color: var(--jq-muted);
+  background: var(--jq-block);
   padding: 2px 8px;
   border-radius: 999px;
 }
@@ -373,7 +373,7 @@ const select = (folderId: string, source: 'online' | 'offline') => {
   align-items: center;
   justify-content: center;
   min-height: 80px;
-  color: #9e7d6a;
+  color: var(--jq-muted);
   font-size: 13px;
 }
 

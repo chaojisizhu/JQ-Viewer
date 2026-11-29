@@ -12,8 +12,14 @@
           enterkeyhint="search"
           @keydown.enter="submit"
         />
-        <button type="button" class="submit-btn" :disabled="loading" @click="submit">
-          <IonIcon :icon="searchOutline" />
+        <button
+          type="button"
+          class="submit-btn"
+          aria-label="搜索"
+          :disabled="!canSubmit"
+          @click="submit"
+        >
+          <IonIcon :icon="searchOutline" aria-hidden="true" />
         </button>
       </div>
       <SearchHistoryDropdown
@@ -23,7 +29,16 @@
         @select="onHistorySelect"
         @clear="onHistoryClear"
       />
-      <div class="options-panel">
+      <button
+        type="button"
+        class="options-toggle"
+        :aria-expanded="optionsExpanded"
+        @click="optionsExpanded = !optionsExpanded"
+      >
+        <IonIcon :icon="optionsOutline" aria-hidden="true" />
+        搜索选项
+      </button>
+      <div v-if="optionsExpanded" class="options-panel">
         <section class="option-section">
           <div class="option-title">排序</div>
           <div class="option-group">
@@ -84,9 +99,9 @@ const props = defineProps<{
 const emit = defineEmits<{
   search: [query: SearchQuery]
 }>()
-import { nextTick, onBeforeUnmount, onMounted, reactive, ref, watch } from 'vue'
+import { computed, nextTick, onBeforeUnmount, onMounted, reactive, ref, watch } from 'vue'
 import { IonIcon, IonSearchbar } from '@ionic/vue'
-import { searchOutline } from 'ionicons/icons'
+import { optionsOutline, searchOutline } from 'ionicons/icons'
 import { ORDER_BY_OPTIONS, SEARCH_MAIN_TAG_OPTIONS, TIME_OPTIONS } from '@/constants/searchOptions'
 import type { SearchQuery } from '@/services/JmcomicTypes'
 import type { SearchHistoryItem } from '@/services/HistoryService'
@@ -96,6 +111,7 @@ import SearchHistoryDropdown from '@/components/history/SearchHistoryDropdown.vu
 const rootRef = ref<HTMLElement | null>(null)
 const searchbarRef = ref<InstanceType<typeof IonSearchbar> | null>(null)
 const showHistory = ref(false)
+const optionsExpanded = ref(false)
 let blurTimer: ReturnType<typeof setTimeout> | null = null
 let nativeInput: HTMLInputElement | null = null
 const draft = reactive<SearchQuery>({
@@ -105,6 +121,7 @@ const draft = reactive<SearchQuery>({
   searchMainTag: 0,
   page: 1,
 })
+const canSubmit = computed(() => !props.loading && Boolean(draft.keyword?.trim()))
 
 const syncDraft = (query: SearchQuery) => {
   Object.assign(draft, {
@@ -122,9 +139,12 @@ const focusInput = async () => {
 }
 
 const submit = () => {
+  if (!canSubmit.value) return
   const kw = (draft.keyword ?? '').trim()
-  if (kw) HistoryService.addSearchHistory('keyword-search', kw)
-  emit('search', { ...draft, page: 1 })
+  HistoryService.addSearchHistory('keyword-search', kw)
+  showHistory.value = false
+  optionsExpanded.value = false
+  emit('search', { ...draft, keyword: kw, page: 1 })
 }
 
 const handleDocumentClick = (event: MouseEvent) => {
@@ -202,8 +222,8 @@ defineExpose({ focusInput })
 .expanded-panel {
   padding: 8px;
   border-radius: 22px;
-  background: #fffbf8;
-  box-shadow: 0 8px 22px rgb(76 42 24 / 0.12);
+  background: var(--jq-card);
+  box-shadow: none;
 }
 
 .search-row {
@@ -212,8 +232,7 @@ defineExpose({ focusInput })
   gap: 6px;
   padding: 2px 2px 2px 8px;
   border-radius: 18px;
-  background: #fffbf8;
-  border: 1px solid rgb(85 85 85 / 0.1);
+  background: var(--jq-block);
 }
 
 ion-searchbar.compact-searchbar {
@@ -241,8 +260,8 @@ ion-searchbar.compact-searchbar {
   width: 36px;
   height: 36px;
   border-radius: 16px;
-  background: rgb(250 156 105);
-  color: #fff;
+  background: var(--ion-color-primary);
+  color: var(--ion-color-primary-contrast);
 }
 
 .submit-btn:disabled {
@@ -253,13 +272,30 @@ ion-searchbar.compact-searchbar {
   padding: 12px 8px 4px;
 }
 
+.options-toggle {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 34px;
+  margin: 4px 0 0;
+  padding-inline: 8px;
+  border-radius: 11px;
+  background: transparent;
+  color: var(--jq-muted);
+  font-size: 12px;
+}
+
+.options-toggle:hover {
+  background: var(--jq-block);
+}
+
 .option-section + .option-section {
   margin-top: 12px;
 }
 
 .option-title {
   margin-bottom: 7px;
-  color: #8a6048;
+  color: var(--jq-muted);
   font-size: 11px;
 }
 
@@ -272,15 +308,15 @@ ion-searchbar.compact-searchbar {
 .option-chip {
   height: 28px;
   padding: 0 10px;
-  border: 1px solid rgb(250 156 105 / 0.68);
+  border: 0;
   border-radius: 999px;
-  background: #fff;
-  color: #6f5141;
+  background: var(--jq-block);
+  color: var(--jq-muted);
   font-size: 11px;
 }
 
 .option-chip.active {
-  background: rgb(250 156 105);
-  color: #fff;
+  background: var(--ion-color-primary);
+  color: var(--ion-color-primary-contrast);
 }
 </style>

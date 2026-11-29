@@ -7,6 +7,7 @@
       'wide-menu-collapsed': isWideMenuActive && wideMenuCollapsed,
     }"
     :aria-hidden="menuAriaHidden ? 'true' : undefined"
+    :inert="menuAriaHidden"
   >
     <button
       v-if="!isWideMenuActive"
@@ -29,6 +30,10 @@
       :style="panelStyle"
     >
       <IonHeader class="ion-no-border menu-header">
+        <div class="menu-brand">
+          <span class="menu-brand-mark"><IonIcon :icon="bookOutline" aria-hidden="true" /></span>
+          <strong>JQ Viewer</strong>
+        </div>
         <div class="menu-header-row">
           <button
             type="button"
@@ -119,49 +124,19 @@
       <IonContent class="menu-content">
         <IonList lines="none" class="menu-list">
           <IonItem
+            v-for="item in primaryDestinations"
+            :key="item.path"
             button
             expand="block"
-            router-link="/home"
-            router-direction="forward"
-            class="menu-item"
-            :class="{ selected: isActive('/home') }"
-            @click="handleMenuClick"
-          >
-            <IonIcon slot="start" class="menu-icon" :icon="homeSharp" />
-            <IonLabel>
-              <div class="item-title">首页</div>
-              <div class="item-subtitle">关键词搜索入口</div>
-            </IonLabel>
-          </IonItem>
-          <IonItem
-            button
-            expand="block"
-            router-link="/category"
+            :router-link="item.path"
             router-direction="root"
             class="menu-item"
-            :class="{ selected: isActive('/category') }"
+            :class="{ selected: isActive(item.path) }"
+            :aria-current="isActive(item.path) ? 'page' : undefined"
             @click="handleMenuClick"
           >
-            <IonIcon slot="start" class="menu-icon" :icon="searchSharp" />
-            <IonLabel>
-              <div class="item-title">分类</div>
-              <div class="item-subtitle">分类筛选与检索</div>
-            </IonLabel>
-          </IonItem>
-          <IonItem
-            button
-            expand="block"
-            router-link="/favorite"
-            router-direction="root"
-            class="menu-item"
-            :class="{ selected: isActive('/favorite') }"
-            @click="handleMenuClick"
-          >
-            <IonIcon slot="start" class="menu-icon" :icon="heart" />
-            <IonLabel>
-              <div class="item-title">收藏夹</div>
-              <div class="item-subtitle">保存喜欢的内容</div>
-            </IonLabel>
+            <IonIcon slot="start" class="menu-icon" :icon="item.icon" aria-hidden="true" />
+            <IonLabel class="item-title">{{ item.label }}</IonLabel>
           </IonItem>
           <IonItem
             button
@@ -170,6 +145,7 @@
             router-direction="root"
             class="menu-item download-menu-item"
             :class="{ selected: isActive('/download') }"
+            :aria-current="isActive('/download') ? 'page' : undefined"
             @click="handleMenuClick"
           >
             <div
@@ -189,10 +165,9 @@
                 :style="pdfProgressBandStyle"
               />
             </div>
-            <IonIcon slot="start" class="menu-icon" :icon="downloadSharp" />
+            <IonIcon slot="start" class="menu-icon" :icon="downloadOutline" aria-hidden="true" />
             <IonLabel class="download-menu-label">
               <div class="item-title">下载和导出</div>
-              <div class="item-subtitle">离线内容与管理</div>
             </IonLabel>
             <div v-if="shouldShowTaskProgress" class="task-progress-copy" aria-live="polite">
               <div v-if="downloadProgress" class="task-progress-row">
@@ -214,34 +189,19 @@
             </div>
           </IonItem>
           <IonItem
+            v-for="item in secondaryDestinations"
+            :key="item.path"
             button
             expand="block"
-            router-link="/history"
+            :router-link="item.path"
             router-direction="root"
             class="menu-item"
-            :class="{ selected: isActive('/history') }"
+            :class="{ selected: isActive(item.path) }"
+            :aria-current="isActive(item.path) ? 'page' : undefined"
             @click="handleMenuClick"
           >
-            <IonIcon slot="start" class="menu-icon" :icon="timeOutline" />
-            <IonLabel>
-              <div class="item-title">历史</div>
-              <div class="item-subtitle">浏览与解析记录</div>
-            </IonLabel>
-          </IonItem>
-          <IonItem
-            button
-            expand="block"
-            router-link="/setting"
-            router-direction="forward"
-            class="menu-item"
-            :class="{ selected: isActive('/setting') }"
-            @click="handleMenuClick"
-          >
-            <IonIcon slot="start" class="menu-icon" :icon="settingsSharp" />
-            <IonLabel>
-              <div class="item-title">设置</div>
-              <div class="item-subtitle">偏好与通用配置</div>
-            </IonLabel>
+            <IonIcon slot="start" class="menu-icon" :icon="item.icon" aria-hidden="true" />
+            <IonLabel class="item-title">{{ item.label }}</IonLabel>
           </IonItem>
         </IonList>
       </IonContent>
@@ -265,16 +225,12 @@ import {
 import type { ListenerHandle } from '@/runtime/BackendEvents'
 import { computed, nextTick, onMounted, onUnmounted, ref, watch } from 'vue'
 import {
+  bookOutline,
   chevronBackOutline,
   chevronForwardOutline,
-  downloadSharp,
-  heart,
-  homeSharp,
+  downloadOutline,
   personCircleOutline,
   refresh,
-  searchSharp,
-  settingsSharp,
-  timeOutline,
 } from 'ionicons/icons'
 import { useRoute, useRouter } from 'vue-router'
 import { useAuth, type AuthStatus } from '@/composables/useAuth'
@@ -304,6 +260,7 @@ import type {
   ExportTaskRecord,
 } from '@/services/JmcomicTypes'
 import { calculatePageProgress, type PageProgressInput } from '@/utils/pageProgress'
+import { mainDestinationFor, mainNavigation } from '@/constants/mainNavigation'
 
 defineOptions({ name: 'MainMenu' })
 
@@ -314,6 +271,9 @@ const props = defineProps<{
 
 const route = useRoute()
 const router = useRouter()
+const downloadIndex = mainNavigation.findIndex((item) => item.path === '/download')
+const primaryDestinations = mainNavigation.slice(0, downloadIndex)
+const secondaryDestinations = mainNavigation.slice(downloadIndex + 1)
 const { userInfo, isLoggedIn, savedProfile, authStatus, retryLogin } = useAuth()
 const { clientState } = useNetworkProbeStore()
 const panelRef = ref<HTMLElement | null>(null)
@@ -1054,14 +1014,7 @@ async function handleAccountClick() {
 }
 
 function isActive(path: string) {
-  return getTopPath(route.path) === getTopPath(path)
-}
-
-function getTopPath(path: string) {
-  if (!path || path === '/') return '/'
-
-  const first = path.split('/').filter(Boolean)[0]
-  return first ? first : '/'
+  return mainDestinationFor(route.path) === path
 }
 
 function handleMenuClick() {
@@ -1137,8 +1090,8 @@ onUnmounted(() => {
   bottom: auto;
   left: auto;
   z-index: 1;
-  flex: 0 0 304px;
-  width: 304px;
+  flex: 0 0 242px;
+  width: 242px;
   height: 100%;
   pointer-events: auto;
   transition:
@@ -1147,8 +1100,8 @@ onUnmounted(() => {
 }
 
 .main-menu.wide-menu.wide-menu-collapsed {
-  flex-basis: 80px;
-  width: 80px;
+  flex-basis: 84px;
+  width: 84px;
 }
 
 .main-menu-backdrop {
@@ -1158,7 +1111,7 @@ onUnmounted(() => {
   height: 100%;
   padding: 0;
   border: 0;
-  background: rgb(16 12 10 / 1);
+  background: #10131a;
   will-change: opacity;
 }
 
@@ -1172,15 +1125,8 @@ onUnmounted(() => {
   display: flex;
   flex-direction: column;
   overflow: hidden;
-  background-color: #fffaf4;
-  background-image:
-    radial-gradient(ellipse at 10% 8%, rgb(255 255 255 / 0.72), transparent 36%),
-    radial-gradient(ellipse at 92% 42%, rgb(248 199 175 / 0.2), transparent 43%),
-    radial-gradient(ellipse at 18% 92%, rgb(255 255 255 / 0.36), transparent 38%),
-    linear-gradient(148deg, #fffaf4 0%, #ffece1 48%, #fffaf4 100%);
-  background-blend-mode: soft-light, normal, normal, normal;
-  background-size: 100% 100%;
-  box-shadow: 4px 0 16px rgb(76 42 24 / 0.18);
+  background: var(--jq-chrome);
+  box-shadow: var(--jq-float-shadow);
   touch-action: pan-y;
   will-change: transform;
 }
@@ -1193,6 +1139,7 @@ onUnmounted(() => {
   left: auto;
   width: 100%;
   height: 100%;
+  border-inline-end: 1px solid var(--jq-line);
   transform: none;
   box-shadow: none;
   touch-action: pan-y;
@@ -1210,12 +1157,12 @@ onUnmounted(() => {
 
 .menu-hero {
   width: 100%;
-  padding: calc(18px + var(--ion-safe-area-top)) 18px 14px;
+  padding: 6px;
   border: 0;
   background: transparent;
   display: flex;
   align-items: center;
-  gap: 14px;
+  gap: 8px;
   cursor: pointer;
   text-align: left;
   font: inherit;
@@ -1223,7 +1170,34 @@ onUnmounted(() => {
 
 .menu-header-row {
   display: flex;
-  align-items: flex-start;
+  align-items: center;
+  gap: 4px;
+  margin: 0 10px;
+  padding: 4px 5px;
+  border-radius: 16px;
+  background: var(--jq-card);
+}
+
+.menu-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: calc(14px + var(--ion-safe-area-top, 0px)) 14px 14px;
+  color: var(--jq-text);
+  font-size: 17px;
+  white-space: nowrap;
+}
+
+.menu-brand-mark {
+  display: grid;
+  width: 34px;
+  height: 34px;
+  flex: none;
+  place-items: center;
+  border-radius: 12px;
+  background: var(--ion-color-primary);
+  color: var(--ion-color-primary-contrast);
+  font-size: 19px;
 }
 
 .menu-hero {
@@ -1236,16 +1210,14 @@ onUnmounted(() => {
   flex: 0 0 auto;
   align-items: center;
   justify-content: center;
-  width: 38px;
-  height: 38px;
-  margin: calc(18px + var(--ion-safe-area-top)) 12px 0 0;
+  width: 32px;
+  height: 32px;
   padding: 0;
-  border: 1px solid rgb(245 210 188 / 0.85);
-  border-radius: 13px;
-  background: rgb(255 255 255 / 0.58);
-  color: #9a6040;
+  border: 0;
+  border-radius: 10px;
+  background: var(--jq-block);
+  color: var(--jq-muted);
   font-size: 18px;
-  box-shadow: -3px -2px 8px rgb(115 67 38 / 0.08);
 }
 
 .menu-collapse-text {
@@ -1263,16 +1235,15 @@ onUnmounted(() => {
 .menu-collapse-button:focus-visible,
 .menu-hero:focus-visible,
 .menu-item:focus-visible {
-  outline: 3px solid rgb(232 132 60 / 0.62);
+  outline: 2px solid var(--ion-color-primary);
   outline-offset: 2px;
 }
 
 .user-avatar {
-  width: 60px;
-  height: 60px;
+  width: 34px;
+  height: 34px;
   border-radius: 50%;
   object-fit: cover;
-  border: 0.5px solid #f5d0b8;
   flex-shrink: 0;
 }
 
@@ -1282,8 +1253,8 @@ onUnmounted(() => {
 }
 
 .user-avatar-placeholder {
-  font-size: 48px;
-  color: #e0b694;
+  font-size: 32px;
+  color: var(--jq-muted);
   flex-shrink: 0;
 }
 
@@ -1301,10 +1272,10 @@ onUnmounted(() => {
   place-items: center;
   width: 22px;
   height: 22px;
-  border: 2px solid #fff8f3;
+  border: 2px solid var(--jq-card);
   border-radius: 50%;
-  background: #8c8c8c;
-  color: #fff;
+  background: var(--jq-inset);
+  color: var(--jq-text);
 }
 
 .auth-avatar-state ion-spinner,
@@ -1316,30 +1287,31 @@ onUnmounted(() => {
 .online-status-button {
   position: relative;
   display: grid;
-  flex: 0 0 28px;
-  align-self: flex-start;
+  flex: 0 0 32px;
   place-items: center;
-  width: 28px;
-  height: 28px;
-  margin: calc(18px + var(--ion-safe-area-top) + 16px) 14px 0 8px;
+  width: 32px;
+  height: 32px;
   padding: 0;
   border: 0;
-  border-radius: 50%;
-  background: rgb(255 255 255 / 0.5);
-  color: #3aa369;
+  border-radius: 10px;
+  background: var(--jq-block);
+  color: var(--ion-color-success);
   font-size: 15px;
   cursor: pointer;
-  box-shadow: inset 0 0 0 0.5px rgb(245 208 188 / 70%);
 }
 
-.online-status-button:focus-visible,
-.online-status-button:hover {
-  outline: 0;
-  box-shadow: inset 0 0 0 0.5px rgb(245 208 188 / 70%);
+.online-status-button:focus-visible {
+  outline: 2px solid var(--ion-color-primary);
 }
 
-.online-status-button--offline {
-  color: #808080;
+.online-status-button:hover,
+.menu-collapse-button:hover {
+  background: var(--jq-inset);
+}
+
+.online-status-button--offline,
+.online-status-button--loading {
+  color: var(--jq-muted);
 }
 
 .online-status-button--offline::after {
@@ -1353,12 +1325,7 @@ onUnmounted(() => {
 }
 
 .online-status-button--failed {
-  color: #858585;
-  opacity: 0.62;
-}
-
-.online-status-button--loading {
-  color: #858585;
+  color: var(--ion-color-danger);
 }
 
 .online-status-button ion-spinner {
@@ -1399,25 +1366,42 @@ onUnmounted(() => {
 }
 
 .hero-title {
-  color: #3a261d;
-  font-size: 22px;
+  overflow: hidden;
+  color: var(--jq-text);
+  font-size: 13px;
   font-weight: 700;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .hero-subtitle {
-  margin-top: 5px;
-  color: #8d634a;
-  font-size: 12px;
+  display: -webkit-box;
+  overflow: hidden;
+  margin-top: 2px;
+  color: var(--jq-muted);
+  font-size: 10px;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
 }
 
 .menu-header {
   --background: transparent;
+  --background-focused: var(--jq-hover);
+  --background-focused-opacity: 1;
   background: transparent;
 }
 
 .main-menu.wide-menu.wide-menu-collapsed .menu-header-row {
   flex-direction: column;
-  align-items: stretch;
+  padding: 4px;
+}
+
+.main-menu.wide-menu.wide-menu-collapsed .menu-brand {
+  justify-content: center;
+}
+
+.main-menu.wide-menu.wide-menu-collapsed .menu-brand strong {
+  display: none;
 }
 
 .main-menu.wide-menu.wide-menu-collapsed .menu-hero {
@@ -1425,17 +1409,17 @@ onUnmounted(() => {
   align-items: center;
   justify-content: center;
   gap: 4px;
-  padding: calc(14px + var(--ion-safe-area-top)) 4px 8px;
+  padding: 4px;
   text-align: center;
 }
 
 .main-menu.wide-menu.wide-menu-collapsed .user-avatar {
-  width: 42px;
-  height: 42px;
+  width: 34px;
+  height: 34px;
 }
 
 .main-menu.wide-menu.wide-menu-collapsed .user-avatar-placeholder {
-  font-size: 38px;
+  font-size: 32px;
 }
 
 .main-menu.wide-menu.wide-menu-collapsed .hero-copy {
@@ -1443,14 +1427,14 @@ onUnmounted(() => {
 }
 
 .main-menu.wide-menu.wide-menu-collapsed .online-status-button {
-  flex-basis: 28px;
+  flex-basis: 32px;
   align-self: center;
-  margin: 0 auto 8px;
+  margin: 0 auto;
 }
 
 .main-menu.wide-menu.wide-menu-collapsed .menu-collapse-button {
   align-self: center;
-  margin: 0 auto 10px;
+  margin: 0 auto 3px;
 }
 
 .menu-content {
@@ -1461,7 +1445,7 @@ onUnmounted(() => {
 
 .menu-list {
   --ion-item-background: transparent;
-  padding: 14px 14px 0;
+  padding: 12px 10px;
   background: transparent !important;
 }
 
@@ -1472,36 +1456,44 @@ onUnmounted(() => {
 .menu-item {
   position: relative;
   overflow: hidden;
-  --background: rgb(255 255 255 / 0.5);
-  --border-radius: 20px;
+  --background: transparent;
+  --background-hover: var(--jq-hover);
+  --background-hover-opacity: 1;
+  --background-activated: var(--jq-hover);
+  --background-activated-opacity: 1;
+  --border-radius: 13px;
   --padding-start: 14px;
   --inner-padding-end: 14px;
-  --min-height: 64px;
-  margin-bottom: 10px;
-  border: 1px solid rgb(245 210 188 / 0.72);
-  border-radius: 20px;
-  box-shadow: -6px -4px 12px rgb(115 67 38 / 0.1);
+  --min-height: 46px;
+  --color: var(--jq-text);
+  margin-bottom: 3px;
+  border-radius: 13px;
 }
 
 .main-menu.wide-menu.wide-menu-collapsed .menu-item {
-  --padding-start: 6px;
-  --inner-padding-end: 6px;
-  --min-height: 58px;
-  margin-bottom: 8px;
-  border-radius: 16px;
+  --padding-start: 0;
+  --inner-padding-end: 0;
+  --min-height: 54px;
+}
+
+.main-menu.wide-menu.wide-menu-collapsed .menu-item::part(native) {
+  flex-direction: column;
+  justify-content: center;
+  text-align: center;
 }
 
 .main-menu.wide-menu.wide-menu-collapsed .menu-icon {
-  margin-right: 6px;
-  font-size: 17px;
+  margin: 0 0 3px;
+  font-size: 18px;
 }
 
 .main-menu.wide-menu.wide-menu-collapsed .item-title {
-  font-size: 12px;
+  font-size: 10px;
 }
 
-.main-menu.wide-menu.wide-menu-collapsed .item-subtitle {
-  display: none;
+.main-menu.wide-menu.wide-menu-collapsed .menu-item ion-label {
+  flex: none;
+  margin: 0;
 }
 
 .main-menu.wide-menu.wide-menu-collapsed .task-progress-copy {
@@ -1647,36 +1639,40 @@ onUnmounted(() => {
 }
 
 .menu-item.selected {
-  --background: linear-gradient(145deg, #faa271, #f28752);
-  border-color: transparent;
-  box-shadow: -6px -4px 16px rgb(240 126 73 / 0.35);
-  color: rgb(255, 255, 255);
+  --background: transparent;
+  background: var(--jq-block);
+  color: var(--jq-text);
+}
+
+.menu-item.selected::part(native) {
+  background: transparent;
+}
+
+.menu-item.selected::after {
+  position: absolute;
+  z-index: 1;
+  inset: 11px auto 11px 0;
+  width: 3px;
+  border-radius: 3px;
+  background: var(--ion-color-primary);
+  pointer-events: none;
+  content: '';
 }
 
 .menu-icon {
   font-size: 18px;
   margin-right: 12px;
   flex-shrink: 0;
-  color: #c96d3a;
+  color: var(--jq-muted);
 }
 
 .menu-item.selected .menu-icon {
-  color: #fff;
+  color: var(--ion-color-primary);
 }
 
 .item-title {
   font-size: 14px;
-  font-weight: 700;
-}
-
-.item-subtitle {
-  margin-top: 3px;
-  color: #9a725b;
-  font-size: 11px;
-}
-
-.menu-item.selected .item-subtitle {
-  color: rgb(255 244 237 / 0.9);
+  font-weight: 600;
 }
 
 @media (prefers-reduced-motion: reduce) {

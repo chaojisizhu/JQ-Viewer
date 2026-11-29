@@ -1,10 +1,6 @@
 <!-- 区域 A：封面头部 -->
 <template>
   <header ref="rootRef" class="header-area">
-    <div class="header-bg">
-      <img v-if="coverUrl" :src="coverUrl" class="header-bg-img" alt="" />
-      <div class="header-bg-mask" />
-    </div>
     <div class="header-content">
       <button type="button" class="back-btn" aria-label="返回" @click="$emit('back')">
         <ion-icon :icon="arrowBack" />
@@ -40,19 +36,22 @@
                 class="source-toggle-btn"
                 :class="{ active: sourceMenuOpen }"
                 aria-label="选择阅读来源"
+                aria-controls="album-reader-sources"
+                :aria-expanded="sourceMenuOpen"
                 @click="$emit('toggle-source-menu')"
               >
-                <ion-icon :icon="ellipsisVertical" />
+                <ion-icon :icon="layersOutline" />
               </button>
             </div>
             <Transition name="source-menu">
-              <div v-if="sourceMenuOpen" class="source-menu">
+              <div v-if="sourceMenuOpen" id="album-reader-sources" class="source-menu">
                 <button
                   type="button"
                   class="source-btn source-cbz"
                   :class="{ available: cbzAvailable }"
                   :disabled="!cbzAvailable"
                   aria-label="CBZ 阅读"
+                  title="CBZ 阅读"
                   @click="$emit('select-source', 'cbz')"
                 >
                   <ion-icon :icon="archiveOutline" />
@@ -61,6 +60,7 @@
                   type="button"
                   class="source-btn source-network available"
                   aria-label="网络图片阅读"
+                  title="网络图片阅读"
                   @click="$emit('select-source', 'network')"
                 >
                   <ion-icon :icon="globeOutline" />
@@ -71,6 +71,7 @@
                   :class="{ available: imageAvailable }"
                   :disabled="!imageAvailable"
                   aria-label="本地图片阅读"
+                  title="本地图片阅读"
                   @click="$emit('select-source', 'download')"
                 >
                   <ion-icon :icon="imageOutline" />
@@ -81,6 +82,7 @@
                   :class="{ available: pdfAvailable }"
                   :disabled="!pdfAvailable"
                   aria-label="PDF 阅读"
+                  title="PDF 阅读"
                   @click="$emit('select-source', 'pdf')"
                 >
                   <ion-icon :icon="documentOutline" />
@@ -125,9 +127,9 @@ import {
   archiveOutline,
   arrowBack,
   documentOutline,
-  ellipsisVertical,
   globeOutline,
   imageOutline,
+  layersOutline,
 } from 'ionicons/icons'
 
 defineOptions({ name: 'AlbumHeader' })
@@ -450,32 +452,7 @@ onBeforeUnmount(() => {
 <style scoped>
 .header-area {
   position: relative;
-}
-
-.header-bg {
-  position: absolute;
-  top: 0;
-  right: 0;
-  bottom: 0;
-  left: 0;
-  overflow: hidden;
-}
-
-.header-bg-img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  filter: blur(20px) brightness(0.35);
-  transform: scale(1.1);
-}
-
-.header-bg-mask {
-  position: absolute;
-  top: 0;
-  right: 0;
-  bottom: 0;
-  left: 0;
-  background: linear-gradient(180deg, rgb(125 125 125 / 0.4) 0%, rgb(125 125 125 / 0.2) 100%);
+  background: var(--jq-card);
 }
 
 .header-content {
@@ -492,11 +469,10 @@ onBeforeUnmount(() => {
   height: 36px;
   margin-bottom: 10px;
   border: 0;
-  border-radius: 50%;
-  background: rgb(255 255 255 / 0.15);
-  color: #fff;
+  border-radius: 13px;
+  background: var(--jq-block);
+  color: var(--jq-text);
   font-size: 20px;
-  backdrop-filter: blur(6px);
 }
 
 .header-body {
@@ -510,10 +486,9 @@ onBeforeUnmount(() => {
   width: 120px;
   padding: 0;
   border: 0;
-  border-radius: 10px;
+  border-radius: var(--jq-radius-lg);
   overflow: hidden;
   background: transparent;
-  box-shadow: 0 8px 30px rgb(0 0 0 / 0.4);
 }
 
 .cover-col:disabled {
@@ -531,7 +506,7 @@ onBeforeUnmount(() => {
 .cover-placeholder {
   width: 100%;
   aspect-ratio: 3 / 4;
-  background: rgb(255 255 255 / 0.1);
+  background: var(--jq-block);
   border-radius: 10px;
 }
 
@@ -547,7 +522,7 @@ onBeforeUnmount(() => {
 
 .album-title {
   margin: 0;
-  color: #fff;
+  color: var(--jq-text);
   font-size: 17px;
   font-weight: 700;
   line-height: 1.35;
@@ -565,14 +540,14 @@ onBeforeUnmount(() => {
 
 .album-authors {
   margin: 0;
-  color: rgb(255 255 255 / 0.7);
+  color: var(--jq-muted);
   font-size: 12px;
   line-height: 1.3;
 }
 
 .album-pages {
   margin: 0;
-  color: rgb(255 255 255 / 0.55);
+  color: var(--jq-muted);
   font-size: 11px;
 }
 
@@ -585,12 +560,7 @@ onBeforeUnmount(() => {
   width: 40%;
   height: 14px;
   border-radius: 6px;
-  background: linear-gradient(
-    90deg,
-    rgb(255 255 255 / 0.08) 25%,
-    rgb(255 255 255 / 0.18) 50%,
-    rgb(255 255 255 / 0.08) 75%
-  );
+  background: linear-gradient(90deg, var(--jq-block) 25%, var(--jq-inset) 50%, var(--jq-block) 75%);
   background-size: 200% 100%;
   animation: shimmer 1.4s ease infinite;
 }
@@ -620,23 +590,18 @@ onBeforeUnmount(() => {
 }
 
 .read-btn {
-  height: 36px;
-  padding: 0 22px;
+  min-height: 42px;
+  padding: 0 16px;
   border: 0;
   border-radius: 999px;
-  background: linear-gradient(145deg, #fa9c69, #f07e49);
-  color: #fff;
+  background: var(--ion-color-primary);
+  color: var(--ion-color-primary-contrast);
   font-size: 13px;
   font-weight: 700;
-  box-shadow: 0 4px 14px rgb(240 126 73 / 0.4);
-  transition:
-    transform 0.16s ease,
-    box-shadow 0.16s ease;
 }
 
 .read-btn:active {
-  transform: scale(0.96);
-  box-shadow: 0 2px 8px rgb(240 126 73 / 0.3);
+  background: var(--ion-color-primary-shade);
 }
 
 .source-toggle-btn,
@@ -647,11 +612,10 @@ onBeforeUnmount(() => {
   width: 34px;
   height: 34px;
   border-radius: 50%;
-  border: 1px solid rgb(255 255 255 / 0.28);
-  background: rgb(255 255 255 / 0.13);
-  color: rgb(255 255 255 / 0.72);
+  border: 0;
+  background: var(--jq-block);
+  color: var(--jq-muted);
   font-size: 18px;
-  backdrop-filter: blur(6px);
   transition:
     background-color 0.18s ease,
     border-color 0.18s ease,
@@ -661,8 +625,8 @@ onBeforeUnmount(() => {
 }
 
 .source-toggle-btn.active {
-  background: rgb(255 255 255 / 0.24);
-  color: #fff;
+  background: var(--jq-accent-soft);
+  color: var(--ion-color-primary);
 }
 
 .source-toggle-btn:active,
@@ -679,41 +643,18 @@ onBeforeUnmount(() => {
   gap: 8px;
   margin-top: 6px;
   z-index: 20;
-  background: rgb(0 0 0 / 0.4);
+  background: var(--jq-floating);
   padding: 8px;
   border-radius: 24px;
-  backdrop-filter: blur(8px);
-}
-
-.source-btn {
-  color: rgb(255 255 255 / 0.38);
-  opacity: 0.72;
+  box-shadow: var(--jq-float-shadow);
 }
 
 .source-btn.available {
-  opacity: 1;
-}
-
-.source-network.available {
-  border-color: #6dbf87;
-  background: #eaf7ef;
-  color: #3a8c52;
-}
-
-.source-image.available {
-  border-color: #4a9fd8;
-  background: #e8f4fc;
-  color: #2d7ab5;
-}
-
-.source-pdf.available {
-  border-color: #e05555;
-  background: #fdf0f0;
-  color: #c03939;
+  color: var(--jq-text);
 }
 
 .source-btn:disabled {
-  pointer-events: none;
+  opacity: 0.48;
 }
 
 .source-menu-enter-active,
@@ -733,8 +674,7 @@ onBeforeUnmount(() => {
   .header-content {
     max-width: 720px;
     margin: 0 auto;
-    padding-left: 0;
-    padding-right: 0;
+    padding-inline: 18px;
   }
 
   .cover-col {
@@ -753,28 +693,6 @@ onBeforeUnmount(() => {
     overflow: visible;
   }
 
-  .header-bg {
-    top: 0;
-    right: auto;
-    bottom: 0;
-    left: calc(-1 * var(--detail-page-inset));
-    z-index: 0;
-    width: 100cqw;
-    transform: none;
-    background: #f7f8f6;
-    border-top: 1px solid rgb(92 75 65 / 0.08);
-  }
-
-  .header-bg-img {
-    filter: blur(8px) saturate(0.78) brightness(1.08);
-    opacity: 0.6;
-    transform: scale(1.16);
-  }
-
-  .header-bg-mask {
-    background: linear-gradient(90deg, rgb(250 249 247 / 0.46), rgb(247 248 246 / 0.72));
-  }
-
   .header-content {
     max-width: 1180px;
     margin-inline: auto;
@@ -788,10 +706,6 @@ onBeforeUnmount(() => {
     width: 40px;
     height: 40px;
     margin: 0;
-    border: 1px solid rgb(92 75 65 / 0.14);
-    background: rgb(255 255 255 / 0.72);
-    color: #5a4539;
-    box-shadow: 0 4px 14px rgb(76 42 24 / 0.08);
   }
 
   .header-body {
@@ -803,8 +717,6 @@ onBeforeUnmount(() => {
 
   .cover-col {
     width: 180px;
-    border-radius: 8px;
-    box-shadow: 0 14px 32px rgb(57 43 35 / 0.18);
   }
 
   .info-col {
@@ -823,25 +735,22 @@ onBeforeUnmount(() => {
   }
 
   .album-title {
-    color: #30251f;
     font-size: 28px;
     line-height: 1.3;
     -webkit-line-clamp: 3;
   }
 
   .album-authors {
-    color: #775f52;
     font-size: 13px;
   }
 
   .album-pages {
-    color: #8d786c;
     font-size: 12px;
   }
 
   .album-description {
     display: -webkit-box;
-    color: #5d4c43;
+    color: var(--jq-muted);
     font-size: 13px;
     line-height: 1.65;
     -webkit-box-orient: vertical;
@@ -851,8 +760,6 @@ onBeforeUnmount(() => {
 
   .pages-skeleton {
     width: 88px;
-    background: linear-gradient(90deg, #e9e2dc 25%, #f6f2ee 50%, #e9e2dc 75%);
-    background-size: 200% 100%;
   }
 
   .read-actions {
@@ -868,28 +775,15 @@ onBeforeUnmount(() => {
   .read-btn {
     flex: 1;
     height: 42px;
-    box-shadow: 0 6px 16px rgb(240 126 73 / 0.24);
   }
 
   .source-toggle-btn {
     width: 42px;
     height: 42px;
-    border-color: rgb(92 75 65 / 0.18);
-    background: rgb(255 255 255 / 0.74);
-    color: #72594b;
-    backdrop-filter: none;
-  }
-
-  .source-toggle-btn.active {
-    background: #fff0e7;
-    color: #d86932;
   }
 
   .source-menu {
     z-index: 30;
-    border: 1px solid rgb(92 75 65 / 0.12);
-    background: rgb(255 255 255 / 0.94);
-    box-shadow: 0 10px 24px rgb(76 42 24 / 0.12);
   }
 }
 

@@ -4,8 +4,10 @@ import { defineComponent, h } from 'vue'
 import { beforeEach, describe, expect, test, vi } from 'vitest'
 
 const mocks = vi.hoisted(() => ({
-  router: { push: vi.fn(() => Promise.resolve()) },
+  router: { push: vi.fn((_location: unknown) => Promise.resolve()) },
   getAlbum: vi.fn(),
+  pickImageAndOcr: vi.fn(),
+  getOcrEnabled: vi.fn(),
   showToast: vi.fn(() => Promise.resolve()),
 }))
 
@@ -20,24 +22,12 @@ vi.mock('@ionic/vue', () => ({
       return () => h('span')
     },
   }),
-  IonSearchbar: defineComponent({
-    name: 'IonSearchbar',
-    props: { modelValue: { type: String, default: '' } },
-    emits: ['update:modelValue'],
-    setup(props, { emit }) {
-      return () =>
-        h('input', {
-          value: props.modelValue,
-          onInput: (event: Event) =>
-            emit('update:modelValue', (event.target as HTMLInputElement).value),
-        })
-    },
-  }),
+  IonSpinner: defineComponent({ name: 'IonSpinner', render: () => h('span') }),
   alertController: { create: vi.fn() },
 }))
 
 vi.mock('@/services/JmcomicService', () => ({
-  JmcomicService: { getAlbum: mocks.getAlbum, pickImageAndOcr: vi.fn() },
+  JmcomicService: { getAlbum: mocks.getAlbum, pickImageAndOcr: mocks.pickImageAndOcr },
   sanitizeError: vi.fn((error: unknown, fallback: string) => String(error || fallback)),
   showToast: mocks.showToast,
 }))
@@ -52,7 +42,7 @@ vi.mock('@/services/HistoryService', () => ({
 }))
 
 vi.mock('@/services/SettingsService', () => ({
-  SettingsStore: { getOcrEnabled: vi.fn(() => false) },
+  SettingsStore: { getOcrEnabled: mocks.getOcrEnabled },
 }))
 
 vi.mock('@/components/history/SearchHistoryDropdown.vue', () => ({
@@ -73,6 +63,8 @@ describe('KeywordSearchBar 数字 ID 导航', () => {
     mocks.router.push.mockReset()
     mocks.router.push.mockResolvedValue(undefined)
     mocks.getAlbum.mockReset()
+    mocks.pickImageAndOcr.mockReset()
+    mocks.getOcrEnabled.mockReturnValue(false)
     mocks.showToast.mockClear()
   })
 
@@ -81,7 +73,7 @@ describe('KeywordSearchBar 数字 ID 导航', () => {
     const wrapper = mount(KeywordSearchBar)
 
     await wrapper.find('input').setValue('123')
-    await wrapper.get('.search-trigger-btn').trigger('click')
+    await wrapper.get('form').trigger('submit')
     await flushPromises()
 
     expect(mocks.router.push).toHaveBeenCalledWith({
@@ -95,9 +87,9 @@ describe('KeywordSearchBar 数字 ID 导航', () => {
     mocks.getAlbum.mockResolvedValue(album)
     const wrapper = mount(KeywordSearchBar)
 
-    await wrapper.get('.mode-btn').trigger('click')
+    await wrapper.findAll('.mode-btn')[1].trigger('click')
     await wrapper.find('input').setValue('abc123')
-    await wrapper.get('.search-trigger-btn').trigger('click')
+    await wrapper.get('form').trigger('submit')
     await flushPromises()
 
     expect(mocks.getAlbum).toHaveBeenCalledWith('123')
@@ -110,7 +102,7 @@ describe('KeywordSearchBar 数字 ID 导航', () => {
     const wrapper = mount(KeywordSearchBar)
 
     await wrapper.find('input').setValue('999')
-    await wrapper.get('.search-trigger-btn').trigger('click')
+    await wrapper.get('form').trigger('submit')
     await flushPromises()
 
     expect(mocks.showToast).toHaveBeenCalledWith('本子不存在', 'danger')
@@ -123,7 +115,7 @@ describe('KeywordSearchBar 数字 ID 导航', () => {
     const wrapper = mount(KeywordSearchBar)
 
     await wrapper.find('input').setValue('999')
-    await wrapper.get('.search-trigger-btn').trigger('click')
+    await wrapper.get('form').trigger('submit')
     await flushPromises()
 
     expect(mocks.showToast).toHaveBeenCalledWith('本子不存在', 'danger')
@@ -136,7 +128,7 @@ describe('KeywordSearchBar 数字 ID 导航', () => {
     const wrapper = mount(KeywordSearchBar)
 
     await wrapper.find('input').setValue('123')
-    await wrapper.get('.search-trigger-btn').trigger('click')
+    await wrapper.get('form').trigger('submit')
     await flushPromises()
 
     expect(mocks.router.push).toHaveBeenCalledWith({
@@ -152,7 +144,7 @@ describe('KeywordSearchBar 数字 ID 导航', () => {
     const wrapper = mount(KeywordSearchBar)
 
     await wrapper.find('input').setValue('123')
-    await wrapper.get('.search-trigger-btn').trigger('click')
+    await wrapper.get('form').trigger('submit')
     await flushPromises()
 
     expect(mocks.showToast).toHaveBeenCalledWith('Error: navigation failed', 'danger')
@@ -163,10 +155,69 @@ describe('KeywordSearchBar 数字 ID 导航', () => {
     const wrapper = mount(KeywordSearchBar)
 
     await wrapper.find('input').setValue('作者')
-    await wrapper.get('.search-trigger-btn').trigger('click')
+    await wrapper.get('form').trigger('submit')
     await flushPromises()
 
     expect(wrapper.emitted('search')).toHaveLength(1)
     expect(mocks.getAlbum).not.toHaveBeenCalled()
+  })
+  test('空白输入不发起搜索', async () => {
+    const wrapper = mount(KeywordSearchBar)
+
+    await wrapper.get('input').setValue('   ')
+    expect(wrapper.get('.search-trigger-btn').attributes('disabled')).toBeDefined()
+    await wrapper.get('form').trigger('submit')
+
+    expect(wrapper.emitted('search')).toBeUndefined()
+    expect(mocks.getAlbum).not.toHaveBeenCalled()
+  })
+
+  test('单个 ID 模式不会把多个数字拼成一个 ID', async () => {
+    const wrapper = mount(KeywordSearchBar)
+
+    await wrapper.findAll('.mode-btn')[1].trigger('click')
+    await wrapper.get('input').setValue('JM123 / JM456')
+    await wrapper.get('form').trigger('submit')
+
+    expect(mocks.showToast).toHaveBeenCalledWith('检测到多个 ID，请使用批量解析', 'medium')
+    expect(mocks.getAlbum).not.toHaveBeenCalled()
+  })
+
+  test('进行中的 ID 查询拒绝重复提交', async () => {
+    let finish: (value: typeof album) => void = () => undefined
+    mocks.getAlbum.mockReturnValue(
+      new Promise<typeof album>((resolve) => {
+        finish = resolve
+      }),
+    )
+    const wrapper = mount(KeywordSearchBar)
+
+    await wrapper.get('input').setValue('123')
+    await wrapper.get('form').trigger('submit')
+    await wrapper.get('form').trigger('submit')
+    expect(mocks.getAlbum).toHaveBeenCalledTimes(1)
+
+    finish(album)
+    await flushPromises()
+    expect(mocks.router.push).toHaveBeenCalledTimes(1)
+  })
+
+  test('OCR 结果可校对后再进入批量解析', async () => {
+    mocks.getOcrEnabled.mockReturnValue(true)
+    mocks.pickImageAndOcr.mockResolvedValue({ text: 'JM123' })
+    const wrapper = mount(KeywordSearchBar)
+
+    await wrapper.findAll('.mode-btn')[2].trigger('click')
+    await wrapper.get('.search-tools button').trigger('click')
+    await flushPromises()
+
+    expect(wrapper.get('textarea').element.value).toBe('JM123')
+    expect(mocks.router.push).not.toHaveBeenCalled()
+    await wrapper.get('textarea').setValue('JM456')
+    await wrapper.get('form').trigger('submit')
+    await flushPromises()
+
+    const location = mocks.router.push.mock.calls[0]?.[0] as { query: { key: string } }
+    expect(sessionStorage.getItem(`batch-parse-text:${location.query.key}`)).toBe('JM456')
   })
 })

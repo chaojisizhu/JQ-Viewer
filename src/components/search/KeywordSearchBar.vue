@@ -1,82 +1,108 @@
 <template>
   <div class="search-content">
     <div v-if="props.modeSelect" class="toolbar-row">
-      <div class="upload-slot">
-        <Transition name="upload-slide">
-          <button
-            v-if="mode === 'batch-mode' && ocrEnabled"
-            type="button"
-            class="upload-btn"
-            @click="handleUpload"
-          >
-            <IonIcon :icon="addOutline" />
-          </button>
-        </Transition>
-      </div>
-
-      <button class="help-btn" @click="showHelp">
-        <IonIcon :icon="helpCircleOutline" />
-      </button>
-      <div class="mode-switch">
+      <div class="mode-switch" role="group" aria-label="输入模式">
+        <button
+          type="button"
+          class="mode-btn"
+          :class="{ active: !mode }"
+          :aria-pressed="!mode"
+          @click="mode = ''"
+        >
+          关键词
+        </button>
         <button
           type="button"
           class="mode-btn"
           :class="{ active: mode === 'single-mode' }"
-          @click="mode = mode === 'single-mode' ? '' : 'single-mode'"
+          :aria-pressed="mode === 'single-mode'"
+          @click="mode = 'single-mode'"
         >
-          单个解析
+          漫画 ID
         </button>
         <button
           type="button"
           class="mode-btn"
           :class="{ active: mode === 'batch-mode' }"
-          @click="mode = mode === 'batch-mode' ? '' : 'batch-mode'"
+          :aria-pressed="mode === 'batch-mode'"
+          @click="mode = 'batch-mode'"
         >
           批量解析
         </button>
       </div>
+      <button type="button" class="help-btn" aria-label="搜索帮助" @click="showHelp">
+        <IonIcon :icon="helpCircleOutline" aria-hidden="true" />
+      </button>
     </div>
-    <div class="searchbar-wrap" style="position: relative">
+    <form class="searchbar-wrap" @submit.prevent="emitSearch">
       <div class="searchbar-box">
-        <IonSearchbar
+        <input
           v-if="mode !== 'batch-mode'"
-          ref="searchbarRef"
+          id="home-search-input"
           v-model="query.keyword"
-          :animated="true"
-          show-clear-button="always"
-          class="custom"
-          placeholder="请输入关键词"
+          class="keyword-input"
+          :placeholder="mode ? '输入 ID 或粘贴含 ID 的文本' : '输入关键词或漫画 ID'"
+          :aria-label="mode ? '漫画 ID' : '关键词或漫画 ID'"
+          autocomplete="off"
           enterkeyhint="search"
+          @focus="handleNativeFocus"
+          @blur="handleNativeBlur"
+          @input="handleNativeInput"
+          @keydown.esc="showHistory = false"
         />
         <textarea
           v-else
-          ref="batchTextareaRef"
+          id="home-search-input"
           v-model="query.keyword"
           class="batch-textarea"
+          aria-label="批量解析原文"
           placeholder="输入或粘贴多行文本提取 ID"
           rows="3"
           spellcheck="false"
         />
       </div>
-      <button type="button" class="search-trigger-btn" @click="emitSearch">
-        <IonIcon :icon="searchOutline" />
+      <button
+        type="submit"
+        class="search-trigger-btn"
+        :aria-label="mode === 'batch-mode' ? '开始批量解析' : '搜索'"
+        :disabled="submitting || uploading || !query.keyword?.trim()"
+      >
+        <IonSpinner v-if="submitting" name="crescent" aria-label="正在搜索" />
+        <IonIcon v-else :icon="searchOutline" aria-hidden="true" />
       </button>
       <SearchHistoryDropdown
-        v-if="mode !== 'batch-mode'"
+        v-if="!mode"
         :visible="showHistory"
         :items="HistoryService.getSearchHistory('keyword-search')"
         :filter-text="query.keyword"
         @select="onHistorySelect"
         @clear="onHistoryClear"
       />
+    </form>
+    <div v-if="mode === 'batch-mode' && ocrEnabled" class="search-tools">
+      <button type="button" class="more-toggle-btn" :disabled="uploading" @click="handleUpload">
+        <IonIcon :icon="imageOutline" aria-hidden="true" />
+        {{ uploading ? '正在识别…' : '从图片识别' }}
+      </button>
     </div>
-
-    <button type="button" class="more-toggle-btn" @click="expanded = !expanded">
-      <span>更多选项</span>
-      <IonIcon :icon="chevronDownOutline" class="expand-icon" :class="{ expanded }" />
+    <button
+      v-if="!mode"
+      type="button"
+      class="more-toggle-btn"
+      :aria-expanded="expanded"
+      @click="expanded = !expanded"
+    >
+      <IonIcon :icon="optionsOutline" aria-hidden="true" />
+      <span>搜索选项</span>
+      <IonIcon
+        :icon="chevronDownOutline"
+        class="expand-icon"
+        :class="{ expanded }"
+        aria-hidden="true"
+      />
     </button>
 
-    <div v-if="expanded" class="option-panel">
+    <div v-if="expanded && !mode" class="option-panel">
       <section class="option-section">
         <div class="option-title">排序</div>
         <div class="option-group">
@@ -86,6 +112,7 @@
             type="button"
             class="option-chip"
             :class="{ active: query.orderBy === option.value }"
+            :aria-pressed="query.orderBy === option.value"
             @click="query.orderBy = option.value"
           >
             {{ option.label }}
@@ -102,6 +129,7 @@
             type="button"
             class="option-chip"
             :class="{ active: query.time === option.value }"
+            :aria-pressed="query.time === option.value"
             @click="query.time = option.value"
           >
             {{ option.label }}
@@ -118,6 +146,7 @@
             type="button"
             class="option-chip"
             :class="{ active: query.searchMainTag === option.value }"
+            :aria-pressed="query.searchMainTag === option.value"
             @click="query.searchMainTag = option.value"
           >
             {{ option.label }}
@@ -142,11 +171,17 @@ const props = withDefaults(
 const emit = defineEmits<{
   search: [query: SearchQuery]
 }>()
-import { onBeforeUnmount, onMounted, reactive, ref } from 'vue'
+import { onBeforeUnmount, reactive, ref, watch } from 'vue'
 import { useRouter } from 'vue-router'
-import { IonIcon, IonSearchbar } from '@ionic/vue'
+import { IonIcon, IonSpinner } from '@ionic/vue'
 import { createAppAlert } from '@/services/AppAlertService'
-import { addOutline, chevronDownOutline, helpCircleOutline, searchOutline } from 'ionicons/icons'
+import {
+  chevronDownOutline,
+  helpCircleOutline,
+  imageOutline,
+  optionsOutline,
+  searchOutline,
+} from 'ionicons/icons'
 import { ORDER_BY_OPTIONS, SEARCH_MAIN_TAG_OPTIONS, TIME_OPTIONS } from '@/constants/searchOptions'
 import type { AlbumDetail, SearchQuery } from '@/services/JmcomicTypes'
 import { JmcomicService, sanitizeError, showToast } from '@/services/JmcomicService'
@@ -159,11 +194,15 @@ const router = useRouter()
 
 const mode = ref('')
 const showHistory = ref(false)
+const submitting = ref(false)
+const uploading = ref(false)
 let blurTimer: ReturnType<typeof setTimeout> | null = null
+let active = true
 
 const expanded = ref(false)
-const searchbarRef = ref<InstanceType<typeof IonSearchbar> | null>(null)
-let nativeInput: HTMLInputElement | null = null
+watch(mode, () => {
+  showHistory.value = false
+})
 
 const query = reactive<SearchQuery>({
   keyword: '',
@@ -174,44 +213,59 @@ const query = reactive<SearchQuery>({
 
 const emitSearch = async () => {
   const originalKeyword = (query.keyword ?? '').trim()
+  if (!originalKeyword || submitting.value || uploading.value) return
+  const selectedMode = mode.value
+  showHistory.value = false
 
   // 解析模式 → 记录解析历史（异步 fire-and-forget）
-  if (mode.value === 'single-mode' || mode.value === 'batch-mode') {
-    if (originalKeyword) HistoryService.addParseHistory(originalKeyword, mode.value)
+  if (selectedMode === 'single-mode' || selectedMode === 'batch-mode') {
+    void HistoryService.addParseHistory(originalKeyword, selectedMode)
   }
 
   // 记录搜索历史（仅普通搜索模式，解析模式不走搜索历史）
-  if (originalKeyword && mode.value !== 'single-mode' && mode.value !== 'batch-mode') {
+  if (!selectedMode) {
     HistoryService.addSearchHistory('keyword-search', originalKeyword)
   }
 
-  if (mode.value === 'batch-mode') {
-    if (originalKeyword) {
+  if (selectedMode === 'batch-mode') {
+    submitting.value = true
+    try {
       const bpKey = `bp-${Date.now()}`
       sessionStorage.setItem(`batch-parse-text:${bpKey}`, originalKeyword)
-      router.push({ path: '/batch-parse', query: { key: bpKey } })
+      await router.push({ path: '/batch-parse', query: { key: bpKey } })
+    } catch (error) {
+      await showToast(sanitizeError(error, '打开批量解析失败'), 'danger')
+    } finally {
+      submitting.value = false
     }
     return
   }
 
-  const parsed = { ...query }
-  if (mode.value === 'single-mode') {
-    parsed.keyword = (query.keyword ?? '').replace(/\D/g, '')
+  const parsed = { ...query, keyword: originalKeyword }
+  if (selectedMode === 'single-mode') {
+    const ids = Array.from(new Set(originalKeyword.match(/\d+/g) ?? []))
+    if (ids.length !== 1) {
+      await showToast(ids.length ? '检测到多个 ID，请使用批量解析' : '未找到漫画 ID', 'medium')
+      return
+    }
+    parsed.keyword = ids[0]
   }
 
   const albumId = (parsed.keyword ?? '').trim()
   if (/^\d+$/.test(albumId)) {
-    let album: AlbumDetail
+    submitting.value = true
     try {
-      album = await JmcomicService.getAlbum(albumId)
-      if (!album || String(album.id ?? '').trim() !== albumId || !album.title?.trim()) {
-        throw new Error('invalid album detail')
+      let album: AlbumDetail
+      try {
+        album = await JmcomicService.getAlbum(albumId)
+        if (!album || String(album.id ?? '').trim() !== albumId || !album.title?.trim()) {
+          throw new Error('invalid album detail')
+        }
+      } catch {
+        if (active) await showToast('本子不存在', 'danger')
+        return
       }
-    } catch {
-      await showToast('本子不存在', 'danger')
-      return
-    }
-    try {
+      if (!active) return
       await router.push({
         path: `/album/${albumId}`,
         query: {
@@ -222,6 +276,8 @@ const emitSearch = async () => {
       })
     } catch (error) {
       await showToast(sanitizeError(error, '打开详情失败'), 'danger')
+    } finally {
+      submitting.value = false
     }
     return
   }
@@ -232,20 +288,23 @@ const emitSearch = async () => {
 const ocrEnabled = ref(SettingsStore.getOcrEnabled())
 
 async function handleUpload() {
+  if (uploading.value) return
+  uploading.value = true
   try {
     const result = await JmcomicService.pickImageAndOcr()
-    await showToast('正在识别图片...', 'medium')
+    if (!active || mode.value !== 'batch-mode') return
     if (result.text) {
       const current = (query.keyword ?? '').trim()
       query.keyword = current ? current + '\n' + result.text : result.text
-      await showToast('识别完成', 'success')
-      emitSearch()
+      await showToast('识别完成，可先校对再提交', 'success')
     } else if (result.error) {
       await showToast(sanitizeError(result.error, '识别失败'), 'danger')
     }
     // 用户取消选择图片（text 为空且无 error）→ 不提示
-  } catch (e: any) {
+  } catch (e) {
     await showToast(sanitizeError(e, '识别失败'), 'danger')
+  } finally {
+    uploading.value = false
   }
 }
 
@@ -255,11 +314,11 @@ async function showHelp() {
     header: '使用帮助',
     message: [
       '【单个解析】',
-      '输入数字 ID 或包含数字的文本，自动提取纯数字部分搜索对应漫画。',
+      '输入一个数字 ID，或粘贴仅含一个 ID 的文本，直接打开对应漫画。',
       '',
       '【批量解析】',
       '粘贴多行文本，自动从每行提取 ID，跳转到批量处理页面。',
-      '点击左侧 + 按钮可选择图片进行 OCR 识别。',
+      '从图片识别后，可以先检查或编辑识别结果再提交。',
       '',
       '【搜索选项】',
       '排序：最新 / 最多观看 / 图片最多 / 最多喜欢',
@@ -271,15 +330,10 @@ async function showHelp() {
   await alert.present()
 }
 
-const handleNativeKeydown = (event: KeyboardEvent) => {
-  if (event.key === 'Enter') {
-    emitSearch()
-  }
-}
-
 // --- 搜索历史下拉 ---
 
 const handleNativeFocus = () => {
+  if (blurTimer) clearTimeout(blurTimer)
   showHistory.value = true
 }
 
@@ -308,121 +362,162 @@ const onHistoryClear = () => {
   showHistory.value = false
 }
 
-onMounted(async () => {
-  nativeInput = (await searchbarRef.value?.$el?.getInputElement?.()) ?? null
-  nativeInput?.addEventListener('keydown', handleNativeKeydown)
-  nativeInput?.addEventListener('focus', handleNativeFocus)
-  nativeInput?.addEventListener('blur', handleNativeBlur)
-  nativeInput?.addEventListener('input', handleNativeInput)
-})
-
 onBeforeUnmount(() => {
-  nativeInput?.removeEventListener('keydown', handleNativeKeydown)
-  nativeInput?.removeEventListener('focus', handleNativeFocus)
-  nativeInput?.removeEventListener('blur', handleNativeBlur)
-  nativeInput?.removeEventListener('input', handleNativeInput)
+  active = false
   if (blurTimer) clearTimeout(blurTimer)
 })
 </script>
 
 <style scoped>
 .search-content {
-  max-width: 1000px;
-  margin: 0 auto;
-  padding: 10px 16px;
-  border-radius: 30px;
+  display: grid;
+  gap: 10px;
+  min-width: 0;
+}
+
+.toolbar-row,
+.search-tools {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.mode-switch {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 3px;
+  padding: 4px;
+  border-radius: 16px;
+  background: var(--jq-block);
+}
+
+.mode-btn,
+.option-chip,
+.more-toggle-btn,
+.help-btn,
+.search-trigger-btn {
+  border: 0;
+  cursor: pointer;
+}
+
+.mode-btn,
+.option-chip {
+  min-height: 34px;
+  padding: 4px 10px;
+  border-radius: 12px;
+  background: transparent;
+  color: var(--jq-muted);
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+.mode-btn.active,
+.option-chip.active {
+  background: var(--ion-color-primary);
+  color: var(--ion-color-primary-contrast);
+  font-weight: 600;
 }
 
 .searchbar-wrap {
+  position: relative;
   display: flex;
-  align-items: flex-start;
-  gap: 0;
-  padding: 4px 4px 4px 10px;
-  background: #fffbf8;
-  border: 1px solid rgb(250 156 105 / 0.3);
-  border-radius: 22px;
-  box-shadow: 0 4px 6px 0 rgb(62 39 26 / 0.2);
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+  padding: 5px;
+  border-radius: 17px;
+  background: var(--jq-block);
+}
+
+.searchbar-wrap:focus-within {
+  outline: 2px solid var(--ion-color-primary);
+  outline-offset: 2px;
 }
 
 .searchbar-box {
   flex: 1;
   min-width: 0;
-  padding-top: 4px;
 }
 
+.keyword-input,
 .batch-textarea {
   display: block;
   width: 100%;
-  min-height: 56px;
-  padding: 6px 8px;
+  min-height: 42px;
+  padding: 9px 8px;
   border: 0;
-  border-radius: 10px;
+  border-radius: 12px;
   background: transparent;
-  color: #30201a;
-  font-size: 14px;
-  font-family: inherit;
-  line-height: 1.5;
+  color: var(--jq-text);
+  font: inherit;
+  font-size: 15px;
+  outline: 0;
+}
+
+.keyword-input:focus-visible,
+.batch-textarea:focus-visible {
+  outline: 0;
+}
+
+.batch-textarea {
+  min-height: 74px;
   resize: vertical;
-  outline: none;
-  box-sizing: border-box;
 }
 
+.keyword-input::placeholder,
 .batch-textarea::placeholder {
-  color: #a0a0a0;
+  color: var(--jq-muted);
 }
 
-ion-searchbar.custom {
-  --border-radius: 18px;
-  --background: transparent;
-  --box-shadow: none;
-  padding: 0;
+.search-trigger-btn,
+.help-btn {
+  display: grid;
+  flex: none;
+  width: 42px;
+  height: 42px;
+  place-items: center;
+  border-radius: 13px;
+  background: var(--ion-color-primary);
+  color: var(--ion-color-primary-contrast);
+  font-size: 20px;
 }
 
-.more-toggle-btn,
-.option-chip {
-  border: 0;
+.search-trigger-btn ion-spinner {
+  width: 20px;
+  height: 20px;
+  color: inherit;
 }
 
-.search-trigger-btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  flex: 0 0 38px;
-  align-self: center;
-  width: 38px;
-  height: 38px;
-  border: 0;
-  border-radius: 18px;
-  background: rgb(250, 156, 105);
-  color: #fff;
-  font-size: 16px;
+.search-trigger-btn:disabled {
+  background: var(--jq-inset);
+  color: var(--jq-muted);
 }
 
-.search-trigger-btn:active {
-  transform: scale(0.96);
-}
-
-:deep(.custom .searchbar-search-icon) {
-  display: none !important;
-}
-
-:deep(.custom .searchbar-input) {
-  padding-inline-start: 4px !important;
+.help-btn {
+  width: 36px;
+  height: 36px;
+  background: transparent;
+  color: var(--jq-muted);
 }
 
 .more-toggle-btn {
   display: inline-flex;
+  justify-self: start;
   align-items: center;
-  gap: 6px;
-  margin-top: 8px;
-  padding: 0 16px;
+  gap: 5px;
+  min-height: 34px;
+  padding: 0 7px;
+  border-radius: 11px;
   background: transparent;
-  color: rgb(237 123 62);
+  color: var(--jq-muted);
   font-size: 12px;
 }
 
-.expand-icon {
-  transition: transform 0.25s ease;
+.more-toggle-btn:hover,
+.help-btn:hover {
+  background: var(--jq-block);
+  color: var(--jq-text);
 }
 
 .expand-icon.expanded {
@@ -430,153 +525,27 @@ ion-searchbar.custom {
 }
 
 .option-panel {
-  margin-top: 12px;
-  padding: 10px 16px 15px 16px;
-  border-radius: 16px;
-  background: #fffbf8;
-  box-shadow: 0 4px 6px 0 rgb(62 39 26 / 0.2);
-}
-
-.option-section + .option-section {
-  margin-top: 14px;
+  display: grid;
+  gap: 12px;
+  padding: 12px;
+  border-radius: var(--jq-radius-lg);
+  background: var(--jq-block);
 }
 
 .option-title {
-  margin-bottom: 8px;
-  color: #555;
-  font-size: 10px;
+  margin-bottom: 5px;
+  color: var(--jq-muted);
+  font-size: 12px;
+  font-weight: 600;
 }
 
 .option-group {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
+  gap: 5px;
 }
 
-.option-chip {
-  height: 30px;
-  padding: 0 12px;
-  border-radius: 999px;
-  background: #fff;
-  color: #555;
-  font-size: 10px;
-  border: 1px solid rgb(250, 156, 105);
-  transition:
-    transform 0.15s ease-out,
-    background-color 0.15s ease,
-    box-shadow 0.15s ease;
-}
-
-.option-chip.active {
-  transform: scale(0.97);
-  background: rgb(250, 156, 105);
-  color: #fff;
-}
-
-.toolbar-row {
-  position: relative;
-  display: flex;
-  justify-content: flex-end;
-  padding: 0 16px;
-  margin-bottom: 4px;
-  min-height: 32px;
-}
-
-.upload-slot {
-  position: absolute;
-  left: 16px;
-  top: 50%;
-  transform: translateY(-50%);
-}
-
-.upload-btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  height: 28px;
-  width: 28px;
-  border: 1px solid rgb(250, 156, 105);
-  background: #fff;
-  color: rgb(237 123 62);
-  border-radius: 999px;
-  font-size: 18px;
-  cursor: pointer;
-  transition:
-    transform 0.15s ease-out,
-    background-color 0.15s ease,
-    box-shadow 0.15s ease;
-  -webkit-tap-highlight-color: transparent;
-}
-
-.upload-btn:active {
-  transform: scale(0.92);
-  background: #fff2ea;
-  box-shadow: 0 0 0 3px rgba(250, 156, 105, 0.12);
-}
-
-.upload-btn:hover {
-  background: #fff7f2;
-}
-
-.upload-slide-enter-active,
-.upload-slide-leave-active {
-  transition:
-    opacity 0.25s ease,
-    transform 0.25s ease;
-}
-
-.upload-slide-enter-from,
-.upload-slide-leave-to {
-  opacity: 0;
-  transform: translateX(-12px) rotate(-90deg);
-}
-
-.upload-slide-enter-to,
-.upload-slide-leave-from {
-  opacity: 1;
-  transform: translateX(0) rotate(0deg);
-}
-
-.help-btn {
-  width: 20px;
-  height: 20px;
-  background: #fff;
-  border-radius: 999px;
-  font-size: 16px;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.help-btn:active {
-  transform: scale(0.92);
-  background: #fff2ea;
-  box-shadow: 0 0 0 3px rgba(250, 156, 105, 0.12);
-}
-
-.mode-switch {
-  display: inline-flex;
-  align-items: center;
-  gap: 2px;
-  padding: 2px;
-  background: #fff;
-  border: 1px solid rgb(250, 156, 105);
-  border-radius: 999px;
-}
-
-.mode-btn {
-  height: 28px;
-  padding: 0 14px;
-  border: 0;
-  background: transparent;
-  border-radius: 999px;
-  font-size: 12px;
-  color: #222;
-  transition: background-color 0.4s ease;
-}
-
-.mode-btn.active {
-  background: rgb(250, 156, 105);
-  color: #fff;
+.option-chip:not(.active) {
+  background: var(--jq-card);
 }
 </style>

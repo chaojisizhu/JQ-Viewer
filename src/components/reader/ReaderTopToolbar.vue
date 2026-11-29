@@ -1,8 +1,8 @@
 <template>
   <div class="top-toolbar">
     <div class="top-toolbar-content">
-      <button type="button" class="back-btn" @click="$emit('back')">
-        <ion-icon :icon="arrowBack" />
+      <button type="button" class="back-btn" aria-label="返回" @click="$emit('back')">
+        <ion-icon :icon="arrowBack" aria-hidden="true" />
       </button>
       <span class="chapter-title">{{ title }}</span>
       <div v-if="showDesktopControls" class="desktop-controls">
@@ -86,7 +86,7 @@ import {
   min-height: calc(50px + var(--jq-reader-safe-area-top, var(--ion-safe-area-top, 0px)));
   padding: 8px 14px;
   padding-top: calc(8px + var(--jq-reader-safe-area-top, var(--ion-safe-area-top, 0px)));
-  background: rgba(0, 0, 0, 0.6);
+  background: rgb(18 19 24 / 0.78);
   backdrop-filter: blur(8px);
 }
 

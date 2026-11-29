@@ -1213,23 +1213,23 @@ const progressPercent = computed(() => {
   gap: 4px;
   height: 28px;
   padding: 0 10px;
-  border: 1px solid rgb(250 156 105 / 0.4);
+  border: 1px solid var(--jq-line);
   border-radius: 999px;
-  background: #fff;
-  color: #8a6048;
+  background: var(--jq-card);
+  color: var(--jq-muted);
   font-size: 12px;
   cursor: pointer;
   transition: background-color 0.2s ease;
 }
 
 .header-btn:active {
-  background: #fff0e7;
+  background: var(--jq-block);
 }
 
 .header-btn.active {
-  background: rgb(250 156 105);
-  color: #fff;
-  border-color: rgb(250 156 105);
+  background: var(--ion-color-primary);
+  color: var(--ion-color-primary-contrast);
+  border-color: var(--ion-color-primary);
 }
 
 .header-btn:disabled {
@@ -1261,7 +1261,7 @@ const progressPercent = computed(() => {
 
 .fav-toggle-text {
   font-size: 12px;
-  color: #8a6048;
+  color: var(--jq-muted);
   font-weight: 600;
 }
 
@@ -1271,7 +1271,7 @@ const progressPercent = computed(() => {
   height: 24px;
   border: 0;
   border-radius: 999px;
-  background: #e0cfc4;
+  background: var(--jq-line);
   cursor: pointer;
   transition: background-color 0.2s ease;
   flex-shrink: 0;
@@ -1293,7 +1293,7 @@ const progressPercent = computed(() => {
   width: 20px;
   height: 20px;
   border-radius: 50%;
-  background: #fff;
+  background: var(--jq-card);
   box-shadow: 0 1px 4px rgb(0 0 0 / 0.15);
   transition: transform 0.2s ease;
 }
@@ -1307,7 +1307,7 @@ const progressPercent = computed(() => {
   top: 50%;
   left: 50%;
   transform: translate(-50%, -50%);
-  --color: #8a6048;
+  --color: var(--jq-muted);
   width: 14px;
   height: 14px;
 }
@@ -1318,10 +1318,10 @@ const progressPercent = computed(() => {
   gap: 6px;
   height: 32px;
   padding: 0 14px;
-  border: 1px solid rgb(250 156 105 / 0.5);
+  border: 1px solid var(--jq-line);
   border-radius: 999px;
-  background: #fffaf6;
-  color: #8a6048;
+  background: var(--jq-card);
+  color: var(--jq-muted);
   font-size: 12px;
   font-weight: 600;
   cursor: pointer;
@@ -1329,7 +1329,7 @@ const progressPercent = computed(() => {
 }
 
 .save-list-btn:active {
-  background: #fff0e7;
+  background: var(--jq-block);
 }
 
 .save-list-btn:disabled {
@@ -1347,7 +1347,7 @@ const progressPercent = computed(() => {
 .source-area {
   margin: 0 14px 8px;
   border-radius: 14px;
-  background: #fffaf6;
+  background: var(--jq-card);
   overflow: hidden;
 }
 
@@ -1381,33 +1381,33 @@ const progressPercent = computed(() => {
   min-width: 0;
   height: 28px;
   padding: 0 8px;
-  border: 1px solid #e0cfc4;
+  border: 1px solid var(--jq-line);
   border-radius: 8px;
   font-size: 12px;
-  color: #4c2a18;
-  background: #fff;
+  color: var(--jq-text);
+  background: var(--jq-card);
   outline: none;
 }
 
 .edit-input:focus {
-  border-color: #f0a060;
+  border-color: var(--ion-color-primary);
 }
 
 .edit-btn {
   flex-shrink: 0;
   min-height: 28px;
   padding: 0 10px;
-  border: 1px solid rgb(250 156 105 / 0.4);
+  border: 1px solid var(--jq-line);
   border-radius: 999px;
-  background: #fff;
-  color: #8a6048;
+  background: var(--jq-card);
+  color: var(--jq-muted);
   font-size: 11px;
   cursor: pointer;
   white-space: nowrap;
 }
 
 .edit-btn:active {
-  background: #fff0e7;
+  background: var(--jq-block);
 }
 
 .edit-btn:disabled {
@@ -1416,9 +1416,9 @@ const progressPercent = computed(() => {
 }
 
 .edit-btn.apply {
-  background: rgb(250 156 105);
-  color: #fff;
-  border-color: rgb(250 156 105);
+  background: var(--ion-color-primary);
+  color: var(--ion-color-primary-contrast);
+  border-color: var(--ion-color-primary);
 }
 
 .source-textarea {
@@ -1430,7 +1430,7 @@ const progressPercent = computed(() => {
   font-family: 'Courier New', Courier, monospace;
   font-size: 13px;
   line-height: 1.65;
-  color: #4c2a18;
+  color: var(--jq-text);
   background: transparent;
   outline: none;
   box-sizing: border-box;
@@ -1449,7 +1449,7 @@ const progressPercent = computed(() => {
   font-family: 'Courier New', Courier, monospace;
   font-size: 13px;
   line-height: 1.65;
-  color: #4c2a18;
+  color: var(--jq-text);
   white-space: pre-wrap;
   word-break: break-all;
   cursor: pointer;
@@ -1457,7 +1457,7 @@ const progressPercent = computed(() => {
 }
 
 .source-line:hover {
-  background: #fff7f2;
+  background: var(--jq-block);
 }
 
 .source-id {
@@ -1478,23 +1478,23 @@ const progressPercent = computed(() => {
 
 .source-line.current-line {
   background: #ffe4d1;
-  border-left: 3px solid #fa9c69;
+  border-left: 3px solid var(--ion-color-primary);
   padding-left: 5px;
 }
 
 .source-line.no-results {
-  color: #b89a84;
+  color: var(--jq-muted);
 }
 
 .hl-valid {
-  background: #fff0e7;
-  color: #c96d3a;
+  background: var(--jq-block);
+  color: var(--ion-color-primary);
   font-weight: 700;
   border-radius: 2px;
 }
 
 .hl-invalid {
-  background: #fdf0f0;
+  background: var(--jq-danger-soft);
   color: #c88888;
   text-decoration: line-through;
   border-radius: 2px;
@@ -1502,7 +1502,7 @@ const progressPercent = computed(() => {
 
 .hl-failed {
   background: #ffe8e8;
-  color: #d9534f;
+  color: var(--ion-color-danger);
   font-weight: 600;
   border-radius: 2px;
 }
@@ -1520,7 +1520,7 @@ const progressPercent = computed(() => {
   display: inline-flex;
   align-items: center;
   gap: 4px;
-  color: #876653;
+  color: var(--jq-muted);
 }
 
 .fav-legend-dot {
@@ -1575,10 +1575,8 @@ const progressPercent = computed(() => {
 /* ---- 当前结果卡片 ---- */
 
 :deep(.entry-highlighted) {
-  background: #fff0e7;
-  box-shadow:
-    0 0 0 2px #d96f37,
-    5px 12px 28px rgb(76 42 24 / 0.2);
+  background: var(--jq-block);
+  box-shadow: none;
 }
 
 /* ---- 卡片更多操作按钮 ---- */
@@ -1593,15 +1591,15 @@ const progressPercent = computed(() => {
   border: 0;
   border-radius: 6px;
   background: transparent;
-  color: #8a6048;
+  color: var(--jq-muted);
   font-size: 18px;
   cursor: pointer;
   z-index: 2;
 }
 
 :deep(.card-more-btn.active) {
-  background: rgb(250 156 105 / 0.15);
-  color: #c96d3a;
+  background: var(--jq-accent-soft);
+  color: var(--ion-color-primary);
 }
 
 /* ---- 上下文菜单 ---- */
@@ -1612,8 +1610,8 @@ const progressPercent = computed(() => {
   min-width: 140px;
   padding: 6px;
   border-radius: 14px;
-  background: #fffaf6;
-  box-shadow: 0 12px 36px rgb(76 42 24 / 0.22);
+  background: var(--jq-card);
+  box-shadow: none;
   z-index: 50;
   overflow: hidden;
 }
@@ -1628,7 +1626,7 @@ const progressPercent = computed(() => {
   border: 0;
   border-radius: 10px;
   background: transparent;
-  color: #3a261d;
+  color: var(--jq-text);
   font: inherit;
   font-size: 14px;
   font-weight: 600;
@@ -1638,11 +1636,11 @@ const progressPercent = computed(() => {
 }
 
 .card-menu-item:active {
-  background: #fff0e7;
+  background: var(--jq-block);
 }
 
 .card-menu-item--danger {
-  color: #d4533e;
+  color: var(--ion-color-danger);
 }
 
 .card-menu-item--danger:active {
@@ -1652,11 +1650,11 @@ const progressPercent = computed(() => {
 .card-menu-icon {
   flex-shrink: 0;
   font-size: 17px;
-  color: #8a6048;
+  color: var(--jq-muted);
 }
 
 .card-menu-item--danger .card-menu-icon {
-  color: #d4533e;
+  color: var(--ion-color-danger);
 }
 
 /* ---- 进度弹窗 ---- */
@@ -1676,8 +1674,8 @@ const progressPercent = computed(() => {
   width: min(320px, 80vw);
   padding: 24px 22px 20px;
   border-radius: 20px;
-  background: #fffaf6;
-  box-shadow: 0 16px 40px rgb(76 42 24 / 0.24);
+  background: var(--jq-card);
+  box-shadow: none;
   text-align: center;
 }
 
@@ -1685,7 +1683,7 @@ const progressPercent = computed(() => {
   margin-bottom: 16px;
   font-size: 15px;
   font-weight: 700;
-  color: #3a261d;
+  color: var(--jq-text);
 }
 
 .progress-bar {
@@ -1699,7 +1697,7 @@ const progressPercent = computed(() => {
 .progress-fill {
   height: 100%;
   border-radius: 999px;
-  background: linear-gradient(90deg, #fa9c69, #f0a060);
+  background: linear-gradient(90deg, var(--ion-color-primary), var(--ion-color-primary));
   transition: width 0.25s ease;
 }
 
@@ -1707,13 +1705,13 @@ const progressPercent = computed(() => {
   margin-bottom: 8px;
   font-size: 22px;
   font-weight: 700;
-  color: #fa9c69;
+  color: var(--ion-color-primary);
 }
 
 .progress-count {
   margin-bottom: 6px;
   font-size: 12px;
-  color: #785947;
+  color: var(--jq-muted);
 }
 
 .progress-file {

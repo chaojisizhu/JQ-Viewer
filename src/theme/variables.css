@@ -1,62 +1,286 @@
-/* Ionic 主题覆盖 — 暖色调设计语言 */
-
 :root {
-  /* 主色 → 项目橙色（替代 Ionic 蓝） */
-  --ion-color-primary: #e8843c;
-  --ion-color-primary-rgb: 232, 132, 60;
-  --ion-color-primary-contrast: #ffffff;
+  color-scheme: light;
+  --jq-page: #efedef;
+  --jq-card: #fbf7f9;
+  --jq-block: #eeecef;
+  --jq-inset: #e4e1e5;
+  --jq-chrome: #e8e6ea;
+  --jq-floating: #fbf8fa;
+  --jq-text: #181c25;
+  --jq-muted: #505a6d;
+  --jq-line: rgb(24 28 37 / 0.13);
+  --jq-hover: rgb(24 28 37 / 0.055);
+  --jq-accent-soft: #e0ecff;
+  --jq-danger-soft: #fce8e7;
+  --jq-success-soft: #e1f3e8;
+  --jq-warning-soft: #faeed7;
+  --jq-float-shadow: 0 8px 26px rgb(23 34 57 / 0.12), 0 2px 7px rgb(23 34 57 / 0.08);
+  --jq-radius-lg: 18px;
+  --jq-radius-xl: 25px;
+  --jq-reader-accent: #8abbff;
+  --jq-dashboard-shadow: 0 8px 18px rgb(29 28 36 / 0.095), 0 2px 5px rgb(29 28 36 / 0.045);
+  --jq-motion-decelerate: cubic-bezier(0.22, 0.65, 0.21, 1);
+  --jq-motion-spring: cubic-bezier(0.25, 1.58, 0.38, 1);
+  --jq-glass-base: rgb(250 247 251 / 0.43);
+  --jq-glass-rim: rgb(56 47 66 / 0.2);
+  --jq-glass-highlight: rgb(255 255 255 / 0.89);
+  --jq-glass-lowlight: rgb(255 255 255 / 0.32);
+  --jq-glass-pill: rgb(167 194 255 / 0.42);
+  --jq-glass-pill-shine: inset 0 1px rgb(255 255 255 / 0.53);
+  --jq-glass-shadow: 0 9px 26px rgb(34 28 47 / 0.12), 0 2px 6px rgb(34 28 47 / 0.05);
+  --jq-control-blue: #007aff;
+  --jq-switch-track: #dcdbe0;
+  --jq-switch-thumb-off: #747a88;
+
+  --ion-color-primary: #0066de;
+  --ion-color-primary-rgb: 0, 102, 222;
+  --ion-color-primary-contrast: #fff;
   --ion-color-primary-contrast-rgb: 255, 255, 255;
-  --ion-color-primary-shade: #cc7435;
-  --ion-color-primary-tint: #eb904f;
-
-  /* 次要色 */
-  --ion-color-secondary: #f0a060;
-  --ion-color-secondary-rgb: 240, 160, 96;
-  --ion-color-secondary-contrast: #ffffff;
+  --ion-color-primary-shade: #005ac3;
+  --ion-color-primary-tint: #1a75e1;
+  --ion-color-secondary: #4c6089;
+  --ion-color-secondary-rgb: 76, 96, 137;
+  --ion-color-secondary-contrast: #fff;
   --ion-color-secondary-contrast-rgb: 255, 255, 255;
-  --ion-color-secondary-shade: #d38d55;
-  --ion-color-secondary-tint: #f2aa70;
-
-  /* 中灰色 → 暖棕色 */
-  --ion-color-medium: #8c6b5a;
-  --ion-color-medium-rgb: 140, 107, 90;
-  --ion-color-medium-contrast: #ffffff;
+  --ion-color-secondary-shade: #435478;
+  --ion-color-secondary-tint: #5e7095;
+  --ion-color-medium: #596375;
+  --ion-color-medium-rgb: 89, 99, 117;
+  --ion-color-medium-contrast: #fff;
   --ion-color-medium-contrast-rgb: 255, 255, 255;
-  --ion-color-medium-shade: #7b5e4f;
-  --ion-color-medium-tint: #987a6b;
-
-  /* 危险色 → 项目红 */
-  --ion-color-danger: #d4533e;
-  --ion-color-danger-rgb: 212, 83, 62;
-  --ion-color-danger-contrast: #ffffff;
+  --ion-color-medium-shade: #4e5767;
+  --ion-color-medium-tint: #6a7383;
+  --ion-color-danger: #ba3037;
+  --ion-color-danger-rgb: 186, 48, 55;
+  --ion-color-danger-contrast: #fff;
   --ion-color-danger-contrast-rgb: 255, 255, 255;
-  --ion-color-danger-shade: #bb4937;
-  --ion-color-danger-tint: #d86451;
-
-  /* 成功色 */
-  --ion-color-success: #5cb85c;
-  --ion-color-success-rgb: 92, 184, 92;
-  --ion-color-success-contrast: #ffffff;
+  --ion-color-danger-shade: #a42a30;
+  --ion-color-danger-tint: #c1454b;
+  --ion-color-success: #18784c;
+  --ion-color-success-rgb: 24, 120, 76;
+  --ion-color-success-contrast: #fff;
   --ion-color-success-contrast-rgb: 255, 255, 255;
-  --ion-color-success-shade: #51a251;
-  --ion-color-success-tint: #6cbf6c;
+  --ion-color-success-shade: #156a43;
+  --ion-color-success-tint: #2f865e;
+  --ion-color-warning: #875800;
+  --ion-color-warning-rgb: 135, 88, 0;
+  --ion-color-warning-contrast: #fff;
+  --ion-color-warning-contrast-rgb: 255, 255, 255;
+  --ion-color-warning-shade: #774d00;
+  --ion-color-warning-tint: #93691a;
+  --ion-text-color: var(--jq-text);
+  --ion-text-color-rgb: 24, 28, 37;
+  --ion-background-color: var(--jq-page);
+  --ion-background-color-rgb: 239, 237, 239;
+  --ion-item-background: var(--jq-card);
+  --ion-toolbar-background: var(--jq-page);
+  --ion-border-color: var(--jq-line);
+  --ion-font-family: system-ui, 'Segoe UI', 'Microsoft YaHei UI', 'Noto Sans CJK SC', sans-serif;
+}
 
-  /* 文本颜色 */
-  --ion-text-color: #3a261d;
-  --ion-text-color-rgb: 58, 38, 29;
+:root.ionic-palette-dark {
+  color-scheme: dark;
+  --jq-page: #121318;
+  --jq-card: #20232b;
+  --jq-block: #2b303b;
+  --jq-inset: #363d4b;
+  --jq-chrome: #191c23;
+  --jq-floating: #2b303b;
+  --jq-text: #f3f5fb;
+  --jq-muted: #b5bdce;
+  --jq-line: rgb(243 245 251 / 0.14);
+  --jq-hover: rgb(243 245 251 / 0.07);
+  --jq-accent-soft: #233e60;
+  --jq-danger-soft: #472732;
+  --jq-success-soft: #193c31;
+  --jq-warning-soft: #43351e;
+  --jq-float-shadow: 0 8px 26px rgb(0 0 0 / 0.38), 0 2px 7px rgb(0 0 0 / 0.27);
+  --jq-dashboard-shadow: 0 8px 18px rgb(0 0 0 / 0.18), 0 2px 6px rgb(0 0 0 / 0.12);
+  --jq-glass-base: rgb(36 41 51 / 0.57);
+  --jq-glass-rim: rgb(196 211 244 / 0.26);
+  --jq-glass-highlight: rgb(211 228 255 / 0.26);
+  --jq-glass-lowlight: rgb(14 17 24 / 0.56);
+  --jq-glass-pill: rgb(124 175 255 / 0.27);
+  --jq-glass-pill-shine: inset 0 1px rgb(178 200 255 / 0.28);
+  --jq-glass-shadow: 0 12px 32px rgb(0 0 0 / 0.4), 0 2px 6px rgb(0 0 0 / 0.2);
+  --jq-control-blue: #1682ff;
+  --jq-switch-track: #3b414e;
+  --jq-switch-thumb-off: #a0a7b7;
 
-  /* 页面背景 */
-  --ion-background-color: #ffffff;
-  --ion-background-color-rgb: 255, 255, 255;
+  --ion-color-primary: #8abbff;
+  --ion-color-primary-rgb: 138, 187, 255;
+  --ion-color-primary-contrast: #102239;
+  --ion-color-primary-contrast-rgb: 16, 34, 57;
+  --ion-color-primary-shade: #79a5e0;
+  --ion-color-primary-tint: #96c2ff;
+  --ion-color-secondary: #aebfe9;
+  --ion-color-secondary-rgb: 174, 191, 233;
+  --ion-color-secondary-contrast: #202b43;
+  --ion-color-secondary-contrast-rgb: 32, 43, 67;
+  --ion-color-secondary-shade: #99a8cd;
+  --ion-color-secondary-tint: #b6c5eb;
+  --ion-color-medium: #b5bdce;
+  --ion-color-medium-rgb: 181, 189, 206;
+  --ion-color-medium-contrast: #20232b;
+  --ion-color-medium-contrast-rgb: 32, 35, 43;
+  --ion-color-medium-shade: #9fa6b5;
+  --ion-color-medium-tint: #bcc4d3;
+  --ion-color-danger: #ff9a9e;
+  --ion-color-danger-rgb: 255, 154, 158;
+  --ion-color-danger-contrast: #49181b;
+  --ion-color-danger-contrast-rgb: 73, 24, 27;
+  --ion-color-danger-shade: #e0878b;
+  --ion-color-danger-tint: #ffa4a8;
+  --ion-color-success: #80d6a6;
+  --ion-color-success-rgb: 128, 214, 166;
+  --ion-color-success-contrast: #103326;
+  --ion-color-success-contrast-rgb: 16, 51, 38;
+  --ion-color-success-shade: #71bc92;
+  --ion-color-success-tint: #8ddaaf;
+  --ion-color-warning: #f6cb7b;
+  --ion-color-warning-rgb: 246, 203, 123;
+  --ion-color-warning-contrast: #322507;
+  --ion-color-warning-contrast-rgb: 50, 37, 7;
+  --ion-color-warning-shade: #d8b36c;
+  --ion-color-warning-tint: #f7d087;
+  --ion-text-color-rgb: 243, 245, 251;
+  --ion-background-color-rgb: 18, 19, 24;
+}
 
-  /* 全局圆角 */
-  --ion-border-radius: 14px;
+:root.ionic-palette-dark:is(.md, .ios) {
+  --ion-text-color: var(--jq-text);
+  --ion-background-color: var(--jq-page);
+  --ion-item-background: var(--jq-card);
+  --ion-toolbar-background: var(--jq-page);
+  --ion-border-color: var(--jq-line);
+}
+
+:where(button, input, textarea, a):focus-visible {
+  outline: 2px solid var(--ion-color-primary);
+  outline-offset: 2px;
+}
+
+button:disabled {
+  cursor: not-allowed;
+}
+
+ion-content {
+  --background: var(--jq-page);
+}
+
+ion-toolbar {
+  --color: var(--jq-text);
+}
+
+.jq-glass {
+  position: relative;
+  border-radius: var(--jq-glass-radius, 24px);
+  background: var(--jq-floating);
+  box-shadow: var(--jq-float-shadow);
+}
+
+.jq-switch {
+  position: relative;
+  width: 49px;
+  height: 29px;
+  flex: 0 0 49px;
+  border-radius: 99px;
+  background: var(--jq-switch-track);
+  cursor: pointer;
+  transition: background-color 190ms ease;
+}
+
+.jq-switch::before {
+  position: absolute;
+  inset: 4px auto 4px 4px;
+  width: 21px;
+  border-radius: 50%;
+  background: var(--jq-switch-thumb-off);
+  content: '';
+  transition:
+    transform 310ms var(--jq-motion-spring),
+    background-color 190ms ease;
+}
+
+.jq-switch[aria-checked='true'] {
+  background: var(--jq-control-blue);
+}
+
+.jq-switch[aria-checked='true']::before {
+  transform: translateX(20px);
+  background: #fff;
+}
+
+.jq-liquid-glass .mobile-dock {
+  --jq-dock-indicator-fill: var(--jq-glass-pill);
+  --jq-dock-indicator-shine: var(--jq-glass-pill-shine);
+}
+
+@supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .jq-liquid-glass .jq-glass {
+    background: transparent;
+    box-shadow: var(--jq-glass-shadow);
+  }
+
+  .jq-liquid-glass .jq-glass::before,
+  .jq-liquid-glass .jq-glass::after {
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    content: '';
+  }
+
+  .jq-liquid-glass .jq-glass::before {
+    z-index: -1;
+    background: var(--jq-glass-base);
+    -webkit-backdrop-filter: saturate(1.36) blur(6px);
+    backdrop-filter: saturate(1.36) blur(6px);
+  }
+
+  .jq-liquid-glass .jq-glass::after {
+    box-shadow:
+      inset 0 0 0 1px var(--jq-glass-rim),
+      inset 0 2px 2px var(--jq-glass-highlight),
+      inset 0 -1px 2px var(--jq-glass-lowlight);
+  }
+
+  .jq-liquid-glass.jq-glass-refraction .mobile-dock::before {
+    backdrop-filter: url('#jq-dock-refraction') saturate(1.36) blur(4px);
+  }
+}
+
+.jq-theme-transition::view-transition-old(root) {
+  z-index: 2;
+  animation: jq-theme-reveal 290ms var(--jq-motion-decelerate) both;
+}
+
+.jq-theme-transition::view-transition-new(root) {
+  animation: none;
+}
+
+@keyframes jq-theme-reveal {
+  to {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .jq-switch,
+  .jq-switch::before {
+    transition: none;
+  }
+
+  .jq-theme-transition::view-transition-old(root),
+  .jq-theme-transition::view-transition-new(root) {
+    animation: none;
+  }
 }
 
 /* 桌面滚动条外观；Android 保持触摸滚动且不显示滚动条。 */
 :root:not([data-runtime-platform='android']) * {
   scrollbar-width: thin;
-  scrollbar-color: rgb(176 128 96 / 0.58) transparent;
+  scrollbar-color: var(--jq-line) transparent;
 }
 
 :root:not([data-runtime-platform='android']) *::-webkit-scrollbar {
@@ -71,18 +295,18 @@
 :root:not([data-runtime-platform='android']) *::-webkit-scrollbar-thumb {
   border: 2px solid transparent;
   border-radius: 999px;
-  background: rgb(176 128 96 / 0.58);
+  background: var(--jq-line);
   background-clip: padding-box;
 }
 
 :root:not([data-runtime-platform='android']) *::-webkit-scrollbar-thumb:hover {
-  background: rgb(161 109 76 / 0.76);
+  background: var(--jq-muted);
   background-clip: padding-box;
 }
 
 :root:not([data-runtime-platform='android']) ion-content::part(scroll) {
   scrollbar-width: thin;
-  scrollbar-color: rgb(176 128 96 / 0.58) transparent;
+  scrollbar-color: var(--jq-line) transparent;
 }
 
 :root:not([data-runtime-platform='android']) ion-content::part(scroll)::-webkit-scrollbar {
@@ -97,13 +321,13 @@
 :root:not([data-runtime-platform='android']) ion-content::part(scroll)::-webkit-scrollbar-thumb {
   border: 2px solid transparent;
   border-radius: 999px;
-  background: rgb(176 128 96 / 0.58);
+  background: var(--jq-line);
   background-clip: padding-box;
 }
 
 :root:not([data-runtime-platform='android'])
   ion-content::part(scroll)::-webkit-scrollbar-thumb:hover {
-  background: rgb(161 109 76 / 0.76);
+  background: var(--jq-muted);
   background-clip: padding-box;
 }
 
@@ -133,65 +357,39 @@ html[data-runtime-platform='android'] ion-content::part(scroll)::-webkit-scrollb
   height: 0;
 }
 
-/* 统一应用弹窗 */
+ion-modal:is(.app-alert-modal, .update-prompt-modal, .route-switch-modal) {
+  --border-radius: var(--jq-radius-xl);
+  --background: var(--jq-floating);
+  --box-shadow: var(--jq-float-shadow);
+  --backdrop-opacity: 0.48;
+}
+
 ion-modal.app-alert-modal {
   --width: min(360px, calc(100% - 32px));
   --height: auto;
   --max-height: calc(100% - 64px);
-  --border-radius: 16px;
-  --background: #fffbf8;
-  --box-shadow: 0 14px 40px rgb(76 42 24 / 0.22);
-  --backdrop-opacity: 0.48;
 }
 
-ion-modal.app-alert-modal.app-alert-modal--choice,
-ion-modal.app-alert-modal.app-alert-modal--message {
+ion-modal.app-alert-modal:is(.app-alert-modal--choice, .app-alert-modal--message) {
   --width: min(400px, calc(100% - 32px));
 }
 
-ion-modal.app-alert-modal::part(content) {
-  overflow: hidden;
-  border: 1px solid rgb(232 132 60 / 0.14);
-}
-
-/* 应用更新说明弹窗 — 单一表面，避免 Ionic Alert 的边框叠加 */
 ion-modal.update-prompt-modal {
   --width: min(520px, calc(100% - 32px));
   --height: min(720px, calc(100% - 48px));
-  --border-radius: 16px;
-  --background: #fffbf8;
-  --box-shadow: 0 18px 54px rgb(76 42 24 / 0.24);
-  --backdrop-opacity: 0.48;
 }
 
-ion-modal.update-prompt-modal::part(content) {
-  border: 0;
-  outline: 0;
-  overflow: hidden;
-}
-
-ion-modal.update-prompt-modal:focus,
-ion-modal.update-prompt-modal:focus-visible {
-  outline: 0;
-}
-
-/* API 线路选择弹窗 */
 ion-modal.route-switch-modal {
   --width: min(480px, calc(100% - 48px));
   --height: min(800px, calc(100% - 64px));
-  --border-radius: 16px;
-  --background: #fffaf7;
-  --box-shadow: 0 18px 54px rgb(76 42 24 / 0.24);
-  --backdrop-opacity: 0.48;
 }
 
-ion-modal.route-switch-modal::part(content) {
+ion-modal:is(.app-alert-modal, .update-prompt-modal, .route-switch-modal)::part(content) {
   overflow: hidden;
-  border: 1px solid #ead9cf;
 }
 
 .release-markdown {
-  color: #6b4e3e;
+  color: var(--jq-muted);
   font-size: 14px;
   line-height: 1.65;
   overflow-wrap: anywhere;
@@ -205,12 +403,9 @@ ion-modal.route-switch-modal::part(content) {
   margin-bottom: 0;
 }
 
-.release-markdown h1,
-.release-markdown h2,
-.release-markdown h3,
-.release-markdown h4 {
+.release-markdown :is(h1, h2, h3, h4) {
   margin: 20px 0 8px;
-  color: #4c2a18;
+  color: var(--jq-text);
   font-weight: 650;
   line-height: 1.35;
 }
@@ -228,16 +423,11 @@ ion-modal.route-switch-modal::part(content) {
   font-size: 16px;
 }
 
-.release-markdown p,
-.release-markdown ul,
-.release-markdown ol,
-.release-markdown blockquote,
-.release-markdown pre {
+.release-markdown :is(p, ul, ol, blockquote, pre) {
   margin: 0 0 12px;
 }
 
-.release-markdown ul,
-.release-markdown ol {
+.release-markdown :is(ul, ol) {
   padding-inline-start: 22px;
 }
 
@@ -246,15 +436,19 @@ ion-modal.route-switch-modal::part(content) {
 }
 
 .release-markdown strong {
-  color: #4c2a18;
+  color: var(--jq-text);
   font-weight: 650;
+}
+
+.release-markdown code,
+.release-markdown pre {
+  background: var(--jq-inset);
+  color: var(--jq-text);
 }
 
 .release-markdown code {
   padding: 2px 5px;
   border-radius: 5px;
-  background: #f3e9e2;
-  color: #6a422a;
   font-size: 0.92em;
 }
 
@@ -262,7 +456,6 @@ ion-modal.route-switch-modal::part(content) {
   padding: 12px 14px;
   overflow-x: auto;
   border-radius: 8px;
-  background: #f3e9e2;
 }
 
 .release-markdown pre code {
@@ -272,49 +465,34 @@ ion-modal.route-switch-modal::part(content) {
 
 .release-markdown blockquote {
   padding-inline-start: 12px;
-  border-inline-start: 3px solid #e8b083;
-  color: #8c6b5a;
+  border-inline-start: 3px solid var(--jq-line);
 }
 
 .release-markdown a {
-  color: #bd652a;
-  text-decoration: underline;
-  text-decoration-color: rgb(189 101 42 / 0.4);
+  color: var(--ion-color-primary);
   text-underline-offset: 2px;
 }
 
-/* Toast 提示 — 匹配上下文菜单风格 */
 ion-toast.warm-toast {
-  --background: #fffbf8;
-  --color: #3a261d;
-  --border-radius: 14px;
-  --box-shadow: 0 8px 22px rgb(76 42 24 / 0.14);
-  --border-style: solid;
-  --border-width: 1px;
-  --border-color: rgb(245 210 188 / 0.5);
+  --background: var(--jq-floating);
+  --color: var(--jq-text);
+  --border-radius: var(--jq-radius-lg);
+  --box-shadow: var(--jq-float-shadow);
 }
 
-/* Toast 颜色变体 */
 ion-toast.toast-danger {
-  --color: #d4533e;
+  --color: var(--ion-color-danger);
 }
 
 ion-toast.toast-success {
-  --color: #5cb85c;
+  --color: var(--ion-color-success);
 }
 
-/* Popover 弹出菜单 — 匹配上下文菜单风格 */
 ion-popover {
-  --background: #fffbf8;
-  --border-radius: 14px;
+  --background: var(--jq-floating);
+  --border-radius: var(--jq-radius-lg);
   --backdrop-opacity: 0.28;
-  --box-shadow: 0 8px 22px rgb(76 42 24 / 0.14);
+  --box-shadow: var(--jq-float-shadow);
   --width: auto;
   --max-width: 280px;
 }
-
-ion-popover .popover-content {
-  --background: #fffbf8;
-}
-
-/* Refresher 下拉刷新 — 由 --ion-color-primary 自动变为橙色，无需额外设置 */

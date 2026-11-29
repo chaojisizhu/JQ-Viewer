@@ -21,7 +21,7 @@ vi.mock('ionicons/icons', () => ({
   archiveOutline: 'archive',
   arrowBack: 'arrow-back',
   documentOutline: 'document',
-  ellipsisVertical: 'ellipsis',
+  layersOutline: 'layers',
   globeOutline: 'globe',
   imageOutline: 'image',
 }))

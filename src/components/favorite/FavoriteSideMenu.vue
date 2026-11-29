@@ -397,8 +397,8 @@ defineExpose({ panelRef })
   min-width: var(--favorite-pane-width, 280px);
   height: 100%;
   overflow: hidden;
-  background: linear-gradient(180deg, #fffaf6 0%, #fff3eb 100%);
-  box-shadow: -12px 0 36px rgb(76 42 24 / 0.14);
+  background: var(--jq-chrome);
+  border-inline-start: 1px solid var(--jq-line);
   backdrop-filter: none;
 }
 
@@ -410,8 +410,8 @@ defineExpose({ panelRef })
   width: min(78vw, 320px);
   display: flex;
   flex-direction: column;
-  background: linear-gradient(180deg, #fffaf6 0%, #fff3eb 100%);
-  box-shadow: -12px 0 36px rgb(76 42 24 / 0.14);
+  background: var(--jq-chrome);
+  box-shadow: var(--jq-float-shadow);
 }
 
 .fav-menu-panel--pane {
@@ -430,7 +430,7 @@ defineExpose({ panelRef })
   align-items: center;
   justify-content: space-between;
   padding: calc(var(--ion-safe-area-top) + 14px) 16px 12px;
-  border-bottom: 1px solid rgb(245 210 188 / 0.6);
+  border-bottom: 1px solid var(--jq-line);
 }
 
 .menu-title {
@@ -439,7 +439,7 @@ defineExpose({ panelRef })
   gap: 8px;
   font-size: 18px;
   font-weight: 700;
-  color: #3a261d;
+  color: var(--jq-text);
 }
 
 .folder-loading-spinner {
@@ -447,7 +447,7 @@ defineExpose({ panelRef })
   width: 20px;
   height: 20px;
   margin-left: 8px;
-  color: #e8843c;
+  color: var(--ion-color-primary);
 }
 
 .menu-close-btn {
@@ -458,10 +458,10 @@ defineExpose({ panelRef })
   height: 34px;
   border: 0;
   border-radius: 999px;
-  background: #fff;
-  color: #8a6048;
+  background: var(--jq-card);
+  color: var(--jq-muted);
   font-size: 18px;
-  box-shadow: 0 4px 12px rgb(115 67 38 / 0.1);
+  box-shadow: none;
   cursor: pointer;
 }
 
@@ -496,7 +496,7 @@ defineExpose({ panelRef })
   border: 0;
   border-radius: 999px;
   background: transparent;
-  color: #c96d3a;
+  color: var(--ion-color-primary);
   font-size: 18px;
   cursor: pointer;
   transition: transform 0.12s ease;
@@ -504,8 +504,8 @@ defineExpose({ panelRef })
 
 .section-add-btn:active {
   transform: scale(0.8);
-  background: #ffece0;
-  box-shadow: 0 2px 8px rgb(115 67 38 / 0.2);
+  background: var(--jq-inset);
+  box-shadow: none;
 }
 
 .folder-list {
@@ -542,7 +542,7 @@ defineExpose({ panelRef })
   border: 0;
   border-radius: 999px;
   padding: 4px 10px;
-  background: #fff0e7;
+  background: var(--jq-block);
   color: #b55e32;
   font: inherit;
   font-size: 12px;
@@ -560,15 +560,15 @@ defineExpose({ panelRef })
   width: 100%;
   min-height: 48px;
   padding: 12px 44px 12px 14px;
-  border: 1px solid rgb(245 210 188 / 0.72);
+  border: 1px solid var(--jq-line);
   border-radius: 20px;
-  background: #fff;
-  color: #3a261d;
+  background: var(--jq-card);
+  color: var(--jq-text);
   font: inherit;
   font-size: 14px;
   font-weight: 700;
   text-align: left;
-  box-shadow: 0 12px 28px rgb(115 67 38 / 0.08);
+  box-shadow: none;
   transition:
     background-color 0.16s ease,
     border-color 0.16s ease;
@@ -576,11 +576,11 @@ defineExpose({ panelRef })
 
 .folder-item:hover,
 .folder-item:active {
-  background: #fff0e7;
+  background: var(--jq-block);
 }
 
 .folder-item.selected {
-  background: linear-gradient(145deg, #fa9c69, #f28752);
+  background: var(--ion-color-primary);
   border-color: transparent;
   color: #fff;
   box-shadow: 0 16px 34px rgb(240 126 73 / 0.26);
@@ -589,7 +589,7 @@ defineExpose({ panelRef })
 .folder-icon {
   flex-shrink: 0;
   font-size: 16px;
-  color: #c96d3a;
+  color: var(--ion-color-primary);
 }
 
 .folder-item.selected .folder-icon {
@@ -607,8 +607,8 @@ defineExpose({ panelRef })
 .folder-count {
   flex-shrink: 0;
   font-size: 11px;
-  color: #9a725b;
-  background: #fff0e7;
+  color: var(--jq-muted);
+  background: var(--jq-block);
   padding: 2px 8px;
   border-radius: 999px;
 }
@@ -631,15 +631,15 @@ defineExpose({ panelRef })
   border: 0;
   border-radius: 6px;
   background: transparent;
-  color: #8a6048;
+  color: var(--jq-muted);
   font-size: 18px;
   cursor: pointer;
 }
 
 .folder-more-btn:active,
 .folder-more-btn.active {
-  background: rgb(250 156 105 / 0.15);
-  color: #c96d3a;
+  background: var(--jq-accent-soft);
+  color: var(--ion-color-primary);
 }
 
 .menu-close-btn:focus-visible,

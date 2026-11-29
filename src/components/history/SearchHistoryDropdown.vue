@@ -53,10 +53,10 @@ const filteredItems = computed(() => {
   left: 0;
   right: 0;
   z-index: 100;
-  background: #fffbf8;
-  border: 1px solid rgb(250 156 105 / 0.3);
+  background: var(--jq-floating);
+  border: 1px solid var(--jq-line);
   border-radius: 14px;
-  box-shadow: 0 8px 22px rgb(76 42 24 / 0.12);
+  box-shadow: var(--jq-float-shadow);
   overflow: hidden;
 }
 
@@ -65,19 +65,19 @@ const filteredItems = computed(() => {
   align-items: center;
   justify-content: space-between;
   padding: 8px 14px;
-  border-bottom: 1px solid rgb(245 210 188 / 0.5);
+  border-bottom: 1px solid var(--jq-line);
 }
 
 .dropdown-title {
   font-size: 11px;
   font-weight: 600;
-  color: #8a6048;
+  color: var(--jq-muted);
 }
 
 .dropdown-clear {
   border: 0;
   background: transparent;
-  color: rgb(237 123 62);
+  color: var(--ion-color-primary);
   font-size: 11px;
 }
 
@@ -93,10 +93,10 @@ const filteredItems = computed(() => {
   height: 40px;
   padding: 0 14px;
   border: 0;
-  border-bottom: 1px solid rgb(245 210 188 / 0.4);
+  border-bottom: 1px solid var(--jq-line);
   background: transparent;
   font-size: 13px;
-  color: #3a261d;
+  color: var(--jq-text);
   cursor: pointer;
 }
 
@@ -105,7 +105,7 @@ const filteredItems = computed(() => {
 }
 
 .history-item:active {
-  background: rgb(255 235 223 / 0.7);
+  background: var(--jq-hover);
 }
 
 .item-keyword {

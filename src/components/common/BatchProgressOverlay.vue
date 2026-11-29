@@ -50,7 +50,7 @@ const progressPercent = computed(() => {
 }
 
 .progress-dialog {
-  background: #fff;
+  background: var(--jq-card);
   border-radius: 16px;
   padding: 32px 28px 24px;
   width: 300px;
@@ -61,20 +61,20 @@ const progressPercent = computed(() => {
 .progress-title {
   font-size: 16px;
   font-weight: 600;
-  color: #4c2a18;
+  color: var(--jq-text);
   margin-bottom: 20px;
 }
 
 .progress-bar {
   height: 8px;
-  background: #f0e4db;
+  background: var(--jq-inset);
   border-radius: 4px;
   overflow: hidden;
 }
 
 .progress-fill {
   height: 100%;
-  background: linear-gradient(135deg, #f0a060, #e8843c);
+  background: var(--ion-color-primary);
   border-radius: 4px;
   transition: width 0.25s ease;
 }
@@ -82,19 +82,19 @@ const progressPercent = computed(() => {
 .progress-percent {
   font-size: 28px;
   font-weight: 700;
-  color: #e8843c;
+  color: var(--ion-color-primary);
   margin: 12px 0 8px;
 }
 
 .progress-count {
   font-size: 13px;
-  color: #8c6b5a;
+  color: var(--jq-muted);
   margin-bottom: 4px;
 }
 
 .progress-file {
   font-size: 11px;
-  color: #c4a494;
+  color: var(--jq-muted);
   margin-bottom: 16px;
   word-break: break-all;
   max-height: 32px;

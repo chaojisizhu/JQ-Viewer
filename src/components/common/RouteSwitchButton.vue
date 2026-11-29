@@ -1,7 +1,7 @@
 <template>
   <button
     v-if="visible && !leftMenuOpen"
-    class="route-switch-button"
+    class="route-switch-button jq-glass"
     :class="{ 'is-reader': isReader(), 'has-quick-actions': hasQuickActions }"
     type="button"
     aria-label="切换 API 线路"
@@ -546,25 +546,25 @@ onBeforeUnmount(() => {
 
 <style scoped>
 .route-switch-button {
+  --jq-glass-radius: 50%;
   position: fixed;
   z-index: 20;
   right: calc(18px + var(--ion-safe-area-right, 0px));
-  bottom: calc(86px + var(--ion-safe-area-bottom, 0px));
+  bottom: calc(18px + var(--jq-dock-clearance, 0px) + var(--ion-safe-area-bottom, 0px));
   display: grid;
   width: 42px;
   height: 42px;
   place-items: center;
-  border: 1px solid var(--ion-color-medium-shade);
+  border: 0;
   border-radius: 50%;
-  background: var(--ion-background-color);
-  color: var(--ion-text-color);
-  opacity: 0.42;
-  box-shadow: 0 2px 8px rgb(0 0 0 / 18%);
+  background: var(--jq-floating);
+  color: var(--jq-text);
+  box-shadow: var(--jq-float-shadow);
 }
 
 .route-switch-button:hover,
 .route-switch-button:focus-visible {
-  opacity: 0.88;
+  background: var(--jq-inset);
 }
 
 .route-switch-button.is-reader {
@@ -573,7 +573,7 @@ onBeforeUnmount(() => {
 
 .route-switch-button.has-quick-actions {
   right: calc(16px + 52px + 10px + var(--ion-safe-area-right, 0px));
-  bottom: calc(18px + var(--ion-safe-area-bottom, 0px));
+  bottom: calc(14px + var(--jq-dock-clearance, 0px) + var(--ion-safe-area-bottom, 0px));
 }
 
 .route-switch-button ion-icon {
@@ -587,7 +587,7 @@ onBeforeUnmount(() => {
 }
 
 .route-modal-content {
-  --background: #fffaf7;
+  --background: var(--jq-floating);
 }
 
 .route-modal-header {
@@ -596,12 +596,12 @@ onBeforeUnmount(() => {
   justify-content: space-between;
   min-height: 70px;
   padding: 0 22px;
-  background: #fffbf8;
+  background: var(--jq-floating);
 }
 
 .route-modal-header h2 {
   margin: 0;
-  color: #4c2a18;
+  color: var(--jq-text);
   font-size: 22px;
   font-weight: 600;
   line-height: 1.2;
@@ -615,12 +615,12 @@ onBeforeUnmount(() => {
   border: 0;
   border-radius: 8px;
   background: transparent;
-  color: #4c2a18;
+  color: var(--jq-text);
   cursor: pointer;
 }
 
 .route-modal-close:hover {
-  background: #f5ebe4;
+  background: var(--jq-block);
 }
 .route-modal-close ion-icon {
   font-size: 22px;
@@ -629,7 +629,7 @@ onBeforeUnmount(() => {
   display: grid;
   gap: 5px;
   padding: 22px 22px 16px;
-  color: #4c2a18;
+  color: var(--jq-text);
 }
 .route-modal-intro strong {
   font-size: 18px;
@@ -652,8 +652,8 @@ onBeforeUnmount(() => {
   overflow: hidden;
   border: 1px solid #f1e3db;
   border-radius: 14px;
-  background: #fff;
-  box-shadow: 0 4px 16px rgb(115 67 38 / 6%);
+  background: var(--jq-floating);
+  box-shadow: var(--jq-float-shadow);
 }
 .group-heading {
   display: flex;
@@ -661,7 +661,7 @@ onBeforeUnmount(() => {
   justify-content: space-between;
   min-height: 42px;
   padding-right: 10px;
-  background: #fffaf7;
+  background: var(--jq-floating);
 }
 .measure-button,
 .row-measure-button {
@@ -684,7 +684,7 @@ onBeforeUnmount(() => {
 }
 .group-title {
   padding: 13px 16px 7px;
-  background: #fffaf7;
+  background: var(--jq-floating);
 }
 .row-measure-button.spinning ion-icon {
   animation: route-measure-spin 1s linear infinite;
@@ -695,7 +695,7 @@ onBeforeUnmount(() => {
   }
 }
 .route-group ion-item {
-  --background: #fff;
+  --background: var(--jq-floating);
   --border-color: #f1e8e2;
   --padding-start: 12px;
   --inner-padding-end: 12px;
@@ -706,7 +706,7 @@ onBeforeUnmount(() => {
   --inner-border-width: 0;
 }
 .route-group ion-label h2 {
-  color: #4c2a18;
+  color: var(--jq-text);
   font-size: 15px;
   font-weight: 600;
 }

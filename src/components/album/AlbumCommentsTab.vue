@@ -72,8 +72,8 @@ import type { CommentItem } from '@/services/JmcomicTypes'
 .sk-card {
   padding: 12px;
   border-radius: 12px;
-  background: #fffaf6;
-  box-shadow: 0 4px 12px rgb(76 42 24 / 0.06);
+  background: var(--jq-card);
+  box-shadow: none;
   display: flex;
   flex-direction: column;
   gap: 8px;
@@ -89,7 +89,7 @@ import type { CommentItem } from '@/services/JmcomicTypes'
   width: 28px;
   height: 28px;
   border-radius: 50%;
-  background: linear-gradient(90deg, #f3ded0 25%, #ffece0 50%, #f3ded0 75%);
+  background: linear-gradient(90deg, var(--jq-inset) 25%, var(--jq-inset) 50%, var(--jq-inset) 75%);
   background-size: 200% 100%;
   animation: shimmer 1.4s ease infinite;
 }
@@ -97,7 +97,7 @@ import type { CommentItem } from '@/services/JmcomicTypes'
 .sk-line {
   height: 12px;
   border-radius: 6px;
-  background: linear-gradient(90deg, #f3ded0 25%, #ffece0 50%, #f3ded0 75%);
+  background: linear-gradient(90deg, var(--jq-inset) 25%, var(--jq-inset) 50%, var(--jq-inset) 75%);
   background-size: 200% 100%;
   animation: shimmer 1.4s ease infinite;
 }
@@ -120,7 +120,7 @@ import type { CommentItem } from '@/services/JmcomicTypes'
   align-items: center;
   justify-content: center;
   min-height: 160px;
-  color: #8a6048;
+  color: var(--jq-muted);
   font-size: 13px;
 }
 
@@ -128,8 +128,8 @@ import type { CommentItem } from '@/services/JmcomicTypes'
   padding: 12px;
   margin-bottom: 8px;
   border-radius: 12px;
-  background: #fffaf6;
-  box-shadow: 0 4px 12px rgb(76 42 24 / 0.06);
+  background: var(--jq-card);
+  box-shadow: none;
 }
 
 .comment-header {
@@ -144,7 +144,7 @@ import type { CommentItem } from '@/services/JmcomicTypes'
   height: 28px;
   border-radius: 50%;
   object-fit: cover;
-  background: #f3ded0;
+  background: var(--jq-inset);
 }
 
 .comment-meta {
@@ -154,19 +154,19 @@ import type { CommentItem } from '@/services/JmcomicTypes'
 }
 
 .comment-user {
-  color: #3a261d;
+  color: var(--jq-text);
   font-size: 12px;
   font-weight: 700;
 }
 
 .comment-time {
-  color: #a07858;
+  color: var(--jq-muted);
   font-size: 10px;
 }
 
 .comment-content {
   margin: 0 0 6px;
-  color: #3a261d;
+  color: var(--jq-text);
   font-size: 12px;
   line-height: 1.5;
 }
@@ -178,14 +178,14 @@ import type { CommentItem } from '@/services/JmcomicTypes'
 }
 
 .comment-votes {
-  color: #a07858;
+  color: var(--jq-muted);
   font-size: 10px;
 }
 
 .comment-replys {
   margin-top: 8px;
   padding-top: 8px;
-  border-top: 1px solid rgb(245 210 188 / 0.4);
+  border-top: 1px solid var(--jq-line);
 }
 
 .reply-card {
@@ -196,14 +196,14 @@ import type { CommentItem } from '@/services/JmcomicTypes'
 }
 
 .reply-user {
-  color: #9b5a35;
+  color: var(--jq-muted);
   font-size: 10px;
   font-weight: 700;
 }
 
 .reply-content {
   margin: 2px 0 0;
-  color: #3a261d;
+  color: var(--jq-text);
   font-size: 11px;
   line-height: 1.4;
 }
@@ -214,12 +214,12 @@ import type { CommentItem } from '@/services/JmcomicTypes'
 }
 
 .load-more-hint {
-  color: #a07858;
+  color: var(--jq-muted);
   font-size: 11px;
 }
 
 .comments-feedback {
-  color: #8a6048;
+  color: var(--jq-muted);
   font-size: 11px;
 }
 

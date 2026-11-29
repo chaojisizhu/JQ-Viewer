@@ -1475,7 +1475,7 @@ function formatRelativeTime(timestamp: number): string {
   margin-bottom: 10px;
   padding: 4px 14px;
   border-radius: 18px;
-  background: #fffbf8;
+  background: var(--jq-card);
 }
 
 .tab-btn {
@@ -1484,7 +1484,7 @@ function formatRelativeTime(timestamp: number): string {
   border: 0;
   border-radius: 14px;
   background: transparent;
-  color: #8a6048;
+  color: var(--jq-muted);
   font-size: 12px;
   font-weight: 600;
   transition:
@@ -1493,8 +1493,8 @@ function formatRelativeTime(timestamp: number): string {
 }
 
 .tab-btn.active {
-  background: linear-gradient(145deg, #fa9c69, #f28752);
-  color: #fff;
+  background: var(--ion-color-primary);
+  color: var(--ion-color-primary-contrast);
 }
 
 /* Empty state */
@@ -1504,7 +1504,7 @@ function formatRelativeTime(timestamp: number): string {
   align-items: center;
   justify-content: center;
   padding-top: 36vh;
-  color: #b89a84;
+  color: var(--jq-muted);
 }
 
 .empty-icon {
@@ -1520,7 +1520,7 @@ function formatRelativeTime(timestamp: number): string {
 .empty-hint {
   margin-top: 6px !important;
   font-size: 12px !important;
-  color: #c4a494;
+  color: var(--jq-muted);
 }
 
 .history-error {
@@ -1529,7 +1529,7 @@ function formatRelativeTime(timestamp: number): string {
   align-items: center;
   justify-content: center;
   padding-top: 30vh;
-  color: #b85d52;
+  color: var(--ion-color-danger);
 }
 
 .history-error p {
@@ -1541,8 +1541,8 @@ function formatRelativeTime(timestamp: number): string {
 .browse-group-retry {
   border: 0;
   border-radius: 6px;
-  background: #fff0e8;
-  color: #c96d3a;
+  background: var(--jq-block);
+  color: var(--ion-color-primary);
   cursor: pointer;
 }
 
@@ -1562,7 +1562,7 @@ function formatRelativeTime(timestamp: number): string {
 .section-title {
   font-size: 13px;
   font-weight: 600;
-  color: #8a6048;
+  color: var(--jq-muted);
   text-transform: uppercase;
   letter-spacing: 0.5px;
 }
@@ -1571,7 +1571,7 @@ function formatRelativeTime(timestamp: number): string {
   font-size: 12px;
   border: 0;
   background: transparent;
-  color: #d9534f;
+  color: var(--ion-color-danger);
   cursor: pointer;
   padding: 2px 8px;
   border-radius: 4px;
@@ -1612,10 +1612,10 @@ function formatRelativeTime(timestamp: number): string {
   height: 18px;
   flex-shrink: 0;
   transform: translateY(-50%);
-  accent-color: #bf8350;
+  accent-color: var(--ion-color-primary);
 }
 .clear-btn:active {
-  background: #ffeaea;
+  background: var(--jq-danger-soft);
 }
 
 /* Card list */
@@ -1630,7 +1630,7 @@ function formatRelativeTime(timestamp: number): string {
   align-items: center;
   justify-content: center;
   min-height: 52px;
-  color: #fa9c69;
+  color: var(--ion-color-primary);
 }
 
 .date-group + .date-group {
@@ -1669,7 +1669,7 @@ function formatRelativeTime(timestamp: number): string {
   padding: 4px;
   border: 0;
   background: transparent;
-  color: #8a6048;
+  color: var(--jq-muted);
   font: inherit;
   font-size: 13px;
   font-weight: 600;
@@ -1679,13 +1679,13 @@ function formatRelativeTime(timestamp: number): string {
 }
 
 .date-group-count {
-  color: #b89078;
+  color: var(--jq-muted);
   font-size: 13px;
   font-weight: 500;
 }
 
 .date-group-toggle:focus-visible {
-  outline: 2px solid #e8843c;
+  outline: 2px solid var(--ion-color-primary);
   outline-offset: 1px;
   border-radius: 6px;
 }
@@ -1726,7 +1726,7 @@ function formatRelativeTime(timestamp: number): string {
   align-items: center;
   justify-content: center;
   min-height: 44px;
-  color: #fa9c69;
+  color: var(--ion-color-primary);
 }
 
 .browse-group-retry {
@@ -1743,9 +1743,9 @@ function formatRelativeTime(timestamp: number): string {
   gap: 0;
   height: 108px;
   padding: 0 10px 0 0;
-  background: #fffaf6;
+  background: var(--jq-card);
   border-radius: 12px;
-  box-shadow: 5px 12px 28px rgb(76 42 24 / 0.2);
+  box-shadow: none;
   cursor: pointer;
   transition: transform 0.16s ease;
 }
@@ -1760,7 +1760,7 @@ function formatRelativeTime(timestamp: number): string {
   height: 100%;
   overflow: hidden;
   border-radius: 6px;
-  background: linear-gradient(145deg, #f3ded0, #ffece0);
+  background: linear-gradient(145deg, var(--jq-inset), var(--jq-inset));
 }
 
 .card-cover {
@@ -1785,7 +1785,7 @@ function formatRelativeTime(timestamp: number): string {
   display: -webkit-box;
   overflow: hidden;
   margin: 0;
-  color: #30201a;
+  color: var(--jq-text);
   font-size: 11px;
   font-weight: 700;
   line-height: 1.4;
@@ -1794,13 +1794,13 @@ function formatRelativeTime(timestamp: number): string {
 }
 
 .card-id {
-  color: #876653;
+  color: var(--jq-muted);
   font-size: 11px;
   line-height: 1.35;
 }
 
 .card-meta {
-  color: #876653;
+  color: var(--jq-muted);
   font-size: 11px;
   line-height: 1.35;
   overflow: hidden;
@@ -1813,10 +1813,10 @@ function formatRelativeTime(timestamp: number): string {
   align-items: center;
   gap: 3px;
   padding: 2px 6px;
-  background: #fff3ea;
+  background: var(--jq-block);
   border-radius: 4px;
   font-size: 10px;
-  color: #c96d3a;
+  color: var(--ion-color-primary);
   align-self: flex-start;
   max-width: 100%;
   overflow: hidden;
@@ -1836,9 +1836,9 @@ function formatRelativeTime(timestamp: number): string {
   align-items: center;
   gap: 12px;
   padding: 14px 12px;
-  background: #fffaf6;
+  background: var(--jq-card);
   border-radius: 12px;
-  box-shadow: 5px 12px 28px rgb(76 42 24 / 0.2);
+  box-shadow: none;
   cursor: pointer;
   transition: transform 0.16s ease;
   margin-bottom: 6px;
@@ -1853,11 +1853,11 @@ function formatRelativeTime(timestamp: number): string {
   width: 36px;
   height: 36px;
   border-radius: 10px;
-  background: #fff3ea;
+  background: var(--jq-block);
   display: flex;
   align-items: center;
   justify-content: center;
-  color: #c96d3a;
+  color: var(--ion-color-primary);
   font-size: 18px;
 }
 
@@ -1871,7 +1871,7 @@ function formatRelativeTime(timestamp: number): string {
 
 .parse-text {
   font-size: 13px;
-  color: #30201a;
+  color: var(--jq-text);
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -1892,18 +1892,18 @@ function formatRelativeTime(timestamp: number): string {
 }
 
 .mode-single {
-  background: #e8f0fe;
+  background: var(--jq-accent-soft);
   color: #4a7fbd;
 }
 
 .mode-batch {
-  background: #fef3e0;
-  color: #c9822e;
+  background: var(--jq-warning-soft);
+  color: var(--ion-color-warning);
 }
 
 .parse-time {
   font-size: 10px;
-  color: #b8a090;
+  color: var(--jq-muted);
 }
 
 /* More button */
@@ -1916,7 +1916,7 @@ function formatRelativeTime(timestamp: number): string {
   height: 28px;
   border: 0;
   background: transparent;
-  color: #8a6048;
+  color: var(--jq-muted);
   font-size: 18px;
   display: flex;
   align-items: center;
@@ -1928,8 +1928,8 @@ function formatRelativeTime(timestamp: number): string {
 
 .card-more-btn:active,
 .card-more-btn.active {
-  background: rgb(250 156 105 / 0.15);
-  color: #c96d3a;
+  background: var(--jq-accent-soft);
+  color: var(--ion-color-primary);
 }
 
 /* Parse history TransitionGroup */
